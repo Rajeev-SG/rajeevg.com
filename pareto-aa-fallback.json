@@ -1,15 +1,15 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-11-28T14:16:09.964Z",
+    "fetchedAt": "2026-11-28T22:49:12.905Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-11-28T14:16:11.484Z",
+  "generatedAt": "2026-11-28T22:49:14.066Z",
   "freshness": {
-    "aaFetchedAt": "2026-11-28T14:16:09.964Z",
+    "aaFetchedAt": "2026-11-28T22:49:12.905Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-11-28T14:16:11.331Z",
+    "openrouterFetchedAt": "2026-11-28T22:49:13.935Z",
     "openrouterStatus": "ok",
     "arenaFetchedAt": null,
     "arenaStatus": "pending",
@@ -83,8 +83,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 64.52,
-        "latencyTtfbSeconds": 87.8,
+        "throughputTokensPerSecond": 61.91,
+        "latencyTtfbSeconds": 93.24,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -111,8 +111,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 12.994,
-        "throughputTokensPerSecond": 67.58,
-        "latencyTtfbSeconds": 263.78,
+        "throughputTokensPerSecond": 65.13,
+        "latencyTtfbSeconds": 278.56,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -139,8 +139,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 26.5386,
-        "throughputTokensPerSecond": 90.61,
-        "latencyTtfbSeconds": 216.01,
+        "throughputTokensPerSecond": 90.43,
+        "latencyTtfbSeconds": 248.63,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -167,8 +167,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 84.32,
-        "latencyTtfbSeconds": 0.74,
+        "throughputTokensPerSecond": 83.82,
+        "latencyTtfbSeconds": 0.72,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -195,8 +195,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.411,
-        "throughputTokensPerSecond": 232.29,
-        "latencyTtfbSeconds": 332.17,
+        "throughputTokensPerSecond": 231.33,
+        "latencyTtfbSeconds": 335.97,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -251,8 +251,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 50.42,
-        "latencyTtfbSeconds": 1.02,
+        "throughputTokensPerSecond": 47.59,
+        "latencyTtfbSeconds": 1.05,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -279,8 +279,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 41.16,
-        "latencyTtfbSeconds": 1.76,
+        "throughputTokensPerSecond": 38.96,
+        "latencyTtfbSeconds": 1.78,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -307,8 +307,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 53.11,
-        "latencyTtfbSeconds": 18.16,
+        "throughputTokensPerSecond": 49.14,
+        "latencyTtfbSeconds": 18.99,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -335,8 +335,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 59.28,
-        "latencyTtfbSeconds": 23.26,
+        "throughputTokensPerSecond": 56.32,
+        "latencyTtfbSeconds": 24.09,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -363,8 +363,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 11.8215,
-        "throughputTokensPerSecond": 51.96,
-        "latencyTtfbSeconds": 49.78,
+        "throughputTokensPerSecond": 51.33,
+        "latencyTtfbSeconds": 54.18,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -391,7 +391,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 10.0364,
-        "throughputTokensPerSecond": 97.93,
+        "throughputTokensPerSecond": 97.9,
         "latencyTtfbSeconds": 703.12,
         "intelligenceIndexVersion": 5
       },
@@ -447,8 +447,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 45.39,
-        "latencyTtfbSeconds": 0.92,
+        "throughputTokensPerSecond": 44.1,
+        "latencyTtfbSeconds": 1.04,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -475,8 +475,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 76.78,
-        "latencyTtfbSeconds": 204.15,
+        "throughputTokensPerSecond": 76.05,
+        "latencyTtfbSeconds": 217.45,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -503,7 +503,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 10.0206,
-        "throughputTokensPerSecond": 129.87,
+        "throughputTokensPerSecond": 132.94,
         "latencyTtfbSeconds": 475.17,
         "intelligenceIndexVersion": 5
       },
@@ -559,8 +559,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 63.38,
-        "latencyTtfbSeconds": 1.89,
+        "throughputTokensPerSecond": 65.69,
+        "latencyTtfbSeconds": 1.95,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -588,7 +588,7 @@
         "agenticIndex": null,
         "costPerTaskUsd": 0,
         "throughputTokensPerSecond": 228.88,
-        "latencyTtfbSeconds": 0.5,
+        "latencyTtfbSeconds": 0.49,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -643,8 +643,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.8485,
-        "throughputTokensPerSecond": 76.75,
-        "latencyTtfbSeconds": 1.59,
+        "throughputTokensPerSecond": 77.9,
+        "latencyTtfbSeconds": 1.56,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -671,8 +671,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 224.81,
-        "latencyTtfbSeconds": 0.62,
+        "throughputTokensPerSecond": 224.16,
+        "latencyTtfbSeconds": 0.61,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -699,8 +699,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.6021,
-        "throughputTokensPerSecond": 193.18,
-        "latencyTtfbSeconds": 0.87,
+        "throughputTokensPerSecond": 190,
+        "latencyTtfbSeconds": 0.8,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -755,8 +755,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 146.2,
-        "latencyTtfbSeconds": 0.95,
+        "throughputTokensPerSecond": 141.5,
+        "latencyTtfbSeconds": 0.96,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -783,8 +783,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 1.7691,
-        "throughputTokensPerSecond": 76.04,
-        "latencyTtfbSeconds": 1.67,
+        "throughputTokensPerSecond": 74.34,
+        "latencyTtfbSeconds": 1.7,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -811,8 +811,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 196.64,
-        "latencyTtfbSeconds": 0.46,
+        "throughputTokensPerSecond": 193.24,
+        "latencyTtfbSeconds": 0.47,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -839,7 +839,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 270.62,
+        "throughputTokensPerSecond": 267.17,
         "latencyTtfbSeconds": 0.3,
         "intelligenceIndexVersion": 5
       },
@@ -868,7 +868,7 @@
         "agenticIndex": null,
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": 128.47,
-        "latencyTtfbSeconds": 22.46,
+        "latencyTtfbSeconds": 23.08,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -923,7 +923,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.2065,
-        "throughputTokensPerSecond": 308.52,
+        "throughputTokensPerSecond": 298.37,
         "latencyTtfbSeconds": 4.86,
         "intelligenceIndexVersion": 5
       },
@@ -951,8 +951,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 148.9,
-        "latencyTtfbSeconds": 18.61,
+        "throughputTokensPerSecond": 143.22,
+        "latencyTtfbSeconds": 17.94,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -979,8 +979,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 202.02,
-        "latencyTtfbSeconds": 14.33,
+        "throughputTokensPerSecond": 195.76,
+        "latencyTtfbSeconds": 15.18,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1007,7 +1007,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.6929,
-        "throughputTokensPerSecond": 414.02,
+        "throughputTokensPerSecond": 404.97,
         "latencyTtfbSeconds": 6.13,
         "intelligenceIndexVersion": 5
       },
@@ -1035,8 +1035,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 188.23,
-        "latencyTtfbSeconds": 15.57,
+        "throughputTokensPerSecond": 182.86,
+        "latencyTtfbSeconds": 15.89,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1091,8 +1091,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 3.0217,
-        "throughputTokensPerSecond": 115.43,
-        "latencyTtfbSeconds": 27.66,
+        "throughputTokensPerSecond": 111.94,
+        "latencyTtfbSeconds": 27.48,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1147,8 +1147,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 7.7555,
-        "throughputTokensPerSecond": 73.91,
-        "latencyTtfbSeconds": 119.39,
+        "throughputTokensPerSecond": 73.34,
+        "latencyTtfbSeconds": 124.17,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1176,7 +1176,7 @@
         "agenticIndex": null,
         "costPerTaskUsd": 3.1602,
         "throughputTokensPerSecond": 195.52,
-        "latencyTtfbSeconds": 69.28,
+        "latencyTtfbSeconds": 70.72,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1203,8 +1203,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 6.4448,
-        "throughputTokensPerSecond": 117.69,
-        "latencyTtfbSeconds": 95.83,
+        "throughputTokensPerSecond": 115.62,
+        "latencyTtfbSeconds": 108.88,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1231,8 +1231,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 192.49,
-        "latencyTtfbSeconds": 1.03,
+        "throughputTokensPerSecond": 210.24,
+        "latencyTtfbSeconds": 1.02,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1259,8 +1259,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 133.47,
-        "latencyTtfbSeconds": 0.75,
+        "throughputTokensPerSecond": 137.94,
+        "latencyTtfbSeconds": 0.74,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1287,8 +1287,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.1359,
-        "throughputTokensPerSecond": 489.8,
-        "latencyTtfbSeconds": 7.94,
+        "throughputTokensPerSecond": 458.18,
+        "latencyTtfbSeconds": 8.41,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1315,7 +1315,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.1494,
-        "throughputTokensPerSecond": 96.23,
+        "throughputTokensPerSecond": 96.31,
         "latencyTtfbSeconds": 0.76,
         "intelligenceIndexVersion": 5
       },
@@ -1343,8 +1343,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 286.91,
-        "latencyTtfbSeconds": 10.21,
+        "throughputTokensPerSecond": 267.96,
+        "latencyTtfbSeconds": 10.14,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1371,7 +1371,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 266.06,
+        "throughputTokensPerSecond": 251.9,
         "latencyTtfbSeconds": 10.97,
         "intelligenceIndexVersion": 5
       },
@@ -1399,8 +1399,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 2.3858,
-        "throughputTokensPerSecond": 115.86,
-        "latencyTtfbSeconds": 27.94,
+        "throughputTokensPerSecond": 117.21,
+        "latencyTtfbSeconds": 30.37,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1427,8 +1427,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 1.7657,
-        "throughputTokensPerSecond": 221.6,
-        "latencyTtfbSeconds": 0.57,
+        "throughputTokensPerSecond": 222.23,
+        "latencyTtfbSeconds": 0.56,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1455,8 +1455,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 6.952,
-        "throughputTokensPerSecond": 86.28,
-        "latencyTtfbSeconds": 40.21,
+        "throughputTokensPerSecond": 82.86,
+        "latencyTtfbSeconds": 41.28,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1484,7 +1484,7 @@
         "agenticIndex": null,
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": 42.4,
-        "latencyTtfbSeconds": 2.43,
+        "latencyTtfbSeconds": 2.44,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1511,7 +1511,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 1.291,
-        "throughputTokensPerSecond": 102.86,
+        "throughputTokensPerSecond": 109.21,
         "latencyTtfbSeconds": 2.07,
         "intelligenceIndexVersion": 5
       },
@@ -1540,7 +1540,7 @@
         "agenticIndex": null,
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": 59.2,
-        "latencyTtfbSeconds": 2.15,
+        "latencyTtfbSeconds": 2.13,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1567,8 +1567,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 55.87,
-        "latencyTtfbSeconds": 2.55,
+        "throughputTokensPerSecond": 54.55,
+        "latencyTtfbSeconds": 2.51,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1595,14 +1595,14 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.492,
-        "throughputTokensPerSecond": 142.81,
-        "latencyTtfbSeconds": 1.4,
+        "throughputTokensPerSecond": 136.97,
+        "latencyTtfbSeconds": 1.26,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.075,
+        "outputPricePerMillion": 0.3,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -1735,7 +1735,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 1.0391,
-        "throughputTokensPerSecond": 173.61,
+        "throughputTokensPerSecond": 172.8,
         "latencyTtfbSeconds": 2.44,
         "intelligenceIndexVersion": 5
       },
@@ -1791,8 +1791,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 140.53,
-        "latencyTtfbSeconds": 0.79,
+        "throughputTokensPerSecond": 142.58,
+        "latencyTtfbSeconds": 0.67,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1819,8 +1819,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 109.59,
-        "latencyTtfbSeconds": 0.74,
+        "throughputTokensPerSecond": 129.37,
+        "latencyTtfbSeconds": 0.71,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1847,8 +1847,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 58.67,
-        "latencyTtfbSeconds": 1.54,
+        "throughputTokensPerSecond": 61.26,
+        "latencyTtfbSeconds": 1.46,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1876,7 +1876,7 @@
         "agenticIndex": null,
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": 40.97,
-        "latencyTtfbSeconds": 2.9,
+        "latencyTtfbSeconds": 2.92,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1903,8 +1903,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 82.24,
-        "latencyTtfbSeconds": 2.78,
+        "throughputTokensPerSecond": 83.03,
+        "latencyTtfbSeconds": 2.8,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1931,8 +1931,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 46.76,
-        "latencyTtfbSeconds": 3.58,
+        "throughputTokensPerSecond": 45.7,
+        "latencyTtfbSeconds": 3.65,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -1960,13 +1960,13 @@
         "agenticIndex": null,
         "costPerTaskUsd": 3.6812,
         "throughputTokensPerSecond": 30.89,
-        "latencyTtfbSeconds": 3,
+        "latencyTtfbSeconds": 3.09,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
         "modelId": "moonshotai/kimi-k3.1-pro",
         "inputPricePerMillion": 0.2403,
-        "outputPricePerMillion": 8.402299999999999,
+        "outputPricePerMillion": 8.1523,
         "contextLength": 1048576,
         "createdAtUnix": 1792778188
       },
@@ -1994,7 +1994,7 @@
       "openrouter": {
         "modelId": "nvidia/nemotron-3-ultra-550b-a55b",
         "inputPricePerMillion": 0.5,
-        "outputPricePerMillion": 2.2,
+        "outputPricePerMillion": 2.1500000000000004,
         "contextLength": 262144,
         "createdAtUnix": 1780551208
       },
@@ -2015,7 +2015,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.2377,
-        "throughputTokensPerSecond": 368.63,
+        "throughputTokensPerSecond": 369.44,
         "latencyTtfbSeconds": 0.54,
         "intelligenceIndexVersion": 5
       },
@@ -2043,8 +2043,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.5453,
-        "throughputTokensPerSecond": 442.88,
-        "latencyTtfbSeconds": 0.67,
+        "throughputTokensPerSecond": 426.89,
+        "latencyTtfbSeconds": 0.66,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2128,7 +2128,7 @@
         "agenticIndex": null,
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": 196.31,
-        "latencyTtfbSeconds": 1.58,
+        "latencyTtfbSeconds": 1.63,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2155,8 +2155,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 101.23,
-        "latencyTtfbSeconds": 1.6,
+        "throughputTokensPerSecond": 99.6,
+        "latencyTtfbSeconds": 1.61,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2183,8 +2183,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 329.85,
-        "latencyTtfbSeconds": 0.84,
+        "throughputTokensPerSecond": 341.36,
+        "latencyTtfbSeconds": 0.85,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2211,8 +2211,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 211.99,
-        "latencyTtfbSeconds": 1.54,
+        "throughputTokensPerSecond": 212.47,
+        "latencyTtfbSeconds": 1.56,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2239,8 +2239,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 165.31,
-        "latencyTtfbSeconds": 1.78,
+        "throughputTokensPerSecond": 170.03,
+        "latencyTtfbSeconds": 1.73,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2267,7 +2267,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 154.25,
+        "throughputTokensPerSecond": 162.34,
         "latencyTtfbSeconds": 1.65,
         "intelligenceIndexVersion": 5
       },
@@ -2323,8 +2323,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 102.99,
-        "latencyTtfbSeconds": 51.77,
+        "throughputTokensPerSecond": 123.79,
+        "latencyTtfbSeconds": 49.65,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2351,8 +2351,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 102.53,
-        "latencyTtfbSeconds": 74.12,
+        "throughputTokensPerSecond": 99.5,
+        "latencyTtfbSeconds": 70.92,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2379,8 +2379,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 222.08,
-        "latencyTtfbSeconds": 47.96,
+        "throughputTokensPerSecond": 229.37,
+        "latencyTtfbSeconds": 48,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2435,7 +2435,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 117.89,
+        "throughputTokensPerSecond": 118.05,
         "latencyTtfbSeconds": 32.78,
         "intelligenceIndexVersion": 5
       },
@@ -2463,8 +2463,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 128.36,
-        "latencyTtfbSeconds": 6.39,
+        "throughputTokensPerSecond": 127.23,
+        "latencyTtfbSeconds": 6.75,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2491,8 +2491,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 177.37,
-        "latencyTtfbSeconds": 7.85,
+        "throughputTokensPerSecond": 178.04,
+        "latencyTtfbSeconds": 7.76,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2519,8 +2519,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 68.07,
-        "latencyTtfbSeconds": 93.41,
+        "throughputTokensPerSecond": 69.47,
+        "latencyTtfbSeconds": 109.53,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2547,8 +2547,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 127.26,
-        "latencyTtfbSeconds": 93.42,
+        "throughputTokensPerSecond": 125.2,
+        "latencyTtfbSeconds": 97.72,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2575,8 +2575,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 105.2,
-        "latencyTtfbSeconds": 51.12,
+        "throughputTokensPerSecond": 110.41,
+        "latencyTtfbSeconds": 51.56,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2603,8 +2603,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 95.61,
-        "latencyTtfbSeconds": 163.3,
+        "throughputTokensPerSecond": 103.6,
+        "latencyTtfbSeconds": 170.67,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2631,7 +2631,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 254.65,
+        "throughputTokensPerSecond": 279.9,
         "latencyTtfbSeconds": 128.82,
         "intelligenceIndexVersion": 5
       },
@@ -2659,8 +2659,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 171.58,
-        "latencyTtfbSeconds": 52.54,
+        "throughputTokensPerSecond": 165.54,
+        "latencyTtfbSeconds": 76.08,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2716,7 +2716,7 @@
         "agenticIndex": null,
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": 79.28,
-        "latencyTtfbSeconds": 41.5,
+        "latencyTtfbSeconds": 42.66,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2771,8 +2771,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.3313,
-        "throughputTokensPerSecond": 120.78,
-        "latencyTtfbSeconds": 117.75,
+        "throughputTokensPerSecond": 120.26,
+        "latencyTtfbSeconds": 128.97,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2827,8 +2827,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 131.1,
-        "latencyTtfbSeconds": 70.42,
+        "throughputTokensPerSecond": 130.58,
+        "latencyTtfbSeconds": 74.24,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2883,8 +2883,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 3.7349,
-        "throughputTokensPerSecond": 109.18,
-        "latencyTtfbSeconds": 182.96,
+        "throughputTokensPerSecond": 112.82,
+        "latencyTtfbSeconds": 188.6,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2940,7 +2940,7 @@
         "agenticIndex": null,
         "costPerTaskUsd": 6.2447,
         "throughputTokensPerSecond": 58.23,
-        "latencyTtfbSeconds": 318.15,
+        "latencyTtfbSeconds": 358.92,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2967,8 +2967,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.152,
-        "throughputTokensPerSecond": 164.03,
-        "latencyTtfbSeconds": 79.91,
+        "throughputTokensPerSecond": 172.16,
+        "latencyTtfbSeconds": 86.43,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -2995,7 +2995,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 2.4658,
-        "throughputTokensPerSecond": 155.58,
+        "throughputTokensPerSecond": 153.2,
         "latencyTtfbSeconds": 98.04,
         "intelligenceIndexVersion": 5
       },
@@ -3023,8 +3023,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 1.2721,
-        "throughputTokensPerSecond": 64.12,
-        "latencyTtfbSeconds": 273.97,
+        "throughputTokensPerSecond": 62.33,
+        "latencyTtfbSeconds": 294.09,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3051,8 +3051,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.9611,
-        "throughputTokensPerSecond": 83.77,
-        "latencyTtfbSeconds": 422.2,
+        "throughputTokensPerSecond": 91.06,
+        "latencyTtfbSeconds": 436.02,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3079,8 +3079,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 3.9979,
-        "throughputTokensPerSecond": 56.45,
-        "latencyTtfbSeconds": 325.07,
+        "throughputTokensPerSecond": 54.41,
+        "latencyTtfbSeconds": 365.92,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3107,7 +3107,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 1.0144,
-        "throughputTokensPerSecond": 72.97,
+        "throughputTokensPerSecond": 76.61,
         "latencyTtfbSeconds": 243.15,
         "intelligenceIndexVersion": 5
       },
@@ -3135,8 +3135,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.3453,
-        "throughputTokensPerSecond": 246.02,
-        "latencyTtfbSeconds": 0.77,
+        "throughputTokensPerSecond": 246.17,
+        "latencyTtfbSeconds": 0.75,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3163,8 +3163,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 133.07,
-        "latencyTtfbSeconds": 0.72,
+        "throughputTokensPerSecond": 138.72,
+        "latencyTtfbSeconds": 0.73,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3191,8 +3191,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 171.6,
-        "latencyTtfbSeconds": 7.22,
+        "throughputTokensPerSecond": 170.21,
+        "latencyTtfbSeconds": 6.77,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3331,8 +3331,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 219.36,
-        "latencyTtfbSeconds": 1.03,
+        "throughputTokensPerSecond": 216.74,
+        "latencyTtfbSeconds": 1.01,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3359,8 +3359,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 81.53,
-        "latencyTtfbSeconds": 1,
+        "throughputTokensPerSecond": 82.29,
+        "latencyTtfbSeconds": 0.98,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3387,8 +3387,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 137.29,
-        "latencyTtfbSeconds": 0.79,
+        "throughputTokensPerSecond": 143.23,
+        "latencyTtfbSeconds": 0.8,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3415,8 +3415,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 40.52,
-        "latencyTtfbSeconds": 1.26,
+        "throughputTokensPerSecond": 41.98,
+        "latencyTtfbSeconds": 1.22,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3443,8 +3443,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 48.2,
-        "latencyTtfbSeconds": 1.84,
+        "throughputTokensPerSecond": 51.18,
+        "latencyTtfbSeconds": 1.86,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3499,7 +3499,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 132.72,
+        "throughputTokensPerSecond": 132.47,
         "latencyTtfbSeconds": 2.24,
         "intelligenceIndexVersion": 5
       },
@@ -3527,8 +3527,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 23.3,
-        "latencyTtfbSeconds": 5.5,
+        "throughputTokensPerSecond": 23.25,
+        "latencyTtfbSeconds": 5.48,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3583,7 +3583,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 57.95,
+        "throughputTokensPerSecond": 57.63,
         "latencyTtfbSeconds": 2.21,
         "intelligenceIndexVersion": 5
       },
@@ -3639,7 +3639,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 57.76,
+        "throughputTokensPerSecond": 56.11,
         "latencyTtfbSeconds": 3.45,
         "intelligenceIndexVersion": 5
       },
@@ -3667,8 +3667,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 94.69,
-        "latencyTtfbSeconds": 1.9,
+        "throughputTokensPerSecond": 90.32,
+        "latencyTtfbSeconds": 1.87,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3695,7 +3695,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 55.25,
+        "throughputTokensPerSecond": 55.39,
         "latencyTtfbSeconds": 1.87,
         "intelligenceIndexVersion": 5
       },
@@ -3779,7 +3779,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 2.5081,
-        "throughputTokensPerSecond": 56.71,
+        "throughputTokensPerSecond": 57.39,
         "latencyTtfbSeconds": 3.28,
         "intelligenceIndexVersion": 5
       },
@@ -3807,8 +3807,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 3.2681,
-        "throughputTokensPerSecond": 87.7,
-        "latencyTtfbSeconds": 2.93,
+        "throughputTokensPerSecond": 86.18,
+        "latencyTtfbSeconds": 2.87,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3863,8 +3863,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 194.37,
-        "latencyTtfbSeconds": 2.16,
+        "throughputTokensPerSecond": 192.37,
+        "latencyTtfbSeconds": 2.14,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3919,8 +3919,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 3.5323,
-        "throughputTokensPerSecond": 56.85,
-        "latencyTtfbSeconds": 3.24,
+        "throughputTokensPerSecond": 57.96,
+        "latencyTtfbSeconds": 3.09,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -3997,14 +3997,14 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 74.92,
-        "latencyTtfbSeconds": 3.02,
+        "throughputTokensPerSecond": 74.56,
+        "latencyTtfbSeconds": 3.04,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
         "modelId": "tencent/hy3",
-        "inputPricePerMillion": 0.13199999999999998,
-        "outputPricePerMillion": 0.5279999999999999,
+        "inputPricePerMillion": 0.0825,
+        "outputPricePerMillion": 0.33,
         "contextLength": 262144,
         "createdAtUnix": 1783344048
       },
@@ -4031,8 +4031,8 @@
       },
       "openrouter": {
         "modelId": "tencent/hy4-preview",
-        "inputPricePerMillion": 0.834,
-        "outputPricePerMillion": 2.501,
+        "inputPricePerMillion": 0.7505999999999999,
+        "outputPricePerMillion": 2.2509,
         "contextLength": 1048576,
         "createdAtUnix": 1787897375
       },
@@ -4053,8 +4053,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 1.352,
-        "throughputTokensPerSecond": 154.41,
-        "latencyTtfbSeconds": 2.31,
+        "throughputTokensPerSecond": 157.9,
+        "latencyTtfbSeconds": 2.36,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4109,8 +4109,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 1.3347,
-        "throughputTokensPerSecond": 107.85,
-        "latencyTtfbSeconds": 1.93,
+        "throughputTokensPerSecond": 114.09,
+        "latencyTtfbSeconds": 1.91,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4137,7 +4137,7 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 150.91,
+        "throughputTokensPerSecond": 156.98,
         "latencyTtfbSeconds": 12.97,
         "intelligenceIndexVersion": 5
       },
@@ -4165,8 +4165,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 93.95,
-        "latencyTtfbSeconds": 14.21,
+        "throughputTokensPerSecond": 87.19,
+        "latencyTtfbSeconds": 16.64,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4193,8 +4193,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 4.68,
-        "throughputTokensPerSecond": 72.33,
-        "latencyTtfbSeconds": 30.1,
+        "throughputTokensPerSecond": 70.3,
+        "latencyTtfbSeconds": 34.9,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4221,8 +4221,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 7.7715,
-        "throughputTokensPerSecond": 90.22,
-        "latencyTtfbSeconds": 37.81,
+        "throughputTokensPerSecond": 76.32,
+        "latencyTtfbSeconds": 53.75,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4249,8 +4249,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 89.17,
-        "latencyTtfbSeconds": 20.45,
+        "throughputTokensPerSecond": 83.9,
+        "latencyTtfbSeconds": 22.39,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4277,8 +4277,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 62.68,
-        "latencyTtfbSeconds": 8.08,
+        "throughputTokensPerSecond": 55.81,
+        "latencyTtfbSeconds": 7.42,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4305,8 +4305,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 73.31,
-        "latencyTtfbSeconds": 31.18,
+        "throughputTokensPerSecond": 70.95,
+        "latencyTtfbSeconds": 34.54,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4333,8 +4333,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.1285,
-        "throughputTokensPerSecond": 37.58,
-        "latencyTtfbSeconds": 2.44,
+        "throughputTokensPerSecond": 38.64,
+        "latencyTtfbSeconds": 2.51,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4361,8 +4361,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.2572,
-        "throughputTokensPerSecond": 44.04,
-        "latencyTtfbSeconds": 3.6,
+        "throughputTokensPerSecond": 43.19,
+        "latencyTtfbSeconds": 3.51,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4417,8 +4417,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 74.62,
-        "latencyTtfbSeconds": 1.84,
+        "throughputTokensPerSecond": 75.88,
+        "latencyTtfbSeconds": 1.79,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4445,8 +4445,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 37.15,
-        "latencyTtfbSeconds": 2.9,
+        "throughputTokensPerSecond": 37.2,
+        "latencyTtfbSeconds": 3.2,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4473,8 +4473,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 59.87,
-        "latencyTtfbSeconds": 1.96,
+        "throughputTokensPerSecond": 56.5,
+        "latencyTtfbSeconds": 2.01,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4501,8 +4501,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 88.69,
-        "latencyTtfbSeconds": 3.25,
+        "throughputTokensPerSecond": 91.29,
+        "latencyTtfbSeconds": 3.64,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4529,8 +4529,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 65.41,
-        "latencyTtfbSeconds": 1.41,
+        "throughputTokensPerSecond": 65.14,
+        "latencyTtfbSeconds": 1.4,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4557,8 +4557,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 118.52,
-        "latencyTtfbSeconds": 1.11,
+        "throughputTokensPerSecond": 131.79,
+        "latencyTtfbSeconds": 1.1,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4585,8 +4585,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 70.77,
-        "latencyTtfbSeconds": 2.16,
+        "throughputTokensPerSecond": 67.83,
+        "latencyTtfbSeconds": 2.18,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4641,8 +4641,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 77.71,
-        "latencyTtfbSeconds": 1.41,
+        "throughputTokensPerSecond": 77.64,
+        "latencyTtfbSeconds": 1.46,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4669,14 +4669,14 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
-        "throughputTokensPerSecond": 72.18,
-        "latencyTtfbSeconds": 1.56,
+        "throughputTokensPerSecond": 71.95,
+        "latencyTtfbSeconds": 1.8,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.2",
-        "inputPricePerMillion": 0.62,
-        "outputPricePerMillion": 2.42,
+        "inputPricePerMillion": 0.007,
+        "outputPricePerMillion": 6.8,
         "contextLength": 1048576,
         "createdAtUnix": 1781631930
       },
@@ -4697,8 +4697,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 5.0093,
-        "throughputTokensPerSecond": 88.69,
-        "latencyTtfbSeconds": 1.06,
+        "throughputTokensPerSecond": 86.87,
+        "latencyTtfbSeconds": 1.05,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
@@ -4725,8 +4725,8 @@
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": 0.5833,
-        "throughputTokensPerSecond": 63.3,
-        "latencyTtfbSeconds": 1.57,
+        "throughputTokensPerSecond": 61.05,
+        "latencyTtfbSeconds": 1.47,
         "intelligenceIndexVersion": 5
       },
       "openrouter": {
