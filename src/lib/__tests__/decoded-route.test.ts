@@ -3,12 +3,13 @@ import { describe, expect, it } from "vitest";
 import nextConfig from "../../../next.config";
 import { isNegotiablePublicPath } from "@/lib/negotiable-paths";
 
-// /solutions/decoded is Paid Media Decoded, a separate static deployment. A dropped
-// rewrite would let the /solutions/[slug] page 404 it, and negotiation would turn
-// its HTML into markdown, so both are pinned here.
-const ORIGIN = "https://paid-media-decoded.vercel.app";
+// /solutions/decoded is the legacy testing mirror for Paid Media Decoded,
+// which now lives canonically at https://paidmediadecoded.com/. Pin the 301
+// redirect rules, ensure the old proxy rewrites stay removed (no duplicate
+// content), and keep content negotiation off for these paths.
+const CANONICAL_ORIGIN = "https://paidmediadecoded.com";
 
-type Rule = { source: string; destination: string };
+type Rule = { source: string; destination: string; statusCode?: number; permanent?: boolean };
 
 async function beforeFiles(): Promise<Rule[]> {
   const rewrites = nextConfig.rewrites;
@@ -19,11 +20,33 @@ async function beforeFiles(): Promise<Rule[]> {
   return Array.isArray(group) ? (group as Rule[]) : [];
 }
 
+async function redirects(): Promise<Rule[]> {
+  const fn = nextConfig.redirects;
+  if (typeof fn !== "function") throw new Error("redirects must be a function");
+  const result: unknown = await fn();
+  return Array.isArray(result) ? (result as Rule[]) : [];
+}
+
 describe("the /solutions/decoded route", () => {
-  it("proxies the bare path and every subpath before the filesystem routes", async () => {
+  it("301-redirects the bare path and every subpath to paidmediadecoded.com", async () => {
+    const rules = await redirects();
+    expect(rules).toContainEqual({
+      source: "/solutions/decoded",
+      destination: `${CANONICAL_ORIGIN}/`,
+      statusCode: 301,
+    });
+    expect(rules).toContainEqual({
+      source: "/solutions/decoded/:path*",
+      destination: `${CANONICAL_ORIGIN}/:path*`,
+      statusCode: 301,
+    });
+  });
+
+  it("no longer proxies /solutions/decoded via beforeFiles rewrites", async () => {
     const rules = await beforeFiles();
-    expect(rules).toContainEqual({ source: "/solutions/decoded", destination: `${ORIGIN}/` });
-    expect(rules).toContainEqual({ source: "/solutions/decoded/:path*", destination: `${ORIGIN}/:path*` });
+    const sources = rules.map((r) => r.source);
+    expect(sources).not.toContain("/solutions/decoded");
+    expect(sources).not.toContain("/solutions/decoded/:path*");
   });
 
   it("is never content-negotiated", () => {
