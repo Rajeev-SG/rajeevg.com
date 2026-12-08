@@ -160,6 +160,15 @@ export function completenessGuard(
   return { ok: findings.length === 0, findings };
 }
 
+function hasAaQuality(m: CanonicalModel): boolean {
+  return m.aa.intelligenceIndex != null || m.aa.codingIndex != null || m.aa.agenticIndex != null;
+}
+
+/** Dead-weight record: an AA slug with no quality index, price or arena score. */
+function isDeadWeight(m: CanonicalModel): boolean {
+  return !hasAaQuality(m) && m.aa.slug != null && m.openrouter == null && m.arena.overall == null;
+}
+
 /**
  * Canonical-join audit: every record the canonical join layer produced must
  * be internally consistent. These are cheap, deterministic invariants that
@@ -168,11 +177,10 @@ export function completenessGuard(
 export function joinAudit(models: CanonicalModel[]): string[] {
   const problems: string[] = [];
   for (const m of models) {
-    const quality = m.aa.intelligenceIndex != null || m.aa.codingIndex != null || m.aa.agenticIndex != null;
-    if (quality && m.aa.slug == null) {
+    if (hasAaQuality(m) && m.aa.slug == null) {
       problems.push(`${m.canonicalId}: quality metrics without an AA slug`);
     }
-    if (!quality && m.aa.slug != null && m.openrouter == null && m.arena.overall == null) {
+    if (isDeadWeight(m)) {
       // Dead-weight record: published with an AA slug but nothing usable —
       // the shape the alias/backfill merge paths could otherwise produce.
       problems.push(`${m.canonicalId}: AA slug but no quality metrics and no other source data`);
@@ -182,6 +190,40 @@ export function joinAudit(models: CanonicalModel[]): string[] {
     }
   }
   return problems;
+}
+
+/** A canonical record excluded from a snapshot as legitimately unscored. */
+export interface ExcludedUnscoredModel {
+  canonicalId: string;
+  /** AA slug that AA itself still lists, with a null quality index. */
+  aaSlug: string;
+  reason: "aa_slug_unscored";
+}
+
+/**
+ * Split off dead-weight records before publication (gh-204). AA still lists
+ * some legacy/retired slugs while returning a null quality index for them;
+ * with no OpenRouter record and no arena score such a record cannot appear on
+ * a quality x cost frontier, so the refresh excludes it and reports it in
+ * `pareto-diagnostics.json` instead of failing the whole snapshot.
+ *
+ * joinAudit still rejects any dead-weight record that reaches it, so a real
+ * join-layer regression stays loud; a record with price or arena data is kept.
+ */
+export function partitionDeadWeight(models: CanonicalModel[]): {
+  kept: CanonicalModel[];
+  excluded: ExcludedUnscoredModel[];
+} {
+  const kept: CanonicalModel[] = [];
+  const excluded: ExcludedUnscoredModel[] = [];
+  for (const m of models) {
+    if (isDeadWeight(m) && m.aa.slug != null) {
+      excluded.push({ canonicalId: m.canonicalId, aaSlug: m.aa.slug, reason: "aa_slug_unscored" });
+    } else {
+      kept.push(m);
+    }
+  }
+  return { kept, excluded };
 }
 
 /**

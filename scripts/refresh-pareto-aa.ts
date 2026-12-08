@@ -5,7 +5,7 @@ import { fetchOpenRouterModels, mapOpenRouterModels } from "../src/lib/pareto/op
 import { canonicalEntries, resolveAaSlug } from "../src/lib/pareto/aliases";
 import { AA_CREATOR_ALIASES, ORG_BY_OR_SLUG, autoJoin, aaIdentity, orIdentity, parseOrId } from "../src/lib/pareto/auto-discover";
 import { mergeCanonicalModels } from "../src/lib/pareto/normalise";
-import { classifyAaUnmatched, classifyOrUnmatched, completenessGuard, joinAudit, DEFAULT_THRESHOLDS } from "../src/lib/pareto/completeness";
+import { classifyAaUnmatched, classifyOrUnmatched, completenessGuard, joinAudit, partitionDeadWeight, DEFAULT_THRESHOLDS } from "../src/lib/pareto/completeness";
 import type { UnmatchedDiagnostic } from "../src/lib/pareto/completeness";
 import type { CanonicalModel } from "../src/lib/pareto/types";
 
@@ -183,8 +183,8 @@ for (const [canonicalId, partial] of [...aaMapped.matched]) {
   }
 }
 
-const models = mergeCanonicalModels(aaMapped.matched, orMapped.matched, new Map());
-const invalidMetric = models.find((model) =>
+const joinedModels = mergeCanonicalModels(aaMapped.matched, orMapped.matched, new Map());
+const invalidMetric = joinedModels.find((model) =>
   [
     model.aa.intelligenceIndex,
     model.aa.codingIndex,
@@ -206,8 +206,8 @@ const diagnostics: UnmatchedDiagnostic[] = [];
 
 // Identity state derived from the FINAL published model set — the same state
 // the join layer produced, so diagnostics can never contradict the snapshot.
-const matchedAaSlugs = new Set(models.map((m) => m.aa.slug).filter((s): s is string => s != null));
-const matchedOrIds = new Set(models.map((m) => m.openrouter?.modelId).filter((s): s is string => s != null));
+const matchedAaSlugs = new Set(joinedModels.map((m) => m.aa.slug).filter((s): s is string => s != null));
+const matchedOrIds = new Set(joinedModels.map((m) => m.openrouter?.modelId).filter((s): s is string => s != null));
 const matchedOrTokens = new Set(
   [...matchedOrIds]
     .map((id) => parseOrId(id))
@@ -288,6 +288,14 @@ for (const m of orResult.models) {
   });
 }
 
+// gh-204: AA still lists some legacy/retired slugs while returning a null
+// quality index for them. A record with an AA slug but no quality index, no
+// OpenRouter record and no arena score is legitimately unscored and cannot
+// enter a quality x cost frontier, so it is excluded and reported in
+// pareto-diagnostics.json instead of failing the whole snapshot. Any other
+// dead-weight shape still fails the join audit below.
+const { kept: models, excluded: excludedUnscored } = partitionDeadWeight(joinedModels);
+
 // ── Completeness guard (gh-172) ─────────────────────────────────────────
 // Fails the refresh BEFORE publication when (a) the AA-quality coverage of
 // the snapshot collapses relative to the upstream AA catalogue, or (b)
@@ -340,9 +348,10 @@ if (!guard.ok) {
   throw new Error(`Refresh rejected by completeness guard: ${guard.findings.map((f) => f.check).join(", ")}`);
 }
 
-// Canonical-join audit: invariants every joined model must satisfy,
+// Canonical-join audit: invariants every published model must satisfy,
 // including "no dead-weight records" (AA slug but no quality, pricing or
 // arena data) — the shape the alias/backfill paths could otherwise produce.
+// Runs on the kept set; unscored-only records were partitioned out above.
 const auditProblems = joinAudit(models);
 if (auditProblems.length > 0) {
   throw new Error(`Refresh rejected by join audit: ${auditProblems.slice(0, 5).join("; ")}`);
@@ -388,6 +397,10 @@ const unmatchedQueue = {
   diagnostics: diagnostics.slice(0, UNMATCHED_QUEUE_CAP),
   diagnosticCount: diagnostics.length,
   truncated: diagnostics.length > UNMATCHED_QUEUE_CAP,
+  // Records dropped as legitimately unscored (gh-204): AA slug with a null
+  // quality index and no OpenRouter record or arena score.
+  excludedUnscored,
+  excludedUnscoredCount: excludedUnscored.length,
 };
 
 // Local copy stays as the repo's bundled last-known-good dataset (committed

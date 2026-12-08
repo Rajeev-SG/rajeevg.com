@@ -151,7 +151,9 @@ Structural safeguards added by gh-198:
   `no_aa_counterpart`, `variant_excluded`). New upstream model ids are
   therefore always visible even when they cannot join yet, and OR-only
   models (no AA quality source) are labelled as such instead of silently
-  vanishing.
+  vanishing. The same file's `excludedUnscored` array lists canonical records
+  dropped as legitimately unscored (AA still lists the slug, returns a null
+  quality index, and there is no price or arena data — gh-204).
 * **Completeness guard**: the refresh fails before publication when AA-quality
   coverage collapses (see `completenessGuard`).
 * **Publish never-shrink guard**: `publish-pareto-data.mjs` reads the currently
