@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-28T22:49:14.066Z",
+  "generatedAt": "2026-12-08T19:47:20.204Z",
   "note": "Upstream records the canonical join layer could not place. Reason codes: not_in_alias_map (needs a curated alias; also the regression signal when identity fully verifies), org_unknown (new org), creator_name_mismatch (upstream renamed a creator), no_aa_counterpart (OpenRouter-only, no AA quality source), variant_excluded (effort-variant or batch/contributor record excluded by design).",
   "sources": {
     "aa": {
-      "upstreamRecords": 768,
-      "upstreamModelCount": 768,
-      "upstreamScoredModelCount": 91
+      "upstreamRecords": 781,
+      "upstreamModelCount": 781,
+      "upstreamScoredModelCount": 101
     },
     "openrouter": {
       "upstreamRecords": 476
@@ -217,10 +217,17 @@
     },
     {
       "source": "aa",
-      "sourceId": "step-5",
+      "sourceId": "step-5-preview",
       "displayName": "Step 5 Preview (StepFun)",
       "reasonCode": "not_in_alias_map",
       "org": "StepFun"
+    },
+    {
+      "source": "aa",
+      "sourceId": "nemotron-3-5-bolt-e4b-q4km-64k",
+      "displayName": "Nemotron 3.5 Bolt E4B (Q4_K_M) (64K Context) (NVIDIA)",
+      "reasonCode": "not_in_alias_map",
+      "org": "NVIDIA"
     },
     {
       "source": "aa",
@@ -427,6 +434,13 @@
     },
     {
       "source": "aa",
+      "sourceId": "step-5",
+      "displayName": "Step 5 (StepFun)",
+      "reasonCode": "org_unknown",
+      "org": "StepFun"
+    },
+    {
+      "source": "aa",
       "sourceId": "quasar-1-2-358b",
       "displayName": "Quasar 1.2 358B (Max, Based on GLM-5.3) (Multiverse Computing)",
       "reasonCode": "not_in_alias_map",
@@ -473,6 +487,13 @@
       "displayName": "Step 3.5 Flash 2603 (StepFun)",
       "reasonCode": "not_in_alias_map",
       "org": "StepFun"
+    },
+    {
+      "source": "aa",
+      "sourceId": "mistral-large-2407",
+      "displayName": "Mistral Large 2 (Jul '24) (Mistral)",
+      "reasonCode": "not_in_alias_map",
+      "org": "Mistral"
     },
     {
       "source": "aa",
@@ -704,6 +725,13 @@
       "displayName": "MiMo-V2-Omni-0327 (Xiaomi)",
       "reasonCode": "not_in_alias_map",
       "org": "Xiaomi"
+    },
+    {
+      "source": "aa",
+      "sourceId": "glm-5-4-low",
+      "displayName": "GLM-5.4 (Low) (Z AI)",
+      "reasonCode": "variant_excluded",
+      "org": "Z AI"
     },
     {
       "source": "aa",
@@ -1033,36 +1061,26 @@
       "displayName": "Ling-mini-2.0 (InclusionAI)",
       "reasonCode": "not_in_alias_map",
       "org": "InclusionAI"
-    },
-    {
-      "source": "aa",
-      "sourceId": "gemini-2-0-flash-lite-preview",
-      "displayName": "Gemini 2.0 Flash-Lite (Preview) (Google)",
-      "reasonCode": "not_in_alias_map",
-      "org": "Google"
-    },
-    {
-      "source": "aa",
-      "sourceId": "qwen3-30b-a3b-instruct-reasoning",
-      "displayName": "Qwen3 30B A3B (Reasoning) (Alibaba)",
-      "reasonCode": "not_in_alias_map",
-      "org": "Alibaba"
-    },
-    {
-      "source": "aa",
-      "sourceId": "mixtral-8x7b-instruct",
-      "displayName": "Mixtral 8x7B Instruct (Mistral)",
-      "reasonCode": "not_in_alias_map",
-      "org": "Mistral"
-    },
-    {
-      "source": "aa",
-      "sourceId": "molmo2-8b",
-      "displayName": "Molmo2-8B (Allen Institute for AI)",
-      "reasonCode": "not_in_alias_map",
-      "org": "Allen Institute for AI"
     }
   ],
-  "diagnosticCount": 926,
-  "truncated": true
+  "diagnosticCount": 949,
+  "truncated": true,
+  "excludedUnscored": [
+    {
+      "canonicalId": "google-gemini-2.5-flash",
+      "aaSlug": "gemini-2-5-flash",
+      "reason": "aa_slug_unscored"
+    },
+    {
+      "canonicalId": "google-gemini-2.5-pro",
+      "aaSlug": "gemini-2-5-pro",
+      "reason": "aa_slug_unscored"
+    },
+    {
+      "canonicalId": "moonshotai-kimi-k2",
+      "aaSlug": "kimi-k2",
+      "reason": "aa_slug_unscored"
+    }
+  ],
+  "excludedUnscoredCount": 3
 }
