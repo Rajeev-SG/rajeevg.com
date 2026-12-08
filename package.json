@@ -9,6 +9,7 @@
     "lint": "next lint",
     "content": "velite --clean",
     "pareto:refresh": "tsx scripts/refresh-pareto-aa.ts",
+    "review": "vitest run src/lib/pareto --testTimeout=30000",
     "agent-benchmarks:seed": "tsx scripts/build-agent-benchmark-seed.ts",
     "agent-benchmarks:publish": "tsx scripts/publish-agent-benchmark-data.ts"
   },

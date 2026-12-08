@@ -11,6 +11,7 @@ import { describe, expect, it } from "vitest";
 import {
   completenessGuard,
   joinAudit,
+  partitionDeadWeight,
   classifyAaUnmatched,
   classifyOrUnmatched,
   DEFAULT_THRESHOLDS,
@@ -250,6 +251,61 @@ const problems = joinAudit(models);
       }),
     ];
     expect(joinAudit(models)).toEqual([]);
+  });
+});
+
+describe("join audit dead-weight exclusion (gh-204)", () => {
+  const unscored = {
+    slug: "google-gemini-2.5-flash",
+    intelligenceIndex: null,
+    codingIndex: null,
+    agenticIndex: null,
+    costPerTaskUsd: null,
+    throughputTokensPerSecond: null,
+    latencyTtfbSeconds: null,
+    intelligenceIndexVersion: null,
+  };
+
+  it("excludes an AA-slugged record with a null index and no other source, and the run succeeds", () => {
+    const { kept, excluded } = partitionDeadWeight([
+      canonicalModel("google-gemini-2.5-flash", { aa: unscored }),
+      canonicalModel("xiaomi-mimo-v2.6-pro", {
+        aa: { ...unscored, slug: "mimo-v2-6-pro", intelligenceIndex: 46.3, intelligenceIndexVersion: "v3" },
+      }),
+    ]);
+    expect(kept.map((m) => m.canonicalId)).toEqual(["xiaomi-mimo-v2.6-pro"]);
+    expect(excluded).toEqual([
+      { canonicalId: "google-gemini-2.5-flash", aaSlug: "google-gemini-2.5-flash", reason: "aa_slug_unscored" },
+    ]);
+    expect(joinAudit(kept)).toEqual([]);
+  });
+
+  it("keeps an AA-slugged record with a null index but usable price data", () => {
+    const { kept, excluded } = partitionDeadWeight([
+      canonicalModel("google-gemini-2.5-flash", {
+        aa: unscored,
+        openrouter: {
+          modelId: "google/gemini-2.5-flash",
+          inputPricePerMillion: 0.3,
+          outputPricePerMillion: 2.5,
+          contextLength: 1000000,
+          createdAtUnix: null,
+        },
+      }),
+    ]);
+    expect(excluded).toEqual([]);
+    expect(kept).toHaveLength(1);
+    expect(joinAudit(kept)).toEqual([]);
+  });
+
+  it("still rejects quality metrics without an AA slug", () => {
+    const { kept, excluded } = partitionDeadWeight([
+      canonicalModel("openai-gpt-6-sol", { aa: { ...unscored, slug: null, intelligenceIndex: 47.5 } }),
+    ]);
+    expect(excluded).toEqual([]);
+    const problems = joinAudit(kept);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain("quality metrics without an AA slug");
   });
 });
 
