@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-08T19:47:20.204Z",
+  "generatedAt": "2026-12-09T19:02:13.439Z",
   "note": "Upstream records the canonical join layer could not place. Reason codes: not_in_alias_map (needs a curated alias; also the regression signal when identity fully verifies), org_unknown (new org), creator_name_mismatch (upstream renamed a creator), no_aa_counterpart (OpenRouter-only, no AA quality source), variant_excluded (effort-variant or batch/contributor record excluded by design).",
   "sources": {
     "aa": {
-      "upstreamRecords": 781,
-      "upstreamModelCount": 781,
-      "upstreamScoredModelCount": 101
+      "upstreamRecords": 783,
+      "upstreamModelCount": 783,
+      "upstreamScoredModelCount": 103
     },
     "openrouter": {
-      "upstreamRecords": 476
+      "upstreamRecords": 475
     }
   },
   "diagnostics": [
@@ -1063,7 +1063,7 @@
       "org": "InclusionAI"
     }
   ],
-  "diagnosticCount": 949,
+  "diagnosticCount": 951,
   "truncated": true,
   "excludedUnscored": [
     {
