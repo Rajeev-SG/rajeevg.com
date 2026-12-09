@@ -2,6 +2,37 @@
 <html lang="en-GB" data-theme="swiss">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager: this static page sits outside the Next app, so it
+     carries the same two scripts the app root layout emits — the consent-mode
+     default before the container (src/app/layout.tsx), then the loader
+     (src/components/tag-manager-script.tsx). GTM-K2VRQS47 is this site's one
+     web container; see docs/google-tagging-stack.md. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+window.gtag = function gtag(){window.dataLayer.push(arguments);}
+document.documentElement.dataset.analyticsConsent = 'denied';
+window.gtag('consent', 'default', {
+  ad_storage: 'denied',
+  analytics_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>
+(function(w,d,s,l,i,u){
+  w[l]=w[l]||[];
+  w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+  var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),
+    dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;
+  j.src=u + '/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K2VRQS47','https://www.googletagmanager.com');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Price of Money — a UK house price and mortgage simulator</title>
 <meta name="description" content="An interactive explainer of how Bank Rate, swap rates and mortgage pricing set UK house prices — with a configurable forecast that defaults to the November 2026 private-sector forecasts.">
@@ -1799,6 +1830,8 @@ input[type="range"][data-bipolar="true"]::-moz-range-track {
 </style>
 </head>
 <body>
+
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K2VRQS47" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ─────────────────────────────  top bar  ───────────────────────────── -->
 <header class="topbar" id="top">
