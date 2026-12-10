@@ -39,18 +39,16 @@ This article explains the setup in plain English, why it matters more than it so
 There are three layers.
 
 1. **The front door: ChatGPT Live voice.** I talk to it on my Android phone like a phone call. It's the only thing I speak to.
-2. **The team: five AI heads in Orca.** Each one is always on and has a job title, its own memory, standing instructions, scheduled jobs and tools. Each has a **Home Chat**, a running conversation where its work and its reports live.
+2. **The team: five AI heads in Orca.** Each one has a job title, its own memory, standing instructions, scheduled jobs and tools. Each has a **Home Chat**, a running conversation where its work and its reports live.
 3. **The engine room: T3 Code.** This is where coding and agent threads run, on my Mac and on other machines I've linked to it, using Claude, DeepSeek and Codex.
 
 The five heads, and what each one looks after:
 
-| Head | Looks after |
-|---|---|
-| Manager, Private Office | Calendar, life admin, property and finances |
-| Head of Ventures | Growth and revenue for my startups |
-| Head of R&D | Research across finance, e-commerce, startups, AI and the economy; runs Google Deep Research for anyone who asks |
-| Head of Agency Ops | Media-operations work for my agency job, using my logged-in work browser |
-| Head of Tech | Servers, measurement, security, backups and the agent fleet itself |
+- **Manager, Private Office:** calendar, life admin, property and finances.
+- **Head of Ventures:** growth and revenue for my startups.
+- **Head of R&D:** research across finance, e-commerce, startups, AI and the economy. It runs Google Deep Research for anyone who asks.
+- **Head of Agency Ops:** media-operations work for my agency job, using my logged-in work browser.
+- **Head of Tech:** servers, measurement, security, backups and the agent fleet itself.
 
 From ChatGPT I can list the heads, send any of them a task, read their latest replies, check or run their scheduled jobs, and list, start, message and read T3 threads. A task I send lands in that head's Home Chat exactly as if I'd typed it there.
 
@@ -115,12 +113,12 @@ If you use agents a lot, you'll have heard these words used loosely. They descri
   date="10 December 2026"
 />
 
-| Word | Plain English | Everyday version | In my setup |
-|---|---|---|---|
-| **Model** | The AI that thinks and writes. On its own it can't open a file or press a button. | The brain | Claude, GPT, Gemini, DeepSeek |
-| **Harness** | The software around a model that lets it act: read files, use tools, run things on a real computer. | The desk and hands | Claude Code, Codex, OpenCode |
-| **Bot** | A model in a harness, given a job title, memory, standing instructions, a schedule and its own Home Chat. | An employee | The five heads in Orca |
-| **Control plane** | The place that starts, watches and steers many bots and threads at once. | The office manager | Orca for the team, T3 Code for threads |
+- **Model = the brain.** It thinks and writes, but on its own it can't open a file or press a button. Claude, GPT, Gemini and DeepSeek are models.
+- **Harness = the desk and hands.** The software that lets a model read files, use tools and run things on a real computer: Claude Code, Codex, OpenCode.
+- **Bot = an employee.** A model in a harness, given a job title, memory, standing instructions, a schedule and its own Home Chat. My five heads are bots.
+- **Control plane = the office manager.** The place that starts, watches and steers many bots and threads at once. Orca does this for the team, T3 Code for coding threads.
+
+The practical use: when something goes wrong, ask which layer failed. A weak answer is usually the model. A tool that didn't run is the harness. A job done the wrong way is the bot's instructions. Work that never started is the control plane.
 
 ### API vs MCP, in simple terms
 
@@ -137,12 +135,12 @@ Nothing extra, which I also marked "super significant". This runs on my £20/mon
 
 ChatGPT is the front door, not the worker. The heavy work still runs where it already did:
 
-| Subscription | Per month | Job |
+| Subscription | £/month | Job |
 |---|---:|---|
-| ChatGPT Plus | £20 | The front door: Live voice and the plugins |
-| Claude | £100 | Heavy thinking and the main coding threads |
-| OpenCode Go | £10 | Cheap DeepSeek workers for bulk jobs |
-| Google AI Pro | £20 | Google Deep Research, run by the Head of R&D |
+| ChatGPT Plus | 20 | Voice front door |
+| Claude | 100 | Heavy thinking |
+| OpenCode Go | 10 | Cheap workers |
+| Google AI Pro | 20 | Deep Research |
 
 Before this, I was already thinking of:
 
