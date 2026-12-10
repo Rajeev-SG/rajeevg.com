@@ -65,6 +65,17 @@ jobs:
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
 
+      # Same contract as article-local-ci: the runner's browser cache is not a
+      # guarantee, so the browsers come from the lockfile each run.
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Install the browsers this proof drives
+        run: pnpm exec playwright install chromium-headless-shell webkit
+
       - name: Check the route configuration
         run: pnpm exec vitest run src/lib/__tests__/interfaces-route.test.ts
 
