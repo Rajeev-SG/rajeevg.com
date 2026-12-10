@@ -59,10 +59,16 @@ jobs:
             exit 1
           fi
           # The ref must exist as an exact branch or tag in this repository.
-          code=$(curl -sS -o /dev/null -w '%{http_code}' \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/git/ref/$REF" || echo 000)
+          # The API needs the fully qualified form: a bare branch name 404s for
+          # any branch containing a slash, which is every feature branch.
+          code=""
+          for prefix in heads tags; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/git/ref/$prefix/$REF" || echo 000)
+            [[ "$code" == "200" ]] && break
+          done
           if [[ "$code" != "200" ]]; then
             echo "::error::Ref '$REF' does not resolve to an exact branch or tag in $GITHUB_REPOSITORY (HTTP $code)."
             exit 1
