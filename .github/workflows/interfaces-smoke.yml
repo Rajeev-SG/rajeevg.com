@@ -74,7 +74,7 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install the browsers this proof drives
-        run: pnpm exec playwright install chromium webkit
+        run: pnpm exec playwright install chromium-headless-shell webkit
 
       - name: Check the route configuration
         run: pnpm exec vitest run src/lib/__tests__/interfaces-route.test.ts
