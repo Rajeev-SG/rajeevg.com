@@ -51,46 +51,50 @@ production off.
 
 ### Why an exact branch name for the escape hatch
 
-Three facts were verified end to end on 2026-09-14 by pushing commits and
+The policy itself was verified on 2026-09-14 by pushing unique commits and
 reading the deployment list back from the Vercel API:
 
 - The `*`/`**` `false` catch-alls do suppress ordinary branches. Pushing
   `chore/vercel-main-only-deployments` (a unique commit, no prior deployment)
   with this policy produced **zero** deployments.
-- An exact branch name listed as `true` deploys a preview even while the
-  catch-alls also match it. `manual-preview` and `preview-probe` each built one.
 - When no catch-all is present, an unlisted branch deploys. A config of only
   `{ "main": true }` allowed an ordinary branch to build. This is why the
   catch-alls are required, and why removing them silently re-enables previews.
 
-The escape hatch is an exact name rather than a `preview/**` glob because the
-exact name is what was directly observed to work. Glob behaviour is **not**
-claimed either way: several probe branches shared a single commit SHA, and
-Vercel returns the existing deployment instead of creating a second one for a
-SHA it has already built, so those probes could not distinguish "glob ignored"
-from "SHA already deployed". An exact name avoids the question entirely and is
-therefore what the workflow uses.
+**The escape hatch is not working, and never has.** Vercel's docs say a branch
+matching one `true` rule deploys even when a `false` rule also matches, and an
+exact name was chosen over a `preview/**` glob for that reason. In practice the
+project has created no `Preview` deployment since this policy landed on
+`main` (2026-09-14), and the two `manual-preview` pushes on 2026-12-10
+produced no Vercel report at all on the pushed commits. The `Preview` records
+that appeared on 14 September predate the policy commit, so the original
+verification was read off probe branches whose own commits still carried the
+old config, exactly the trap described above.
+
+Until the project's Git settings are fixed, the workflow fails in three
+minutes with that cause named rather than polling for fifteen.
 
 ## Getting a preview on demand
 
-Two supported ways, both of which leave the automatic policy untouched.
-
-**1. The `Preview on demand` workflow (no local setup).**
-Run `.github/workflows/preview-on-demand.yml` from the Actions tab
-(*Run workflow*). Optionally give it a ref (branch, tag or SHA). It
-force-pushes that ref to the branch `manual-preview`, which the policy above
-enables, and prints the preview URL in the run summary. Only that one preview
-branch ever exists. Deleting it afterwards does not remove the deployment.
-
-**2. The Vercel CLI, from your machine.**
+**The Vercel CLI, from a machine signed in to the account that owns the
+project** (the `rajeevgills-projects` team, which is a different Vercel login
+from the `vercel` CLI default on this Mac):
 
 ```bash
-vercel deploy            # preview of the working tree
-vercel deploy --prod     # production
+vercel deploy --yes     # preview of the working tree
+vercel link             # once, in a checkout, if not linked
 ```
 
-The CLI deployment path is not affected by `git.deploymentEnabled`; it builds
-whatever you point it at. The project is linked already (`.vercel/`).
+It prints the preview URL. The CLI path is not affected by
+`git.deploymentEnabled`; it builds whatever you point it at.
+
+**Not currently working: the `Preview on demand` workflow.** It force-pushes
+the requested ref to `manual-preview` and reports the URL; the push succeeds,
+but the project creates no deployment for that branch (see above). It now
+fails in three minutes and says so, instead of polling for fifteen. Either
+enable preview deployments for the branch in the Vercel project settings, or
+give CI a project-scoped `VERCEL_TOKEN` so the workflow can run
+`vercel deploy` itself.
 
 ## What still works
 

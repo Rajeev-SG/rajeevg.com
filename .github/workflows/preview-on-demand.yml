@@ -135,8 +135,40 @@ jobs:
           # No -e: a transient GitHub API error (secondary rate limit, 5xx) must
           # not abort the poll; retry on the next iteration instead.
           set -uo pipefail
+          # Vercel reports on the commit before it builds, through a "Vercel"
+          # commit status or a check run from the Vercel app. Silence for three
+          # minutes means the project's Git settings suppressed this commit, and
+          # the 15-minute poll below could only ever time out with a misleading
+          # message. Fail fast and name the cause instead.
           deadline=$((SECONDS + 900))
           url=""
+          sign_of_life=""
+          for _ in $(seq 1 9); do
+            reports=$(curl -sSL -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$SHA/status" 2>/dev/null || echo '{}')
+            checks=$(curl -sSL -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs" 2>/dev/null || echo '{}')
+            n_status=$(printf '%s' "$reports" | jq -r '[(.statuses // [])[] | select((.context // "" | ascii_downcase) | contains("vercel"))] | length' 2>/dev/null || echo 0)
+            n_checks=$(printf '%s' "$checks" | jq -r '[(.check_runs // [])[] | select(((.app.slug // "" | ascii_downcase) == "vercel") or ((.name // "" | ascii_downcase) | contains("vercel")))] | length' 2>/dev/null || echo 0)
+            if [[ "${n_status:-0}" -gt 0 || "${n_checks:-0}" -gt 0 ]]; then
+              sign_of_life=1
+              break
+            fi
+            sleep 20
+          done
+          if [[ -z "$sign_of_life" ]]; then
+            echo "::error::Vercel reported nothing on commit $SHA within 3 minutes of the push to 'manual-preview', so it will not build a preview: the project's Git configuration suppresses this branch. The vercel.json escape hatch has produced no Preview deployment since the main-only policy landed (verified 2026-12-10 against the Deployments API). Enable preview deployments for the project, or deploy with the Vercel CLI from an account that owns the project."
+            {
+              echo "### No preview: Vercel suppressed the branch"
+              echo
+              echo "Commit \`$SHA\` was pushed to \`manual-preview\` and Vercel never reported on it."
+              echo "Nothing will build for this branch until the project's Git settings allow it."
+              echo "See \`docs/vercel-deployments.md\`, \\"Getting a preview on demand\\"."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           while (( SECONDS < deadline )); do
             deps=$(curl -sSL -H "Accept: application/vnd.github+json" \
               -H "Authorization: Bearer $GH_TOKEN" \
