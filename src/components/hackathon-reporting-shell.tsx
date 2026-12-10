@@ -340,8 +340,8 @@ export function HackathonReportingShell({
               <p className="text-sm leading-6 text-muted-foreground">{summary}</p>
               <div className="flex flex-wrap gap-2 pt-2">
                 <Button asChild variant="outline" size="sm">
-                  <Link href="https://vote.rajeevg.com" rel="noreferrer" target="_blank">
-                    Live voting app
+                  <Link href="https://github.com/Rajeev-SG/hackathon-voting-prototype" rel="noreferrer" target="_blank">
+                    Voting app source
                   </Link>
                 </Button>
                 <Button asChild variant="ghost" size="sm">

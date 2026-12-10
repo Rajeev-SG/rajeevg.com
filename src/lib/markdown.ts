@@ -27,7 +27,8 @@ function page(title: string, pathname: string, content: string, status = 200): M
 function projectList() {
   return getPortfolioProjects()
     .map((project) => {
-      const links = [`[Live site](${project.liveUrl})`]
+      const links: string[] = []
+      if (project.liveUrl) links.push(`[Live site](${project.liveUrl})`)
       if (project.githubUrl) links.push(`[Source](${project.githubUrl})`)
       return `## ${project.title}\n\n**${project.category}.** ${project.tagline}\n\n${project.summary}\n\n${links.join(" | ")}`
     })
@@ -51,7 +52,7 @@ function homePage() {
 
 ${getPortfolioProjects()
   .filter((project) => ["open-gtm-index", "local-llm-lab", "hackathon-voting-app"].includes(project.slug))
-  .map((project) => `- [${project.title}](${project.liveUrl}) - ${project.tagline}`)
+  .map((project) => `- [${project.title}](${project.liveUrl ?? project.githubUrl}) - ${project.tagline}`)
   .join("\n")}
 
 ## Recent writing
@@ -105,7 +106,11 @@ rajeevg.com has no public site-wide API, OAuth, webhooks, or MCP server. Treat t
 ${getPortfolioProjects()
   .filter((project) => project.githubUrl)
   .slice(0, 6)
-  .map((project) => `- [${project.title}](${project.liveUrl}) | [GitHub source](${project.githubUrl})`)
+  .map((project) =>
+    project.liveUrl
+      ? `- [${project.title}](${project.liveUrl}) | [GitHub source](${project.githubUrl})`
+      : `- ${project.title} | [GitHub source](${project.githubUrl})`,
+  )
   .join("\n")}`,
   )
 }
