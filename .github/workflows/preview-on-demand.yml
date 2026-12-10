@@ -89,24 +89,44 @@ jobs:
           sha="$(git rev-parse HEAD)"
           # Vercel reuses a deployment for a SHA it has already built, so a
           # second push of the same commit produces no new deployment and the
-          # poll below could never find one. Report the existing URL and stop.
+          # poll below could never find one. Report the existing outcome and
+          # stop — including a failed build, which a re-run would otherwise
+          # wait out for fifteen minutes and then blame on the build queue.
           deps=$(curl -sSL -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GH_TOKEN" \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/deployments?sha=$sha&per_page=20" || echo '[]')
-          dep_id=$(printf '%s' "$deps" | jq -r 'if type=="array" then (map(select((.environment // "" | ascii_downcase)=="preview"))[0].id // "") else "" end' 2>/dev/null || echo "")
-          if [[ -n "$dep_id" ]]; then
+          dep_ids=$(printf '%s' "$deps" | jq -r 'if type=="array" then (.[] | select((.environment // "" | ascii_downcase)=="preview") | .id | tostring) else empty end' 2>/dev/null || true)
+          url=""
+          failed=""
+          for dep_id in ${dep_ids:-}; do
             st=$(curl -sSL -H "Accept: application/vnd.github+json" \
               -H "Authorization: Bearer $GH_TOKEN" \
               "https://api.github.com/repos/$GITHUB_REPOSITORY/deployments/$dep_id/statuses?per_page=20" || echo '[]')
-            url=$(printf '%s' "$st" | jq -r 'if type=="array" then (map(select(.state=="success" and (.environment_url // "")!=""))[0].environment_url // "") else "" end' 2>/dev/null || echo "")
+            url=$(printf '%s' "$st" | jq -r 'if type=="array" then (map(select(.state=="success" and (.environment_url // "")!=""))[0].environment_url // "") else "" end' 2>/dev/null || true)
+            if [[ -z "$url" ]] && [[ -z "$failed" ]]; then
+              failed=$(printf '%s' "$st" | jq -r 'if type=="array" then ([.[] | select(.state=="failure" or .state=="error")][0].description // "") else "" end' 2>/dev/null || true)
+            fi
+          done
+          if [[ -n "$url" ]]; then
             {
               echo "### Vercel preview"
               echo
-              echo "Commit \`$sha\` already has a preview deployment: ${url:-<no URL recorded>}"
+              echo "Commit \`$sha\` already has a preview deployment: $url"
               echo
               echo "Push a new commit if you need a fresh build for this ref."
             } >> "$GITHUB_STEP_SUMMARY"
             echo "already-deployed=true" >> "$GITHUB_OUTPUT"
+          elif [[ -n "$failed" ]]; then
+            echo "::error::Vercel's preview build for $sha failed: $failed. Vercel reuses the build for a known SHA, so re-running this workflow will not rebuild it; push a new commit on the branch."
+            {
+              echo "### Vercel preview failed"
+              echo
+              echo "Commit \`$sha\`: $failed"
+              echo
+              echo "The build log is on that deployment in the Vercel project. Vercel reuses"
+              echo "a build for a known SHA, so push a new commit to retry."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           else
             echo "already-deployed=false" >> "$GITHUB_OUTPUT"
           fi
@@ -137,6 +157,7 @@ jobs:
           set -uo pipefail
           deadline=$((SECONDS + 900))
           url=""
+          failed=""
           while (( SECONDS < deadline )); do
             deps=$(curl -sSL -H "Accept: application/vnd.github+json" \
               -H "Authorization: Bearer $GH_TOKEN" \
@@ -148,9 +169,28 @@ jobs:
                 "https://api.github.com/repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=20" 2>/dev/null || echo '[]')
               url=$(printf '%s' "$st" | jq -r 'if type=="array" then (map(select(.state=="success" and (.environment_url // "")!=""))[0].environment_url // "") else "" end' 2>/dev/null)
               [[ -n "$url" ]] && break 2
+              if [[ -z "$failed" ]]; then
+                failed=$(printf '%s' "$st" | jq -r 'if type=="array" then ([.[] | select(.state=="failure" or .state=="error")][0].description // "") else "" end' 2>/dev/null)
+              fi
             done
+            # A failed build is terminal: Vercel will not retry it, and waiting
+            # out the deadline would report the queue as the cause.
+            [[ -n "$failed" ]] && break
             sleep 20
           done
+          if [[ -z "$url" ]] && [[ -n "$failed" ]]; then
+            echo "::error::Vercel's preview build for $SHA failed: $failed. The build log is on that deployment in the Vercel project; push a new commit to retry."
+            {
+              echo "### Vercel preview failed"
+              echo
+              echo "- Commit: \`$SHA\`"
+              echo "- $failed"
+              echo
+              echo "The build log is on that deployment in the Vercel project. Vercel reuses"
+              echo "a build for a known SHA, so push a new commit to retry."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           if [[ -z "$url" ]]; then
             # Say what actually happened instead of a bare timeout. Two things
             # are common and produce no URL: the project builds one deployment
