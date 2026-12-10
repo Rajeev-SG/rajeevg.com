@@ -35,9 +35,10 @@ export type SearchConsolePeriodResult = {
   error?: string
 }
 
+// UTC arithmetic throughout: the date strings are UTC, so local setDate crosses DST and shifts a day.
 function isoDaysAgo(days: number) {
   const d = new Date()
-  d.setDate(d.getDate() - days)
+  d.setUTCDate(d.getUTCDate() - days)
   return d.toISOString().slice(0, 10)
 }
 
@@ -164,7 +165,7 @@ export async function getSearchConsolePeriodMetrics(
   const days = clampRange(options.days ?? DEFAULT_DAYS)
   const endDate = options.endDate ?? isoDaysAgo(3) // GSC data typically lags ~3 days
   const start = new Date(endDate)
-  start.setDate(start.getDate() - days)
+  start.setUTCDate(start.getUTCDate() - days)
   const startDate = start.toISOString().slice(0, 10)
   const siteUrl = getSiteUrl()
 
