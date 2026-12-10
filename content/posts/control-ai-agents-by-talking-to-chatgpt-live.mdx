@@ -1,0 +1,210 @@
+---
+title: "How I control all my AI agents by talking to ChatGPT Live"
+slug: "control-ai-agents-by-talking-to-chatgpt-live"
+date: "2026-12-10"
+description: "ChatGPT Live voice is now the single front door to my five AI bots and my coding threads. How it works, why a live conversation beats dictation, what it costs, and how to set up your own."
+tags: [ai, agents, chatgpt, voice, mcp, orchestration, cost]
+draft: false
+image: /images/editorial/voice-front-door/01-one-voice-many-hands.png
+---
+
+I can now run my whole AI agent setup by talking to ChatGPT on my phone. Five AI "heads" with job titles, plus the coding threads on my computers, all sit behind one voice conversation. I ask, it delegates, and later I ask what came back.
+
+My reaction when it first worked, word for word:
+
+> "Holy shit. So now I have a single point of entry into basically my entire agentic world all through just talking to ChatGPT live."
+
+This article explains the setup in plain English, why it matters more than it sounds, what it costs, where it falls short, and how to build your own. It's written for people who lean on AI agents every day but don't want to become engineers to do it.
+
+**In one minute**
+
+- **What:** ChatGPT's Live voice mode reaches my agents through two private plugins: one for my bot team (run in an app called [Orca](https://orca.dev)) and one for my coding threads (run in an app called T3 Code).
+- **Why it matters:** it's a live conversation, not dictation. ChatGPT can see what my bots and threads are doing, and the bots bring their own tools.
+- **Cost:** nothing extra. It runs on a £20/month ChatGPT Plus plan. The heavy work still runs on the subscriptions I already pay for.
+- **Can you copy it?** Yes, if your agents can be reached through MCP, the standard plug that AI apps use to reach tools. Most of the setup can be done by asking an agent to do it.
+
+## The setup in one picture
+
+<ArticleDiagramFigure
+  src="/images/editorial/voice-front-door/01-one-voice-many-hands.svg"
+  mobileSrc="/images/editorial/voice-front-door/01-one-voice-many-hands-mobile.svg"
+  alt="System map. On the left, I talk to ChatGPT Live voice on my phone. ChatGPT, the front door, holds two private plugins, Orca team and T3 Code. A secure tunnel that my own computer dials out to OpenAI carries their requests to my Mac, where Orca runs five AI heads (Manager, Private Office; Head of Ventures; Head of R&D; Head of Agency Ops; Head of Tech), each with its own tools, and T3 Code runs coding threads on Claude, DeepSeek and Codex across my Mac and an always-on server."
+  caption="ChatGPT is the front door, not the worker. Requests travel through a tunnel my own Mac opens, so nothing on it is exposed to the internet."
+  editableHref="/downloads/voice-front-door/01-one-voice-many-hands.drawio"
+  editableLabel="Download the editable draw.io source"
+  date="10 December 2026"
+/>
+
+There are three layers.
+
+1. **The front door: ChatGPT Live voice.** I talk to it on my Android phone like a phone call. It's the only thing I speak to.
+2. **The team: five AI heads in Orca.** Each one is always on and has a job title, its own memory, standing instructions, scheduled jobs and tools. Each has a **Home Chat**, a running conversation where its work and its reports live.
+3. **The engine room: T3 Code.** This is where coding and agent threads run, on my Mac and on other machines I've linked to it, using Claude, DeepSeek and Codex.
+
+The five heads, and what each one looks after:
+
+| Head | Looks after |
+|---|---|
+| Manager, Private Office | Calendar, life admin, property and finances |
+| Head of Ventures | Growth and revenue for my startups |
+| Head of R&D | Research across finance, e-commerce, startups, AI and the economy; runs Google Deep Research for anyone who asks |
+| Head of Agency Ops | Media-operations work for my agency job, using my logged-in work browser |
+| Head of Tech | Servers, measurement, security, backups and the agent fleet itself |
+
+From ChatGPT I can list the heads, send any of them a task, read their latest replies, check or run their scheduled jobs, and list, start, message and read T3 threads. A task I send lands in that head's Home Chat exactly as if I'd typed it there.
+
+## Live, not dictation
+
+Voice input on its own isn't new. Dictation turns your speech into a typed message. You still have to know what you want before you start, say it in one go, then wait and read.
+
+> "The maddest and best thing about this whole thing is the fact that it's live chat, not dictation."
+
+Live voice is a two-way conversation. You can interrupt, change direction halfway through a sentence, and it talks back while you think. That changes what you can delegate.
+
+<ArticleDiagramFigure
+  src="/images/editorial/voice-front-door/04-dictation-vs-live.svg"
+  mobileSrc="/images/editorial/voice-front-door/04-dictation-vs-live-mobile.svg"
+  alt="Comparison of two ways of giving the same instruction. Dictation: you compose the whole request in your head, send one long message, wait, then read a long reply and start again. Live: a back-and-forth where you think out loud, ChatGPT asks a clarifying question, checks what a bot reported, sends the task after an on-screen tap, and answers a follow-up, all in one conversation."
+  caption="With dictation, the thinking has to happen before you speak. With Live, it happens during the conversation."
+  editableHref="/downloads/voice-front-door/04-dictation-vs-live.drawio"
+  editableLabel="Download the editable draw.io source"
+  date="10 December 2026"
+/>
+
+The best way to describe it: **Live is a call with a chief of staff who can delegate.** You can think out loud, work out the request as you go, and ask follow-ups about what a bot just said. When I wrote that sentence down, my note next to it was "super significant!"
+
+## Why it works: a chief of staff who knows where things stand
+
+Three more things make this more than a voice remote control. I marked each one "super significant" when I listed them.
+
+**It knows your situation.** ChatGPT can read what my bots and T3 threads are doing and what they reported back. I'm not briefing it from scratch each time; I'm talking to something that can check where things stand before it answers.
+
+**The bots bring their own tools.** My heads already have access to my calendar and Gmail, my logged-in browser, Google Deep Research and a pool of cheap DeepSeek workers. ChatGPT doesn't need its own connection to any of them. It asks the right head, and the head uses its tools. As I put it:
+
+> "super sig, because i dont have to manually run deep research reports and deep research reports can be run by any bot (upon request to rnd),etc"
+
+**It reaches beyond one computer.** T3 can start threads on my other linked machines, not just the Mac. In my words: "super significant, at least if [the Mac] is offline we have options!"
+
+Here's what happens to one spoken request, from start to finish.
+
+<ArticleDiagramFigure
+  src="/images/editorial/voice-front-door/02-what-happens-when-you-speak.svg"
+  mobileSrc="/images/editorial/voice-front-door/02-what-happens-when-you-speak-mobile.svg"
+  alt="Numbered journey of one spoken request. I speak to ChatGPT Live; it works out the request with me and checks status; I tap approve on screen; the request travels through the secure tunnel to Orca, which posts it into the right head's Home Chat; the head uses its own tools and workers; the call can end while the work continues; later I ask what came back and ChatGPT reads the head's latest reply and summarises it out loud."
+  caption="The call can end while the work carries on. When I call back, ChatGPT reads what the head reported and tells me."
+  editableHref="/downloads/voice-front-door/02-what-happens-when-you-speak.drawio"
+  editableLabel="Download the editable draw.io source"
+  date="10 December 2026"
+/>
+
+## Model, harness, bot, control plane: the words that matter
+
+If you use agents a lot, you'll have heard these words used loosely. They describe different layers, and knowing which is which tells you what to buy, what to build and what to blame when something goes wrong.
+
+<ArticleDiagramFigure
+  src="/images/editorial/voice-front-door/03-plain-english-map.svg"
+  mobileSrc="/images/editorial/voice-front-door/03-plain-english-map-mobile.svg"
+  alt="Plain-English map of the agent stack. A model is the raw talent; a harness is the desk and kit that let it act; a bot is a named member of staff with a job, memory, instructions and a schedule; a control plane is the operations room where you see and steer many bots and threads. At the edges, APIs are service counters built for software, and MCP is a standard plug that lets any AI app find and use tools."
+  caption="The same plug, MCP, that gives a bot your calendar also gives ChatGPT your bots."
+  editableHref="/downloads/voice-front-door/03-plain-english-map.drawio"
+  editableLabel="Download the editable draw.io source"
+  date="10 December 2026"
+/>
+
+| Word | Plain English | Everyday version | In my setup |
+|---|---|---|---|
+| **Model** | The AI that reads and writes. On its own it can only answer. | A brilliant new hire on day one | Claude, GPT, DeepSeek, Gemini |
+| **Harness** | The software around a model that lets it act: open files, use tools, keep notes, ask permission. | The desk, laptop and building pass | Claude Code, Codex, OpenCode, the ChatGPT app |
+| **Bot** | A model in a harness, given a job title, standing instructions, memory and a schedule. | A named member of staff | The five heads in Orca |
+| **Control plane** | The place where you see and steer many bots and threads at once. | The operations room | Orca for the team, T3 Code for threads |
+
+### API vs MCP, in simple terms
+
+You've probably used both through your agents without needing to know the difference.
+
+- An **API** is a service counter built for software. Each service has its own counter with its own forms, and a request has to be filled in exactly right. Your calendar, your email and your analytics each have one.
+- **MCP** (Model Context Protocol) is a standard plug for AI apps. An MCP server tells any AI app, "here are the things I can do, and here is how to ask." It often sits in front of one or more APIs and does the form-filling for them.
+
+ChatGPT's private plugins are MCP servers. That's the whole trick: the same kind of plug that gives a bot access to your calendar can give ChatGPT access to your bots.
+
+## What it costs
+
+Nothing extra, which I also marked "super significant". This runs on my £20/month ChatGPT Plus plan, which includes 3 hours of Live voice a day ([OpenAI help centre](https://help.openai.com/en/articles/20001274-chatgpt-voice)).
+
+ChatGPT is the front door, not the worker. The heavy work still runs where it already did:
+
+| Subscription | Per month | Job |
+|---|---:|---|
+| ChatGPT Plus | £20 | The front door: Live voice and the plugins |
+| Claude | £100 | Heavy thinking and the main coding threads |
+| OpenCode Go | £10 | Cheap DeepSeek workers for bulk jobs |
+| Google AI Pro | £20 | Google Deep Research, run by the Head of R&D |
+
+Before this, I was already thinking of:
+
+> "just demoting [Codex] and ChatGPT purely to use its live conversational feature as like my single point of entry into like my entire agentic setup."
+
+That's now how it works. The goal from here: "I would like to just use it through live voice as a single point of entry everywhere."
+
+If you want the wider version of this cost logic, see [Token maxxing](/blog/token-maxxing-getting-more-useful-ai-work-for-less-money).
+
+## What runs where, and the honest limits
+
+<ArticleDiagramFigure
+  src="/images/editorial/voice-front-door/05-what-runs-where.svg"
+  mobileSrc="/images/editorial/voice-front-door/05-what-runs-where-mobile.svg"
+  alt="Where each part runs and what still works when the laptop is off. ChatGPT runs in OpenAI's cloud and always answers. Orca and its five heads run on the Mac, so they can only be reached while the Mac is on. T3 Code runs on the Mac and on an always-on server, so voice can still reach T3 through a second connection when the laptop is off."
+  caption="ChatGPT is always reachable. Orca needs the Mac awake. T3 has a second connection on an always-on server."
+  editableHref="/downloads/voice-front-door/05-what-runs-where.drawio"
+  editableLabel="Download the editable draw.io source"
+  date="10 December 2026"
+/>
+
+- **The Mac must be on.** Both connections run from it. For T3 there's a backup: a second connection on an always-on server, so voice still reaches T3 when the laptop is off. The same trick would work for any other machine that runs T3.
+- **Approvals are a tap, not a word.** Anything that sends a task or starts a thread asks me to approve it on screen. ChatGPT doesn't support spoken approval. I'd keep it that way for anything that sends or spends.
+- **Long replies come back as a preview.** If a head writes a long report, ChatGPT gets the start of it. The full text is still in that head's Home Chat.
+- **Only Orca and T3 are connected so far.** Anything else gets done by asking a head that has the tool.
+- **Live voice has a daily cap.** On Plus it's 3 hours in a rolling 24-hour window.
+
+One note on alternatives: OpenAI also lets you use voice to coordinate agents in the ChatGPT desktop app. The plugin route is what makes it work from the phone app, including on Android.
+
+## Set up your own
+
+You don't need my exact tools. You need agents that can be reached through MCP, and ChatGPT on a plan with Live voice.
+
+1. **Decide where your agents live.** That could be a bot app like Orca, a coding-agent app like T3 Code, or any agent tool that offers an MCP server. If yours does, you're most of the way there.
+2. **Connect it to ChatGPT as a private plugin.** If it runs on your own computer, use OpenAI's [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels): a small program you run that dials out to OpenAI, so nothing is opened up to the internet and only your ChatGPT account can use it. If it's a cloud service with its own MCP address, add that directly.
+3. **Let an agent do the fiddly bit.** I didn't hand-type any of this. Ask your coding agent: *"Connect my [tool]'s MCP server to ChatGPT through OpenAI's Secure MCP Tunnel, then prove it works from a real ChatGPT chat."* Insist on that last part.
+4. **Give each bot a job, not a personality.** A title, what it looks after, which tools it may use, and how to report back. Short reports read well out loud. Mine are told to lead with the outcome and keep it to about 100 words.
+5. **Keep the approvals on** for anything that sends a message, spends money or starts work.
+6. **Practise three moves:** delegate ("ask R&D to…"), check in ("what's running?"), and follow up ("what did Tech say about the backups?").
+
+How I know it works: on 10 December 2026, in a real ChatGPT chat, it listed all five heads, read back the Head of Tech's latest reply, and listed my recent T3 threads with their status.
+
+If you want to go further, the ideas here build on earlier pieces: [a remote control plane for cheap coding workers](/blog/how-i-built-a-chatgpt-controlled-remote-coding-workflow), [what should be an agent and what should be normal code](/blog/what-should-be-an-agent), and [agent ops for people who don't run infrastructure](/blog/agent-ops-for-people-who-dont-run-infrastructure). If you're earlier on the journey, start with [moving from AI pilots to business value](/blog/from-ai-pilots-to-business-value).
+
+## FAQ
+
+### Can ChatGPT's voice mode control other apps?
+
+Yes. Live voice can use the plugins and connected apps available to your account. If an action needs approval, ChatGPT asks you to confirm it on screen.
+
+### How long can I use ChatGPT Live voice each day?
+
+On ChatGPT Plus it's 3 hours in a rolling 24-hour window. Higher plans get more. Check OpenAI's help centre for the current numbers.
+
+### What's the difference between a ChatGPT plugin and MCP?
+
+MCP is the standard plug. A plugin is how your ChatGPT account installs one. My two plugins are private MCP servers that only my account can use.
+
+### Does it work on Android?
+
+Yes. I use it from the ChatGPT app on an Android phone.
+
+### What is OpenAI's Secure MCP Tunnel?
+
+An outbound-only connection from a machine you control to OpenAI. ChatGPT can then reach an MCP server on that machine without you opening it to the internet.
+
+### Do I need to be technical?
+
+Not very. You need to know what you want each bot to do and be willing to ask an agent to do the setup, then check it really works. The hard part is deciding the jobs, not writing code.

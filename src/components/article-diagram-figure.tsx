@@ -4,6 +4,8 @@ type ArticleDiagramFigureProps = {
   src: string
   alt: string
   caption: string
+  /** Optional portrait layout served below the md breakpoint instead of a swipeable wide figure. */
+  mobileSrc?: string
   slug?: string
   date?: string
   editableHref?: string
@@ -15,6 +17,7 @@ export function ArticleDiagramFigure({
   src,
   alt,
   caption,
+  mobileSrc,
   slug,
   date,
   editableHref,
@@ -24,21 +27,25 @@ export function ArticleDiagramFigure({
   return (
     <figure className={cn("my-10 overflow-hidden rounded-2xl border bg-card shadow-sm", className)}>
       <div className="overflow-x-auto">
-        <div className="min-w-[720px] px-2 py-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={src}
-            alt={alt}
-            loading="lazy"
-            decoding="async"
-            className="mx-auto block w-full max-w-full bg-background object-contain"
-          />
+        <div className={cn("px-2 py-3", !mobileSrc && "min-w-[720px]")}>
+          <picture>
+            {mobileSrc ? <source media="(max-width: 767px)" srcSet={mobileSrc} /> : null}
+            <img
+              src={src}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              className="mx-auto block h-auto w-full max-w-full bg-background object-contain"
+            />
+          </picture>
         </div>
       </div>
       <figcaption className="border-t bg-card px-4 py-3 text-sm leading-6 text-muted-foreground">
-        <span className="block sm:hidden text-xs font-medium text-foreground/70">
-          Swipe to see the full diagram.
-        </span>
+        {mobileSrc ? null : (
+          <span className="block sm:hidden text-xs font-medium text-foreground/70">
+            Swipe to see the full diagram.
+          </span>
+        )}
         {caption}
         {date ? <span className="text-xs"> Evidence date: {date}.</span> : null}
         {editableHref ? (
