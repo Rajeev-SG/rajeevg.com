@@ -35,6 +35,7 @@ export type SearchConsolePeriodResult = {
   error?: string
 }
 
+// UTC arithmetic throughout: the date strings are UTC, so local setDate crosses DST and shifts a day.
 function isoDaysAgo(days: number) {
   const d = new Date()
   d.setUTCDate(d.getUTCDate() - days)
