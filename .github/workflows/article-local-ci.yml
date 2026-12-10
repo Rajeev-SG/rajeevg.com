@@ -75,6 +75,19 @@ jobs:
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
 
+      # The runner's browser cache cannot be trusted: a Playwright upgrade moves
+      # the revision it needs, and a half-finished download leaves a directory
+      # without the executable. Provision from the lockfile every run (a no-op
+      # when the revisions are already present) and keep them across runs.
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Install the browsers this proof drives
+        run: pnpm exec playwright install chromium webkit
+
       - name: Discover changed articles
         id: articles
         shell: bash
