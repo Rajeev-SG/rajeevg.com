@@ -18,7 +18,7 @@ This article explains the setup in plain English, why it matters more than it so
 
 **In one minute**
 
-- **What:** ChatGPT's Live voice mode reaches my agents through two private plugins: one for my bot team (run in an app called [Orca](https://orca.dev)) and one for my coding threads (run in an app called T3 Code).
+- **What:** ChatGPT's Live voice mode reaches my agents through private plugins: one for my bot team (run in an app called [Orca](https://orca.dev)) and two for my coding threads (run in an app called T3 Code), one on my Mac and a backup on an always-on server.
 - **Why it matters:** it's a live conversation, not dictation. ChatGPT can see what my bots and threads are doing, and the bots bring their own tools.
 - **Cost:** nothing extra. It runs on a £20/month ChatGPT Plus plan. The heavy work still runs on the subscriptions I already pay for.
 - **Can you copy it?** Yes, if your agents can be reached through MCP, the standard plug that AI apps use to reach tools. Most of the setup can be done by asking an agent to do it.
@@ -26,10 +26,11 @@ This article explains the setup in plain English, why it matters more than it so
 ## The setup in one picture
 
 <ArticleDiagramFigure
+  wide
   src="/images/editorial/voice-front-door/01-one-voice-many-hands.svg"
   mobileSrc="/images/editorial/voice-front-door/01-one-voice-many-hands-mobile.svg"
-  alt="System map. On the left, I talk to ChatGPT Live voice on my phone. ChatGPT, the front door, holds two private plugins, Orca team and T3 Code. A secure tunnel that my own computer dials out to OpenAI carries their requests to my Mac, where Orca runs five AI heads (Manager, Private Office; Head of Ventures; Head of R&D; Head of Agency Ops; Head of Tech), each with its own tools, and T3 Code runs coding threads on Claude, DeepSeek and Codex across my Mac and an always-on server."
-  caption="ChatGPT is the front door, not the worker. Requests travel through a tunnel my own Mac opens, so nothing on it is exposed to the internet."
+  alt="System map titled One voice, many hands. 1, I talk to ChatGPT Live on my phone. 2, ChatGPT Live is the front desk and holds three private plugins: Orca team, T3 Code, and T3 Code on a backup server. 3, a private tunnel that my machines dial out on, so nothing is open to the internet and only my ChatGPT account gets in. 4, the plugins reach my team in Orca on the Mac (Private Office, Head of Ventures, Head of R&D, Head of Agency Ops and Head of Tech, each with its own tools such as Gmail, Calendar, Google Deep Research and a work browser) and the engines: T3 Code on the Mac and on an always-on server, running worker threads on Claude, DeepSeek and Codex. 5, I hear the answer. A footer notes the £20 front door and the limits: tap to approve on screen, and the Mac must be on for the team."
+  caption="ChatGPT is the front door, not the worker. Requests travel through tunnels that my own machines dial out on, so nothing is exposed to the internet."
   editableHref="/downloads/voice-front-door/01-one-voice-many-hands.drawio"
   editableLabel="Download the editable draw.io source"
   date="10 December 2026"
@@ -62,10 +63,11 @@ Voice input on its own isn't new. Dictation turns your speech into a typed messa
 Live voice is a two-way conversation. You can interrupt, change direction halfway through a sentence, and it talks back while you think. That changes what you can delegate.
 
 <ArticleDiagramFigure
+  wide
   src="/images/editorial/voice-front-door/04-dictation-vs-live.svg"
   mobileSrc="/images/editorial/voice-front-door/04-dictation-vs-live-mobile.svg"
-  alt="Comparison of two ways of giving the same instruction. Dictation: you compose the whole request in your head, send one long message, wait, then read a long reply and start again. Live: a back-and-forth where you think out loud, ChatGPT asks a clarifying question, checks what a bot reported, sends the task after an on-screen tap, and answers a follow-up, all in one conversation."
-  caption="With dictation, the thinking has to happen before you speak. With Live, it happens during the conversation."
+  alt="Two bands showing the same stretch of time. Dictation: you work it all out in your head, say it in one go, it turns into text, you fix it and send, then wait, read the whole text reply and start again. Live conversation: you ask for Ventures to price something, interrupt to switch the job to R&D, ChatGPT confirms and mentions a coding thread that just finished, you tap to approve and R&D starts researching while you keep talking, think out loud about checking rivals, ChatGPT adds that to R&D's brief, and you ask a follow-up."
+  caption="With dictation, the thinking has to happen before you speak. With Live, it happens during the conversation, while your team is already working."
   editableHref="/downloads/voice-front-door/04-dictation-vs-live.drawio"
   editableLabel="Download the editable draw.io source"
   date="10 December 2026"
@@ -85,13 +87,14 @@ Three more things make this more than a voice remote control. I marked each one 
 
 **It reaches beyond one computer.** T3 can start threads on my other linked machines, not just the Mac. In my words: "super significant, at least if [the Mac] is offline we have options!"
 
-Here's what happens to one spoken request, from start to finish.
+Here's what happens to an example request, from start to finish. You don't wait on the line while the work happens.
 
 <ArticleDiagramFigure
+  wide
   src="/images/editorial/voice-front-door/02-what-happens-when-you-speak.svg"
   mobileSrc="/images/editorial/voice-front-door/02-what-happens-when-you-speak-mobile.svg"
-  alt="Numbered journey of one spoken request. I speak to ChatGPT Live; it works out the request with me and checks status; I tap approve on screen; the request travels through the secure tunnel to Orca, which posts it into the right head's Home Chat; the head uses its own tools and workers; the call can end while the work continues; later I ask what came back and ChatGPT reads the head's latest reply and summarises it out loud."
-  caption="The call can end while the work carries on. When I call back, ChatGPT reads what the head reported and tells me."
+  alt="Seven numbered steps for an example request: ask Head of R&D for a deep research report. 1, you say it. 2, ChatGPT works out what you mean and picks the Orca team plugin. 3, you tap Approve on screen, because spoken approval isn't supported. 4, it travels through the private tunnel, which a small program on the Mac dials out on. 5, it lands in Head of R&D's Home Chat exactly as if you had typed it. 6, R&D runs Google Deep Research and hands bulk work to cheap workers. 7, the reply comes back and ChatGPT tells you what R&D found; long replies arrive as a preview. A timeline underneath shows you keep talking about other things while the research runs for minutes."
+  caption="Sending the task takes seconds; the research takes minutes. You keep talking in between, and ChatGPT tells you what came back."
   editableHref="/downloads/voice-front-door/02-what-happens-when-you-speak.drawio"
   editableLabel="Download the editable draw.io source"
   date="10 December 2026"
@@ -102,9 +105,10 @@ Here's what happens to one spoken request, from start to finish.
 If you use agents a lot, you'll have heard these words used loosely. They describe different layers, and knowing which is which tells you what to buy, what to build and what to blame when something goes wrong.
 
 <ArticleDiagramFigure
+  wide
   src="/images/editorial/voice-front-door/03-plain-english-map.svg"
   mobileSrc="/images/editorial/voice-front-door/03-plain-english-map-mobile.svg"
-  alt="Plain-English map of the agent stack. A model is the raw talent; a harness is the desk and kit that let it act; a bot is a named member of staff with a job, memory, instructions and a schedule; a control plane is the operations room where you see and steer many bots and threads. At the edges, APIs are service counters built for software, and MCP is a standard plug that lets any AI app find and use tools."
+  alt="Six AI words drawn as one office, read from the inside out. 1, the model is the brain. 2, the harness is the desk and hands that let it act. 3, a bot is an employee: a brain at a desk with a job title, memory, instructions, a schedule and a Home Chat. 4, the control plane is the office manager that steers many bots and coding threads, such as Orca and T3 Code. Outside the office, 5, an API is a service counter for one program, and 6, MCP is a universal plug with a menu, which is how ChatGPT's voice front door plugs into the office."
   caption="The same plug, MCP, that gives a bot your calendar also gives ChatGPT your bots."
   editableHref="/downloads/voice-front-door/03-plain-english-map.drawio"
   editableLabel="Download the editable draw.io source"
@@ -113,17 +117,17 @@ If you use agents a lot, you'll have heard these words used loosely. They descri
 
 | Word | Plain English | Everyday version | In my setup |
 |---|---|---|---|
-| **Model** | The AI that reads and writes. On its own it can only answer. | A brilliant new hire on day one | Claude, GPT, DeepSeek, Gemini |
-| **Harness** | The software around a model that lets it act: open files, use tools, keep notes, ask permission. | The desk, laptop and building pass | Claude Code, Codex, OpenCode, the ChatGPT app |
-| **Bot** | A model in a harness, given a job title, standing instructions, memory and a schedule. | A named member of staff | The five heads in Orca |
-| **Control plane** | The place where you see and steer many bots and threads at once. | The operations room | Orca for the team, T3 Code for threads |
+| **Model** | The AI that thinks and writes. On its own it can't open a file or press a button. | The brain | Claude, GPT, Gemini, DeepSeek |
+| **Harness** | The software around a model that lets it act: read files, use tools, run things on a real computer. | The desk and hands | Claude Code, Codex, OpenCode |
+| **Bot** | A model in a harness, given a job title, memory, standing instructions, a schedule and its own Home Chat. | An employee | The five heads in Orca |
+| **Control plane** | The place that starts, watches and steers many bots and threads at once. | The office manager | Orca for the team, T3 Code for threads |
 
 ### API vs MCP, in simple terms
 
 You've probably used both through your agents without needing to know the difference.
 
-- An **API** is a service counter built for software. Each service has its own counter with its own forms, and a request has to be filled in exactly right. Your calendar, your email and your analytics each have one.
-- **MCP** (Model Context Protocol) is a standard plug for AI apps. An MCP server tells any AI app, "here are the things I can do, and here is how to ask." It often sits in front of one or more APIs and does the form-filling for them.
+- An **API** is a service counter: one program's own window for its data and actions. It's built for programmers, and every counter works differently. Gmail has one; so does Google Calendar.
+- **MCP** (Model Context Protocol) is a universal plug with a menu. Every app gets the same plug shape, and the menu tells any AI which tools exist and how to use them. An MCP server often sits in front of one or more APIs and does the counter work for the AI.
 
 ChatGPT's private plugins are MCP servers. That's the whole trick: the same kind of plug that gives a bot access to your calendar can give ChatGPT access to your bots.
 
@@ -151,16 +155,17 @@ If you want the wider version of this cost logic, see [Token maxxing](/blog/toke
 ## What runs where, and the honest limits
 
 <ArticleDiagramFigure
+  wide
   src="/images/editorial/voice-front-door/05-what-runs-where.svg"
   mobileSrc="/images/editorial/voice-front-door/05-what-runs-where-mobile.svg"
-  alt="Where each part runs and what still works when the laptop is off. ChatGPT runs in OpenAI's cloud and always answers. Orca and its five heads run on the Mac, so they can only be reached while the Mac is on. T3 Code runs on the Mac and on an always-on server, so voice can still reach T3 through a second connection when the laptop is off."
-  caption="ChatGPT is always reachable. Orca needs the Mac awake. T3 has a second connection on an always-on server."
+  alt="Where each part runs, and what still works with the Mac off. Your phone runs the ChatGPT app with Live voice. OpenAI's cloud runs ChatGPT, the front desk, and three private plugins: Orca team, T3 Code and T3 Code on a backup server. Tunnels, dialled out from my machines, connect the plugins to my Mac, which runs Orca's five heads, T3 Code and the logged-in browser that Agency Ops works in, and to an always-on server that runs a T3 Code backup. A table shows that with the Mac on everything works; with the Mac off, Orca's team pauses, T3 Code on the Mac and the browser are off, and the T3 Code backup still takes coding jobs."
+  caption="Switch the Mac off and the team pauses until it's back. The always-on server keeps T3 Code taking jobs."
   editableHref="/downloads/voice-front-door/05-what-runs-where.drawio"
   editableLabel="Download the editable draw.io source"
   date="10 December 2026"
 />
 
-- **The Mac must be on.** Both connections run from it. For T3 there's a backup: a second connection on an always-on server, so voice still reaches T3 when the laptop is off. The same trick would work for any other machine that runs T3.
+- **The Mac must be on for the team.** The Orca connection runs from the Mac, so if it's asleep the heads can't be reached. T3 has a backup: a second connection on an always-on server, so voice still reaches T3 when the laptop is off. The same trick would work for any other machine that runs T3.
 - **Approvals are a tap, not a word.** Anything that sends a task or starts a thread asks me to approve it on screen. ChatGPT doesn't support spoken approval. I'd keep it that way for anything that sends or spends.
 - **Long replies come back as a preview.** If a head writes a long report, ChatGPT gets the start of it. The full text is still in that head's Home Chat.
 - **Only Orca and T3 are connected so far.** Anything else gets done by asking a head that has the tool.
@@ -195,7 +200,7 @@ On ChatGPT Plus it's 3 hours in a rolling 24-hour window. Higher plans get more.
 
 ### What's the difference between a ChatGPT plugin and MCP?
 
-MCP is the standard plug. A plugin is how your ChatGPT account installs one. My two plugins are private MCP servers that only my account can use.
+MCP is the standard plug. A plugin is how your ChatGPT account installs one. My plugins are private MCP servers that only my account can use.
 
 ### Does it work on Android?
 
