@@ -75,6 +75,14 @@ time, so a preview queued behind a production build can lose its whole window
 and then be superseded without ever reporting. When that happens the run now
 names it instead of printing a bare timeout.
 
+A build can also fail. `66b7e54c` was pushed to `manual-preview` at 21:57 on
+2026-12-10 and its Vercel build failed part-way through; the run reports that
+failure, with Vercel's own wording, as soon as Vercel records it. Vercel reuses
+the build it already has for a known SHA, so re-running the workflow for the
+same commit will not rebuild it — push a new commit instead. That failed build
+was of an October commit, so it says nothing about `main` or about a fresh
+branch; check the deployment's build log before reading anything into it.
+
 ## Getting a preview on demand
 
 Two supported ways, both of which leave the automatic policy untouched.
@@ -91,7 +99,9 @@ so a preview queued behind a production deploy can miss the workflow's 15-minute
 window. If it does, the run says why and the URL still appears on the commit and
 in the Vercel project's deployment list; ask again once nothing is building.
 Requesting a new preview replaces the commit on `manual-preview`, which silently
-abandons the previous one mid-build.
+abandons the previous one mid-build. If Vercel's build fails, the run fails
+straight away and quotes Vercel's reason; fix the branch and push a new commit
+before asking again, because Vercel will not rebuild a SHA it has already built.
 
 **2. The Vercel CLI, from a machine signed in to the account that owns the
 project** (the `rajeevgills-projects` team, a different Vercel login from the
