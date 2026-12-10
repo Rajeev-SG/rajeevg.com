@@ -174,7 +174,7 @@ const diagrams = [
       { from: [420, 278], to: [480, 278], label: "score" },
       { from: [800, 278], to: [890, 278], label: "publish" },
     ],
-    footer: "Evidence date: 20 Jul 2026  ·  open-gtm-index.vercel.app · open source on GitHub",
+    footer: "Evidence date: 20 Jul 2026  ·  open source on GitHub",
   },
   {
     slug: "model-intelligence-maintainer",
@@ -222,7 +222,7 @@ const diagrams = [
       { from: [420, 278], to: [480, 278], label: "configure" },
       { from: [800, 278], to: [890, 278], label: "publish" },
     ],
-    footer: "Evidence date: 30 May 2026  ·  vote.rajeevg.com · open source on GitHub",
+    footer: "Evidence date: 30 May 2026  ·  open source on GitHub",
   },
   {
     slug: "agent-orchestra",

@@ -165,7 +165,7 @@ export async function getSearchConsolePeriodMetrics(
   const days = clampRange(options.days ?? DEFAULT_DAYS)
   const endDate = options.endDate ?? isoDaysAgo(3) // GSC data typically lags ~3 days
   const start = new Date(endDate)
-  start.setUTCDate(start.getUTCDate() - days)
+  start.setUTCDate(start.getUTCDate() - days) // UTC so a DST change can't add a day
   const startDate = start.toISOString().slice(0, 10)
   const siteUrl = getSiteUrl()
 
