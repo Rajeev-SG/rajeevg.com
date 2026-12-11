@@ -2,7 +2,8 @@
 title: "How I control all my AI agents by talking to ChatGPT Live"
 slug: "control-ai-agents-by-talking-to-chatgpt-live"
 date: "2026-12-10"
-description: "ChatGPT Live voice is now the single front door to my five AI bots and my coding threads. How it works, why a live conversation beats dictation, what it costs, and how to set up your own."
+updated: "2026-12-11"
+description: "ChatGPT Live voice is now the front door to my five AI bots and my coding threads, and since 11 December so is live chat in the Claude app. How it works, why a live conversation beats dictation, what it costs, and how to set up your own."
 tags: [ai, agents, chatgpt, voice, mcp, orchestration, cost]
 draft: false
 image: /images/editorial/voice-front-door/01-one-voice-many-hands.png
@@ -22,6 +23,7 @@ This article explains the setup in plain English, why it matters more than it so
 - **Why it matters:** it's a live conversation, not dictation. ChatGPT can see what my bots and threads are doing, and the bots bring their own tools.
 - **Cost:** nothing extra. It runs on a £20/month ChatGPT Plus plan. The heavy work still runs on the subscriptions I already pay for.
 - **Can you copy it?** Yes, if your agents can be reached through MCP, the standard plug that AI apps use to reach tools. Most of the setup can be done by asking an agent to do it.
+- **Update, 11 December:** Claude is now part of the setup too. Live chat in the Claude mobile app reaches the same bots and coding threads. [Jump to the update](#update-claude-has-joined-the-setup).
 
 ## The setup in one picture
 
@@ -38,7 +40,7 @@ This article explains the setup in plain English, why it matters more than it so
 
 There are three layers.
 
-1. **The front door: ChatGPT Live voice.** I talk to it on my Android phone like a phone call. It's the only thing I speak to.
+1. **The front door: ChatGPT Live voice.** I talk to it on my Android phone like a phone call. Since 11 December, live chat in the Claude app can do the same job ([more below](#update-claude-has-joined-the-setup)).
 2. **The team: five AI heads in Orca.** Each one has a job title, its own memory, standing instructions, scheduled jobs and tools. Each has a **Home Chat**, a running conversation where its work and its reports live.
 3. **The engine room: T3 Code.** This is where coding and agent threads run, on my Mac and on other machines I've linked to it, using Claude, DeepSeek and Codex.
 
@@ -97,6 +99,18 @@ Here's what happens to an example request, from start to finish. You don't wait 
   editableLabel="Download the editable draw.io source"
   date="10 December 2026"
 />
+
+## Update: Claude has joined the setup
+
+*Added 11 December 2026.*
+
+A day after this article went live, I added Claude. The same three private connections, my Orca team, T3 Code and the T3 Code backup server, are now custom connectors in my Claude account. So I can open live chat in the Claude mobile app, just talk, and wield the same thing: a very powerful, fully featured set of agentic tools through T3 Code, and my bots through Orca.
+
+I find this really cool. Live chat makes it easy to talk and work naturally while I've got a whole load of different things on the go, and every one of them can be handled in quite advanced ways, because behind the conversation sit all the capabilities my bots and threads already have. Now there are two live voice front doors into my agentic world instead of one, and I can use whichever suits the moment.
+
+The proof is this section. I asked for it by voice, in live chat in the Claude app. Claude handed the request to a T3 Code thread, which found this article, wrote the update and published it through the site's normal review flow.
+
+It costs nothing extra either: it runs on the Claude plan that's already in the cost table below. The connection works a little differently from ChatGPT's (see [Set up your own](#set-up-your-own)), but the bots, threads and tools behind it are exactly the same.
 
 ## Model, harness, bot, control plane: the words that matter
 
@@ -176,7 +190,7 @@ One note on alternatives: OpenAI also lets you use voice to coordinate agents in
 You don't need my exact tools. You need agents that can be reached through MCP, and ChatGPT on a plan with Live voice.
 
 1. **Decide where your agents live.** That could be a bot app like Orca, a coding-agent app like T3 Code, or any agent tool that offers an MCP server. If yours does, you're most of the way there.
-2. **Connect it to ChatGPT as a private plugin.** If it runs on your own computer, use OpenAI's [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels): a small program you run that dials out to OpenAI, so nothing is opened up to the internet and only your ChatGPT account can use it. If it's a cloud service with its own MCP address, add that directly.
+2. **Connect it to ChatGPT as a private plugin.** If it runs on your own computer, use OpenAI's [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels): a small program you run that dials out to OpenAI, so nothing is opened up to the internet and only your ChatGPT account can use it. If it's a cloud service with its own MCP address, add that directly. For Claude, add it as a custom connector instead. Claude's servers need a normal public web address, so I put mine behind Cloudflare tunnels, which also dial out from my machines, and each connector signs in with a secret key.
 3. **Let an agent do the fiddly bit.** I didn't hand-type any of this. Ask your coding agent: *"Connect my [tool]'s MCP server to ChatGPT through OpenAI's Secure MCP Tunnel, then prove it works from a real ChatGPT chat."* Insist on that last part.
 4. **Give each bot a job, not a personality.** A title, what it looks after, which tools it may use, and how to report back. Short reports read well out loud. Mine are told to lead with the outcome and keep it to about 100 words.
 5. **Keep the approvals on** for anything that sends a message, spends money or starts work.
