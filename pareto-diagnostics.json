@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-10T20:57:45.555Z",
+  "generatedAt": "2026-12-11T22:02:25.388Z",
   "note": "Upstream records the canonical join layer could not place. Reason codes: not_in_alias_map (needs a curated alias; also the regression signal when identity fully verifies), org_unknown (new org), creator_name_mismatch (upstream renamed a creator), no_aa_counterpart (OpenRouter-only, no AA quality source), variant_excluded (effort-variant or batch/contributor record excluded by design).",
   "sources": {
     "aa": {
-      "upstreamRecords": 789,
-      "upstreamModelCount": 789,
-      "upstreamScoredModelCount": 103
+      "upstreamRecords": 799,
+      "upstreamModelCount": 799,
+      "upstreamScoredModelCount": 107
     },
     "openrouter": {
-      "upstreamRecords": 474
+      "upstreamRecords": 466
     }
   },
   "diagnostics": [
@@ -294,6 +294,13 @@
     },
     {
       "source": "aa",
+      "sourceId": "gpt-6-3-astra-low",
+      "displayName": "GPT-6.3 Astra (Low) (OpenAI)",
+      "reasonCode": "variant_excluded",
+      "org": "OpenAI"
+    },
+    {
+      "source": "aa",
       "sourceId": "gpt-6-1-terra-non-reasoning",
       "displayName": "GPT-6.1 Terra (Non-reasoning) (OpenAI)",
       "reasonCode": "not_in_alias_map",
@@ -483,6 +490,13 @@
     },
     {
       "source": "aa",
+      "sourceId": "qwen4-35b-a3b-high",
+      "displayName": "Qwen4 35B A3B (High) (Alibaba)",
+      "reasonCode": "variant_excluded",
+      "org": "Alibaba"
+    },
+    {
+      "source": "aa",
       "sourceId": "llama-3-3-nemotron-super-49b-reasoning",
       "displayName": "Llama 3.3 Nemotron Super 49B v1 (Reasoning) (NVIDIA)",
       "reasonCode": "not_in_alias_map",
@@ -655,6 +669,13 @@
       "displayName": "Mistral Small 3.1 (Mistral)",
       "reasonCode": "not_in_alias_map",
       "org": "Mistral"
+    },
+    {
+      "source": "aa",
+      "sourceId": "gpt-6-3-astra-xhigh",
+      "displayName": "GPT-6.3 Astra (Xhigh) (OpenAI)",
+      "reasonCode": "variant_excluded",
+      "org": "OpenAI"
     },
     {
       "source": "aa",
@@ -1040,30 +1061,9 @@
       "displayName": "Claude Fable 5.1 (Medium, Default Fallback) (Anthropic)",
       "reasonCode": "variant_excluded",
       "org": "Anthropic"
-    },
-    {
-      "source": "aa",
-      "sourceId": "gpt-6-1-sol-high",
-      "displayName": "GPT-6.1 Sol (High) (OpenAI)",
-      "reasonCode": "variant_excluded",
-      "org": "OpenAI"
-    },
-    {
-      "source": "aa",
-      "sourceId": "lfm2-5-vl-1-6b",
-      "displayName": "LFM2.5-VL-1.6B (Liquid AI)",
-      "reasonCode": "not_in_alias_map",
-      "org": "Liquid AI"
-    },
-    {
-      "source": "aa",
-      "sourceId": "jt-mini",
-      "displayName": "JT-MINI (China Mobile)",
-      "reasonCode": "not_in_alias_map",
-      "org": "China Mobile"
     }
   ],
-  "diagnosticCount": 956,
+  "diagnosticCount": 960,
   "truncated": true,
   "excludedUnscored": [
     {
@@ -1080,7 +1080,22 @@
       "canonicalId": "moonshotai-kimi-k2",
       "aaSlug": "kimi-k2",
       "reason": "aa_slug_unscored"
+    },
+    {
+      "canonicalId": "openai-o3",
+      "aaSlug": "o3",
+      "reason": "aa_slug_unscored"
+    },
+    {
+      "canonicalId": "openai-o3-pro",
+      "aaSlug": "o3-pro",
+      "reason": "aa_slug_unscored"
+    },
+    {
+      "canonicalId": "tencent-hy3",
+      "aaSlug": "hy3",
+      "reason": "aa_slug_unscored"
     }
   ],
-  "excludedUnscoredCount": 3
+  "excludedUnscoredCount": 6
 }
