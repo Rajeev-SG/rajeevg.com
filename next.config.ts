@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import type { NextConfig } from "next";
 
@@ -8,6 +9,18 @@ if (!process.env.VELITE_STARTED && isDev) {
   import("velite")
     .then((m) => m.build({ watch: true, clean: false }))
     .catch((err) => console.error("Velite build failed:", err))
+}
+
+// Error-report release: the git SHA. CLI deploys upload no .git, so pass it:
+//   vercel deploy --prod --build-env GLITCHTIP_RELEASE=$(git rev-parse --short=12 HEAD)
+function gitSha() {
+  if (process.env.GLITCHTIP_RELEASE) return process.env.GLITCHTIP_RELEASE
+  if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 12)
+  try {
+    return execSync("git rev-parse --short=12 HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim()
+  } catch {
+    return ""
+  }
 }
 
 const nextConfig: NextConfig = {
@@ -22,6 +35,10 @@ const nextConfig: NextConfig = {
     SITE_BUILD_HASH: process.env.VERCEL_GIT_COMMIT_SHA
       ? createHash("sha256").update(process.env.VERCEL_GIT_COMMIT_SHA).digest("hex").slice(0, 16)
       : "local",
+    // Error reporting (src/lib/error-monitoring.ts): on in Vercel production
+    // and preview builds only; the DSN comes from NEXT_PUBLIC_GLITCHTIP_DSN.
+    NEXT_PUBLIC_GLITCHTIP_ENV: process.env.VERCEL_ENV ?? "development",
+    NEXT_PUBLIC_GLITCHTIP_RELEASE: gitSha(),
   },
   // mermaid-isomorphic must stay a real Node require: bundling it breaks
   // `path.resolve` ({} shim) during page-data collection.
@@ -94,6 +111,11 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
     ];
+  },
+  // Keep the error-reporting SDK small: drop its tracing and debug code.
+  webpack(config, { webpack }) {
+    config.plugins.push(new webpack.DefinePlugin({ __SENTRY_DEBUG__: false, __SENTRY_TRACING__: false }))
+    return config
   },
   outputFileTracingIncludes: {
     "/markdown-content": ["./content/posts/**/*.{md,mdx}"],

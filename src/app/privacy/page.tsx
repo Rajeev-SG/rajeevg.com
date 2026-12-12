@@ -116,7 +116,9 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold text-foreground">5. Third-party processors</h2>
           <p>
             Depending on your consent choice, data may be processed by Google and Vercel as service
-            providers for analytics delivery, infrastructure, and site operations.
+            providers for analytics delivery, infrastructure, and site operations. Site errors go to
+            a self-hosted error monitor with email addresses and phone numbers removed; it is not
+            analytics and does not depend on your consent choice.
           </p>
         </div>
 
