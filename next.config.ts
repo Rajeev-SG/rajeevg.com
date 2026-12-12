@@ -11,8 +11,10 @@ if (!process.env.VELITE_STARTED && isDev) {
     .catch((err) => console.error("Velite build failed:", err))
 }
 
-// Error-report release: the commit Vercel built, else the local git SHA.
+// Error-report release: the git SHA. CLI deploys upload no .git, so pass it:
+//   vercel deploy --prod --build-env GLITCHTIP_RELEASE=$(git rev-parse --short=12 HEAD)
 function gitSha() {
+  if (process.env.GLITCHTIP_RELEASE) return process.env.GLITCHTIP_RELEASE
   if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 12)
   try {
     return execSync("git rev-parse --short=12 HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim()
