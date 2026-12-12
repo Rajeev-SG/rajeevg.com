@@ -1,15 +1,15 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-11T22:02:23.949Z",
+    "fetchedAt": "2026-12-12T20:49:25.198Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-11T22:02:25.388Z",
+  "generatedAt": "2026-12-12T20:49:26.894Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-11T22:02:23.949Z",
+    "aaFetchedAt": "2026-12-12T20:49:25.198Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-11T22:02:25.227Z",
+    "openrouterFetchedAt": "2026-12-12T20:49:26.667Z",
     "openrouterStatus": "ok",
     "arenaFetchedAt": null,
     "arenaStatus": "pending",
@@ -621,8 +621,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro",
-        "inputPricePerMillion": 0.51221,
-        "outputPricePerMillion": 1.5862,
+        "inputPricePerMillion": 0.8899999999999999,
+        "outputPricePerMillion": 1.5069,
         "contextLength": 1048576,
         "createdAtUnix": 1777000679
       },
@@ -649,8 +649,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4.1-flash",
-        "inputPricePerMillion": 0.049999999999999996,
-        "outputPricePerMillion": 0.48,
+        "inputPricePerMillion": 0.15,
+        "outputPricePerMillion": 0.19999999999999998,
         "contextLength": 1048576,
         "createdAtUnix": 1789021285
       },
@@ -677,8 +677,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4.1-flash-1017",
-        "inputPricePerMillion": 0.045,
-        "outputPricePerMillion": 0.25,
+        "inputPricePerMillion": 0.15,
+        "outputPricePerMillion": 0.6,
         "contextLength": 1048576,
         "createdAtUnix": 1792225624
       },
@@ -1741,8 +1741,8 @@
       },
       "openrouter": {
         "modelId": "moonshotai/kimi-k3",
-        "inputPricePerMillion": 0.192,
-        "outputPricePerMillion": 15.9,
+        "inputPricePerMillion": 1.5,
+        "outputPricePerMillion": 7.5,
         "contextLength": 1048576,
         "createdAtUnix": 1784215858
       },
@@ -3365,8 +3365,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.6-35b-a3b",
-        "inputPricePerMillion": 0.12,
-        "outputPricePerMillion": 0.8999999999999999,
+        "inputPricePerMillion": 0.117,
+        "outputPricePerMillion": 0.878,
         "contextLength": 262144,
         "createdAtUnix": 1777260255
       },
@@ -3673,8 +3673,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.8-flash",
-        "inputPricePerMillion": 0.113,
-        "outputPricePerMillion": 0.382,
+        "inputPricePerMillion": 0.15,
+        "outputPricePerMillion": 0.47,
         "contextLength": 1000000,
         "createdAtUnix": 1787773060
       },
@@ -3723,8 +3723,8 @@
       },
       "openrouter": {
         "modelId": "thinkingmachines/inkling",
-        "inputPricePerMillion": 1.25,
-        "outputPricePerMillion": 5.0625,
+        "inputPricePerMillion": 1.2,
+        "outputPricePerMillion": 5,
         "contextLength": 1048576,
         "createdAtUnix": 1784325956
       },
@@ -4395,8 +4395,8 @@
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.3-flash",
-        "inputPricePerMillion": 0.105,
-        "outputPricePerMillion": 0.33999999999999997,
+        "inputPricePerMillion": 0.074,
+        "outputPricePerMillion": 0.24,
         "contextLength": 1048576,
         "createdAtUnix": 1787752741
       },
