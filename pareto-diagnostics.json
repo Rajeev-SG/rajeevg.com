@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T20:49:26.894Z",
+  "generatedAt": "2026-12-13T19:59:28.746Z",
   "note": "Upstream records the canonical join layer could not place. Reason codes: not_in_alias_map (needs a curated alias; also the regression signal when identity fully verifies), org_unknown (new org), creator_name_mismatch (upstream renamed a creator), no_aa_counterpart (OpenRouter-only, no AA quality source), variant_excluded (effort-variant or batch/contributor record excluded by design).",
   "sources": {
     "aa": {
@@ -1051,9 +1051,9 @@
     {
       "source": "aa",
       "sourceId": "nex-n2-pro",
-      "displayName": "Nex-N2-Pro (Based on Qwen3.5-397B-A17B) (Nex AGI)",
+      "displayName": "Nex-N2-Pro (Based on Qwen3.5-397B-A17B) (Shanghai Innovation Institute)",
       "reasonCode": "not_in_alias_map",
-      "org": "Nex AGI"
+      "org": "Shanghai Innovation Institute"
     },
     {
       "source": "aa",
