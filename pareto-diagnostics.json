@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T16:02:16.350Z",
+  "generatedAt": "2026-12-16T23:27:30.558Z",
   "note": "Upstream records the canonical join layer could not place. Reason codes: not_in_alias_map (needs a curated alias; also the regression signal when identity fully verifies), org_unknown (new org), creator_name_mismatch (upstream renamed a creator), no_aa_counterpart (OpenRouter-only, no AA quality source), variant_excluded (effort-variant or batch/contributor record excluded by design).",
   "sources": {
     "aa": {
@@ -757,9 +757,9 @@
     {
       "source": "aa",
       "sourceId": "glm-5-4-low",
-      "displayName": "GLM-5.4 (Low) (Z AI)",
+      "displayName": "GLM-5.4 (Low) (Z.ai)",
       "reasonCode": "variant_excluded",
-      "org": "Z AI"
+      "org": "Z.ai"
     },
     {
       "source": "aa",
@@ -890,9 +890,9 @@
     {
       "source": "aa",
       "sourceId": "glm-4-5v-reasoning",
-      "displayName": "GLM-4.5V (Reasoning) (Z AI)",
+      "displayName": "GLM-4.5V (Reasoning) (Z.ai)",
       "reasonCode": "not_in_alias_map",
-      "org": "Z AI"
+      "org": "Z.ai"
     },
     {
       "source": "aa",
