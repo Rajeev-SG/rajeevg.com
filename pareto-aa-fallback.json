@@ -1,15 +1,15 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-16T01:17:33.190Z",
+    "fetchedAt": "2026-12-16T16:02:14.834Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-16T01:17:41.987Z",
+  "generatedAt": "2026-12-16T16:02:16.350Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-16T01:17:33.190Z",
+    "aaFetchedAt": "2026-12-16T16:02:14.834Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-16T01:17:41.814Z",
+    "openrouterFetchedAt": "2026-12-16T16:02:16.104Z",
     "openrouterStatus": "ok",
     "arenaFetchedAt": null,
     "arenaStatus": "pending",
@@ -621,8 +621,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro",
-        "inputPricePerMillion": 0.59164,
-        "outputPricePerMillion": 1.5239,
+        "inputPricePerMillion": 0.84683,
+        "outputPricePerMillion": 1.5228000000000002,
         "contextLength": 1048576,
         "createdAtUnix": 1777000679
       },
@@ -677,8 +677,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4.1-flash-1017",
-        "inputPricePerMillion": 0.036,
-        "outputPricePerMillion": 0.5,
+        "inputPricePerMillion": 0.045,
+        "outputPricePerMillion": 0.25,
         "contextLength": 1048576,
         "createdAtUnix": 1792225624
       },
@@ -761,8 +761,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro-0813",
-        "inputPricePerMillion": 1.32,
-        "outputPricePerMillion": 3.9600000000000004,
+        "inputPricePerMillion": 0.66,
+        "outputPricePerMillion": 1.9800000000000002,
         "contextLength": 1048576,
         "createdAtUnix": 1786549364
       },
@@ -1221,6 +1221,34 @@
       }
     },
     {
+      "canonicalId": "meta-muse-ember-1.1",
+      "displayName": "Muse Ember 1.1",
+      "organisation": "Meta",
+      "releaseDate": "2026-12-08",
+      "aa": {
+        "slug": "muse-ember-1-1",
+        "intelligenceIndex": 41,
+        "codingIndex": null,
+        "agenticIndex": null,
+        "costPerTaskUsd": 0.0773,
+        "throughputTokensPerSecond": null,
+        "latencyTtfbSeconds": null,
+        "intelligenceIndexVersion": 5
+      },
+      "openrouter": {
+        "modelId": "meta/muse-ember-1.1",
+        "inputPricePerMillion": 0.07,
+        "outputPricePerMillion": 0.35,
+        "contextLength": 1048576,
+        "createdAtUnix": 1796741635
+      },
+      "arena": {
+        "overall": null,
+        "webdev": null,
+        "agent": null
+      }
+    },
+    {
       "canonicalId": "meta-muse-glimmer-30b",
       "displayName": "Muse Glimmer 30B",
       "organisation": "Meta",
@@ -1517,8 +1545,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.075,
+        "outputPricePerMillion": 0.3,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -3253,8 +3281,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.5-35b-a3b",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 1,
+        "inputPricePerMillion": 0.065,
+        "outputPricePerMillion": 0.75,
         "contextLength": 262144,
         "createdAtUnix": 1772053822
       },
@@ -3309,8 +3337,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.5-9b",
-        "inputPricePerMillion": 0.074,
-        "outputPricePerMillion": 0.109,
+        "inputPricePerMillion": 0.08499999999999999,
+        "outputPricePerMillion": 0.125,
         "contextLength": 262144,
         "createdAtUnix": 1773152396
       },
@@ -4339,8 +4367,8 @@
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.1",
-        "inputPricePerMillion": 0.9393999999999999,
-        "outputPricePerMillion": 2.9524,
+        "inputPricePerMillion": 1.4,
+        "outputPricePerMillion": 4.4,
         "contextLength": 204800,
         "createdAtUnix": 1775578025
       },
