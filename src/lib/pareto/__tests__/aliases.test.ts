@@ -55,6 +55,13 @@ expect(resolveArenaName("muse-spark-1.2")?.canonicalId).toBe("meta-muse-spark-1.
   });
 });
 
+describe("Qwen3.8 Flash canary (OpenRouter id survives AA slug qwen3-8-flash-next)", () => {
+  it("Qwen3.8 Flash resolves AA slug and OpenRouter id to one canonical", () => {
+    expect(resolveAaSlug("qwen3-8-flash-next")?.canonicalId).toBe("qwen3.8-flash");
+    expect(resolveOpenRouterId("qwen/qwen3.8-flash")?.canonicalId).toBe("qwen3.8-flash");
+  });
+});
+
 describe("deterministic links", () => {
   it("builds safe OpenRouter and AA links from source ids/slugs", () => {
     expect(openRouterModelUrl("openai/gpt-5")).toBe("https://openrouter.ai/openai/gpt-5");
