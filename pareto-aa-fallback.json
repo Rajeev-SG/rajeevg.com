@@ -1,15 +1,15 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-16T23:27:29.386Z",
+    "fetchedAt": "2026-12-17T11:50:32.842Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-16T23:27:30.558Z",
+  "generatedAt": "2026-12-17T11:50:34.016Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-16T23:27:29.386Z",
+    "aaFetchedAt": "2026-12-17T11:50:32.842Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-16T23:27:30.388Z",
+    "openrouterFetchedAt": "2026-12-17T11:50:33.792Z",
     "openrouterStatus": "ok",
     "arenaFetchedAt": null,
     "arenaStatus": "pending",
@@ -621,8 +621,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro",
-        "inputPricePerMillion": 0.65417,
-        "outputPricePerMillion": 1.5592000000000001,
+        "inputPricePerMillion": 0.888188,
+        "outputPricePerMillion": 1.5082,
         "contextLength": 1048576,
         "createdAtUnix": 1777000679
       },
@@ -677,8 +677,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4.1-flash-1017",
-        "inputPricePerMillion": 0.09999999999999999,
-        "outputPricePerMillion": 0.39999999999999997,
+        "inputPricePerMillion": 0.045,
+        "outputPricePerMillion": 0.25,
         "contextLength": 1048576,
         "createdAtUnix": 1792225624
       },
@@ -705,8 +705,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v3.2",
-        "inputPricePerMillion": 0.28,
-        "outputPricePerMillion": 0.42,
+        "inputPricePerMillion": 0.26,
+        "outputPricePerMillion": 0.38,
         "contextLength": 163840,
         "createdAtUnix": 1764594642
       },
@@ -1545,8 +1545,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.075,
-        "outputPricePerMillion": 0.3,
+        "inputPricePerMillion": 0.15,
+        "outputPricePerMillion": 0.6,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -1797,7 +1797,7 @@
       },
       "openrouter": {
         "modelId": "moonshotai/kimi-k3.1-pro",
-        "inputPricePerMillion": 0.21,
+        "inputPricePerMillion": 0.207,
         "outputPricePerMillion": 8.1,
         "contextLength": 1048576,
         "createdAtUnix": 1792778188
@@ -1825,8 +1825,8 @@
       },
       "openrouter": {
         "modelId": "nvidia/nemotron-3-ultra-550b-a55b",
-        "inputPricePerMillion": 0.5,
-        "outputPricePerMillion": 2.2,
+        "inputPricePerMillion": 0.3,
+        "outputPricePerMillion": 1.2,
         "contextLength": 262144,
         "createdAtUnix": 1780551208
       },
@@ -3309,8 +3309,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.5-397b-a17b",
-        "inputPricePerMillion": 0.6,
-        "outputPricePerMillion": 3.5999999999999996,
+        "inputPricePerMillion": 0.44999999999999996,
+        "outputPricePerMillion": 3,
         "contextLength": 262144,
         "createdAtUnix": 1771223018
       },
@@ -3517,34 +3517,6 @@
       }
     },
     {
-      "canonicalId": "qwen-qwen3.8-flash-next",
-      "displayName": "Qwen3.8 Flash Next",
-      "organisation": "Alibaba",
-      "releaseDate": "2026-08-26",
-      "aa": {
-        "slug": "qwen3-8-flash-next",
-        "intelligenceIndex": 28,
-        "codingIndex": null,
-        "agenticIndex": null,
-        "costPerTaskUsd": 0.57,
-        "throughputTokensPerSecond": null,
-        "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
-      },
-      "openrouter": {
-        "modelId": "qwen/qwen3.8-flash-next",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.5,
-        "contextLength": 262144,
-        "createdAtUnix": 1797366751
-      },
-      "arena": {
-        "overall": null,
-        "webdev": null,
-        "agent": null
-      }
-    },
-    {
       "canonicalId": "qwen-qwen4-35b-a3b",
       "displayName": "Qwen4 35B A3B",
       "organisation": "Alibaba",
@@ -3561,8 +3533,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen4-35b-a3b",
-        "inputPricePerMillion": 0.024,
-        "outputPricePerMillion": 0.144,
+        "inputPricePerMillion": 0.02,
+        "outputPricePerMillion": 0.15,
         "contextLength": 1048576,
         "createdAtUnix": 1796350868
       },
@@ -3716,16 +3688,16 @@
       "canonicalId": "qwen3.8-flash",
       "displayName": "Qwen3.8 Flash",
       "organisation": "Alibaba",
-      "releaseDate": null,
+      "releaseDate": "2026-08-26",
       "aa": {
-        "slug": null,
-        "intelligenceIndex": null,
+        "slug": "qwen3-8-flash-next",
+        "intelligenceIndex": 28,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": null,
+        "costPerTaskUsd": 0.57,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": null
+        "intelligenceIndexVersion": 5
       },
       "openrouter": {
         "modelId": "qwen/qwen3.8-flash",
@@ -4367,8 +4339,8 @@
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.1",
-        "inputPricePerMillion": 0.9393999999999999,
-        "outputPricePerMillion": 2.9524,
+        "inputPricePerMillion": 1.4,
+        "outputPricePerMillion": 4.4,
         "contextLength": 204800,
         "createdAtUnix": 1775578025
       },
