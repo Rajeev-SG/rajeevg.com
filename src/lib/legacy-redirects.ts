@@ -62,7 +62,13 @@ export const phase2Redirects: LegacyRedirect[] = [
   to("/blog/agentic-data-collection-and-warehousing", "/blog/marketing-measurement-ga4-consent-and-tagging#collection-warehousing-and-when-the-heavy-stack-is-wrong"),
 ]
 
-export const legacyRedirects: LegacyRedirect[] = [...phase1Redirects, ...phase2Redirects]
+/** Phase 2b: two measurement posts moved to Paid Media Decoded (live since 18 Dec 2026). */
+export const phase2bRedirects: LegacyRedirect[] = [
+  to("/blog/when-not-to-use-server-side-tagging", "https://paidmediadecoded.com/articles/server-side-tagging-when-it-pays/"),
+  to("/blog/how-google-ads-cross-account-conversion-tracking-credits-the-right-account", "https://paidmediadecoded.com/articles/google-ads-cross-account-conversion-credit/"),
+]
+
+export const legacyRedirects: LegacyRedirect[] = [...phase1Redirects, ...phase2Redirects, ...phase2bRedirects]
 
 /** Slugs under /solutions/ that now redirect and must not be built or listed. */
 export const redirectedSolutionSlugs: ReadonlySet<string> = new Set(

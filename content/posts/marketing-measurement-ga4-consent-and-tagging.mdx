@@ -837,7 +837,7 @@ The last check deserves emphasis because it is the one most teams skip. A market
 
 The decision variable is not volume. It is whether you need **first-party cookie control and event transformation** — server-side secrets, PII scrubbing, vendor fan-out, durable same-origin identifiers. If you do not, the heavy stack is expensive complexity with no payoff.
 
-The [cost autopsy](/blog/when-not-to-use-server-side-tagging) on this site is the concrete case: a March 2026 Cloud Run bill of £8.42 for the measured period, almost entirely from instance-based CPU on an always-on service, extrapolating to roughly £31 net per month. The request volume during that period was effectively zero; the cost was driven by keeping the container warm, not by traffic. Combined with a 4.6% Safari/iOS share, no visible paid media, and an already-disciplined client-side setup, the economics were unambiguous: the stack was removed and the site reverted to client-side GTM and GA4.
+The [cost autopsy](https://paidmediadecoded.com/articles/server-side-tagging-when-it-pays/) on this site is the concrete case: a March 2026 Cloud Run bill of £8.42 for the measured period, almost entirely from instance-based CPU on an always-on service, extrapolating to roughly £31 net per month. The request volume during that period was effectively zero; the cost was driven by keeping the container warm, not by traffic. Combined with a 4.6% Safari/iOS share, no visible paid media, and an already-disciplined client-side setup, the economics were unambiguous: the stack was removed and the site reverted to client-side GTM and GA4.
 
 The general decision table, adapted from that autopsy:
 
