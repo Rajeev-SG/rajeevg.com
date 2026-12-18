@@ -58,7 +58,7 @@ export default function EarlierProductsPage() {
         </p>
         <figure className="overflow-hidden rounded-2xl border bg-card shadow-sm">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/articles-2026-08/earlier-products-lessons.svg" alt="Diagram grouping nine earlier products by the lesson each one taught and what survived into current work" className="w-full bg-background object-contain" loading="lazy" decoding="async" />
+          <img src="/images/articles-2026-08/earlier-products-lessons.svg" alt="Diagram grouping nine earlier products by the lesson each one taught and what survived into current work" width={1280} height={720} className="h-auto w-full bg-background object-contain" loading="lazy" decoding="async" />
           <figcaption className="border-t bg-card px-4 py-3 text-sm leading-6 text-muted-foreground">
             Each earlier product mapped to its lesson. <a className="font-medium underline underline-offset-4" href="/downloads/earlier-products-lessons.excalidraw">Download the editable Excalidraw source</a>. Evidence date: 29 August 2026.
           </figcaption>
