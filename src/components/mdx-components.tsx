@@ -88,7 +88,7 @@ const P = (props: React.ComponentProps<"p">) => (
 const InlineCode = (props: React.ComponentProps<"code">) => (
   <code
     className={cn(
-      "relative rounded bg-muted px-1.5 py-0.5 font-mono text-sm",
+      "relative rounded bg-muted px-1.5 py-0.5 font-mono text-sm [overflow-wrap:anywhere]",
       props.className
     )}
     {...props}

@@ -1,13 +1,38 @@
 ---
-title: "Use Qwen in Codex: run a local model on your Mac (2026)"
+title: "Use Qwen in Codex, Claude Code & OpenCode on your Mac"
 slug: how-i-ran-qwen-locally-inside-codex
 date: 2026-08-03
-description: "Use Qwen in Codex on an Apple Silicon Mac: run a local Qwen model with MLX, add it to the Codex model selector, keep web and image tools working."
-updated: 2026-12-18
-tags: [ai, codex, qwen, mlx, apple-silicon, local-models, beginner]
+description: "Use Qwen in Codex, Claude Code and OpenCode on a Mac: run a local model with MLX, or route cheap hosted models, and measure what each setup costs."
+tags: [ai, codex, claude-code, opencode, qwen, mlx, apple-silicon, local-models, openrouter, cost]
 draft: false
 image: /images/blog/local-qwen-codex/model-selector.png
+updated: 2026-12-18
 ---
+
+<div className="not-prose my-6 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5">
+  <p className="m-0 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">TL;DR</p>
+  <p className="mt-2 mb-0 text-base leading-7">You can use Qwen in Codex, Claude Code and OpenCode on your own Mac without paying per token. Codex needs an adapter, OpenCode needs one config block, and Claude Code needs a gateway. For work that must stay hosted, route cheap models through one OpenRouter gateway and measure the result.</p>
+</div>
+
+- Run a local Qwen model on an Apple Silicon Mac with MLX, then use it from Codex (adapter plus model catalog), OpenCode (one provider block) or Claude Code (via a gateway).
+- Nothing here patches the ChatGPT or Codex app: Codex reads a supported user config and a custom model catalog.
+- When local is too slow, route routine work to cheap hosted models such as GLM 5.3 Flash through OpenRouter, and keep the expensive model for planning and review.
+- Put every harness behind one gateway so you can measure what each model actually costs.
+
+<p className="text-sm text-muted-foreground">Updated 18 December 2026. This guide replaces several earlier posts; each old address redirects to the matching section below.</p>
+
+## In this guide
+
+- [Qwen in Codex](#qwen-in-codex)
+- [Qwen in Claude Code and OpenCode](#qwen-in-claude-code-and-opencode)
+- [Cheaper hosted models: GLM 5.3 Flash routing](#cheaper-hosted-models-glm-53-flash-routing)
+- [Move agent work onto cheap workers](#move-agent-work-onto-cheap-workers)
+- [One agent, two models](#one-agent-two-models)
+- [One gateway for every token](#one-gateway-for-every-token)
+- [An OpenRouter-backed AI team](#an-openrouter-backed-ai-team)
+- [Plan with one model, execute with another](#plan-with-one-model-execute-with-another)
+
+## Qwen in Codex
 
 <div className="flex flex-wrap gap-2">
   <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-200">Runs on the Mac</span>
@@ -854,3 +879,561 @@ That separation would have saved a lot of time, and one desktop-app reinstall.
 - [MLX-VLM pull request #1761](https://github.com/Blaizzy/mlx-vlm/pull/1761)
 
 All local measurements and screenshots in this article come from the Apple M5 Pro, 48 GB setup described above. Software versions in the original acceptance proof were MLX 0.32.0, MLX-VLM 0.6.5, CLIProxyAPI 7.2.112, and Codex CLI 0.146.0-alpha.9.2. The clean-Mac walkthrough was checked against the current packaged releases available on 3 August 2026: MLX-VLM 0.6.8 and CLIProxyAPI 7.2.115.
+
+## Qwen in Claude Code and OpenCode
+
+The Codex setup above needed an adapter because Codex speaks the Responses API and builds its model menu from a catalog file. The other two harnesses ask for different things, so the work differs. The model server is the same one from step 4: MLX-VLM on `127.0.0.1:8081`.
+
+### OpenCode: point it at the local server
+
+OpenCode talks to any OpenAI-compatible endpoint, so it needs no adapter. Add a custom provider to `opencode.jsonc` (project or `~/.config/opencode/`):
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "local-qwen": {
+      "name": "Local Qwen (MLX-VLM)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://127.0.0.1:8081/v1" },
+      "models": {
+        "qwen": {
+          "name": "Qwen3.6 35B A3B (local)",
+          "modelID": "Qwen3.6-35B-A3B-4bit",
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 8192 }
+        }
+      }
+    }
+  }
+}
+```
+
+Then start OpenCode with `opencode -m local-qwen/qwen`. Use the server's real model name for `modelID`, and set `limit.context` to what your server actually runs with, because OpenCode cannot detect it. I checked that this file loads on OpenCode 2.6.3 and that `opencode models` lists `local-qwen/qwen`. I have not run a long coding session through it, so treat tool use as something to test on your own tasks. Provider settings change between OpenCode major versions, so compare against [its provider docs](https://opencode.ai/docs/providers) if the key names differ.
+
+### Claude Code: put an Anthropic-format gateway in front
+
+Claude Code only speaks Anthropic's Messages API. MLX-VLM does not, so you need a translating gateway between them. Two common choices are [LiteLLM](https://docs.litellm.ai/) and [Claude Code Router](https://github.com/musistudio/claude-code-router); Anthropic's own docs describe the gateway route and name LiteLLM as an example. Once the gateway listens on a local port and forwards to `127.0.0.1:8081`, point Claude Code at it with environment variables:
+
+```bash
+export ANTHROPIC_BASE_URL=http://127.0.0.1:4000     # your gateway, not Anthropic
+export ANTHROPIC_AUTH_TOKEN=local-dev-key           # whatever the gateway expects
+export ANTHROPIC_MODEL=qwen-local                   # the name the gateway exposes
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen-local     # background tasks use the same model
+claude
+```
+
+Two cautions. First, I have verified the OpenCode path and the Codex path in this guide, but I have not proven Claude Code against a local Qwen model end to end, so test a small task before relying on it. Second, a 35B local model is much weaker than the hosted models Claude Code is tuned for. Use it for routine edits and keep the hosted model for planning and review. To send only subagents to the cheap model, set `CLAUDE_CODE_SUBAGENT_MODEL` instead of changing the main model.
+
+### Which harness for which job
+
+| | Codex | OpenCode | Claude Code |
+| --- | --- | --- | --- |
+| Local Qwen route | Adapter plus custom model catalog | Direct, one provider block | Gateway that speaks the Messages API |
+| Effort | Highest (this guide) | Lowest | Medium |
+| Good first test | Model picker shows Qwen | `opencode -m local-qwen/qwen` | One small edit through the gateway |
+
+
+## Cheaper hosted models: GLM 5.3 Flash routing
+
+If a local model is too slow or too weak, the next step is a cheap hosted one. This is the routing benchmark behind my default cheap worker, written for Codex but applicable to any harness that can call OpenRouter. It also explains why GLM 5.3 Flash can feel slow and which route setting changes that.
+
+### The route I actually use
+
+My inference path is deliberately ordinary:
+
+<figure className="not-prose my-10">
+  <img
+    src="/images/blog/glm-routing-benchmark/architecture-telemetry.svg"
+    alt="Excalidraw architecture showing an agent request passing through CLIProxyAPI and OpenRouter to GLM providers, with timing, provider, token, cost and retry telemetry flowing into OpenTelemetry, Langfuse, Prometheus and Grafana"
+    className="relative left-1/2 block w-[min(96vw,92rem)] max-w-none -translate-x-1/2 rounded-2xl border border-slate-200 bg-white shadow-sm"
+  />
+  <figcaption className="mx-auto mt-3 max-w-3xl text-center text-sm leading-6 text-slate-600 dark:text-slate-400">
+    The request path stayed unchanged. The benchmark varied only the OpenRouter provider policy and joined client timing to provider telemetry. <a className="font-medium underline underline-offset-4" href="/downloads/glm-5-3-flash-routing-architecture.excalidraw">Download the editable Excalidraw source</a>.
+  </figcaption>
+</figure>
+
+The agent sends a normal request to CLIProxyAPI. The proxy forwards it to OpenRouter. OpenRouter chooses a provider serving `z-ai/glm-5.3-flash`.
+
+The useful bit sits alongside that path. A small client hook records the time to the first streamed token and the total response time. OpenRouter's generation metadata supplies the provider, token counts, cost, cache use and fallback attempts. OpenTelemetry, Langfuse, Prometheus and Grafana already collect the rest.
+
+I did not build a second observability stack for the benchmark. I added one small timing hook because the existing telemetry could not quite see the first token as the agent experienced it. All 40 clean requests joined back to the existing records using their OpenRouter generation IDs.
+
+That join showed the local plumbing was not the problem. The median gap between client-observed and OpenRouter-observed first-token time was **28.5 milliseconds**. OpenRouter's own routing step took **2 milliseconds at the median**. Most of the wait was provider inference.
+
+### What happened on short agent turns
+
+| Routing | Median first token | Median output speed | Median total time | Cost per request | Errors / retries |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Default | 1.229s | 32.5 tok/s | 6.700s | $0.000055 | 0 / 0 |
+| Latency | 0.803s | 36.2 tok/s | 6.203s | $0.000050 | 0 / 0 |
+| Throughput | 1.172s | 33.9 tok/s | 6.619s | $0.000049 | 0 / 0 |
+| Balanced | 0.540s | 92.3 tok/s | 2.533s | $0.000108 | 0 / 1 |
+
+Latency routing did exactly what its name suggests. The first token arrived about **35% sooner**, but the complete short turn was only **7% faster**.
+
+The balanced policy was much more dramatic. It more than halved the total time, but it also doubled the normalised output cost and needed one recovered provider fallback.
+
+For a normal agent task with dozens of inference turns, those small waits add up. Based on my recent session history, the balanced route could remove roughly **4.5 minutes of inference time** from a typical 65-turn task. That estimate excludes tool execution and everything else the agent does between model calls.
+
+### Long generations were a different story
+
+| Routing | Median first token | Median output speed | Median total time | Cost per request | Errors / retries |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Default | 1.616s | 42.5 tok/s | 55.126s | $0.000558 | 0 / 1 |
+| Latency | 0.919s | 46.2 tok/s | 54.435s | $0.000623 | 0 / 0 |
+| Throughput | 0.502s | 122.2 tok/s | 20.667s | $0.001224 | 0 / 0 |
+| Balanced | 0.468s | 124.2 tok/s | 18.557s | $0.001082 | 0 / 2 |
+
+Here, throughput routing earned its name. Output speed rose from **42.5 to 122.2 tokens per second**. The median response finished **34.5 seconds sooner**.
+
+Balanced was a little faster again, but the difference was small and it produced more fallback churn. Three BaseTen attempts returned HTTP 429 and recovered through Modal. Throughput routing completed every request without a retry.
+
+The provider pattern explained most of the result:
+
+- Modal handled the fast long generations at roughly 120 output tokens per second.
+- Z.AI was slower, at roughly 36 tokens per second, but cheaper.
+- BaseTen looked spectacular once and rate-limited three other attempts. One good result is not a reason to pin production traffic.
+
+This is why provider-level telemetry matters. A routing label saying "balanced" does not tell you whether the router found a genuinely fast endpoint or merely recovered well from a bad first choice.
+
+### What the faster route would cost me over a real day
+
+The per-request premium looked almost silly in isolation: around **£0.00049** for each long benchmark generation. My actual usage told a different story because agents repeatedly send large contexts.
+
+In the measured 24-hour window, GLM-5.3-Flash handled:
+
+- **116,537,806 input tokens**;
+- **620,353 output tokens**;
+- roughly **379 requests**;
+- an estimated **$3.14, or £2.31**, of default-route cost.
+
+Those input tokens are not 116 million fresh words typed by a human. They include system instructions, tool definitions, conversation history and repeated working context sent back to the model on later turns.
+
+In the benchmark, throughput routing left the short requests on inexpensive Z.AI capacity and sent the longer work to faster Modal capacity. Current OpenRouter endpoint prices put Modal at roughly twice the Z.AI token price. Applying that behaviour to the measured day gives a sensible range rather than a fake exact forecast:
+
+| Daily routing choice | Estimated 24-hour cost | Difference |
+| --- | ---: | ---: |
+| Current/default | £2.31 | baseline |
+| Throughput routing | £3.90-£4.50 | about £1.60-£2.20 more |
+
+My central estimate is **about £2 extra per busy day**.
+
+That is still cheap in absolute terms. If I were waiting on long generated files all day, I would happily pay it. But most of my agent work is a mixture of model calls, tools, browser work, builds and tests. Making one part twice as expensive does not make the whole task twice as fast.
+
+### Why I am keeping the cheap route
+
+The benchmark changed my understanding, not my configuration.
+
+I now know there is a clean switch available when a task is generation-heavy. If I need a long implementation or structured analysis quickly, `provider.sort: "throughput"` is the obvious temporary choice. It was fast, simple and reliable in this run.
+
+For ordinary use, the default route remains more appealing. GLM-5.3-Flash is valuable to me because I can let agents work through large contexts without thinking too hard about every call. Cheap inference changes how freely I use the model. I would rather keep that property than shave seconds from work that is often waiting on a tool anyway.
+
+The more conservative speed tweak would be latency routing. It improved first-token time without a measured cost premium, although the complete short turn improved by only half a second. That is worth knowing, but not urgent enough for me to change a working setup.
+
+So the result is not "throughput routing is better." It is narrower:
+
+> Throughput routing is a very effective way to buy faster long GLM generations. I just do not need to buy them all the time.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;GLM 5.3 Flash in Codex: faster, still cheap&rdquo; on 2026-08-28. That page now redirects here.</p>
+
+## Move agent work onto cheap workers
+
+Once a cheap model is available, the harder problem is getting an agent harness to actually use it. This is the controller-and-worker pattern that moved most of one run onto the cheaper model.
+
+### The breakthrough was not another agent framework
+
+I had already built more elaborate systems: task queues, leases, schedulers, message buses and even an A2A mesh linking different agent runtimes. They taught me a lot, but they also added hops. Every hop can resend context, introduce another failure mode and create another place where ownership becomes fuzzy.
+
+The simpler answer was sitting inside Codex itself.
+
+Codex has a first-class idea of agents, tasks and runtime operations. In the open-source rollout trace model, a tool call can be classified as `SpawnAgent`, `AssignAgentTask`, `SendMessage`, `WaitAgent` or `CloseAgent`. The same runtime model records which thread and turn started the call, its execution window, the target agent path and the resulting observations.
+
+Those types do not, by themselves, create a good operating model. They do reveal that multi-agent work is part of the runtime rather than a pile of shell scripts pretending to be one conversation.
+
+Codex Desktop then exposes the task-level controls I actually use as a controller:
+
+- create or fork a task with its own model, context and checkout;
+- read a task without opening or interrupting it;
+- send a correction to the same task;
+- wait for progress or completion without repeatedly polling it;
+- inspect the final result and its evidence;
+- hand work between a checkout and an isolated worktree when needed.
+
+The crucial word is **same**. A follow-up goes back to the persistent worker that already knows the repository and the decision history. I do not spawn a fresh child for every correction and repay the context cost from zero.
+
+### What the controller actually does
+
+The controller is a task manager with judgment, not a senior engineer who occasionally delegates chores.
+
+For the TradeHero work, the Sol task did four things:
+
+1. It reconstructed which prototype and document versions were current.
+2. It wrote a bounded contract for one GLM worker, including the writable scope, prohibited actions and acceptance checks.
+3. It used task messaging and waiting to steer that worker through revisions instead of doing the edits itself.
+4. It checked the result, handled the user-facing handoff and kept controller and worker telemetry separate.
+
+The GLM task did the long middle: repository inspection, PRD and feature-guide work, file changes, validation, prototype deployment and GitHub preparation.
+
+This sounds like semantics until you watch a controller hit a problem. The old failure mode was: the worker stalls, so Sol investigates; Sol finds the issue, edits the files, runs the checks and finishes the task. The final answer still says “delegated,” but the expensive model has done the job.
+
+Our policy now forbids that fallback.
+
+### The TradeHero numbers
+
+The telemetry stack records controller and worker as separate sessions. These were the cumulative counters when I queried the completed run:
+
+| Session | Model | Uncached prompt | Cache read | Completion |
+| --- | --- | ---: | ---: | ---: |
+| Task controller | GPT-5.6 Sol | 491,806 | 25,387,776 | 39,563 |
+| Persistent worker | GLM-5.3-Flash | 5,832,037 | 37,441,856 | 68,145 |
+
+The headline calculation is deliberately narrow:
+
+```text
+GLM share of uncached prompt volume
+= 5,832,037 / (5,832,037 + 491,806)
+= 92.2%
+```
+
+Cached prompt traffic is shown because hiding it would make the result look cleaner than it is. Long-lived agent sessions repeatedly read instructions, tool definitions and prior state. Cache reads are not fresh prompt tokens, and their billing treatment can differ by provider, but they still describe how much context the runtime processed.
+
+Completion tokens tell a similar, less dramatic story: GLM produced 68,145 against Sol's 39,563, or about 63% of the paired completion volume.
+
+What these numbers prove is placement. Most fresh input processing and most output generation in this paired run happened on GLM. They do not prove a counterfactual—what Sol would have consumed if it had done the whole job—and they are not an OpenRouter invoice.
+
+### What I would copy
+
+If I were rebuilding this elsewhere, I would keep the recipe small:
+
+1. Use one controller and one persistent worker before considering a tree of agents.
+2. Put the worker on an isolated task or worktree with an explicit writable scope.
+3. Make controller operations cheap: inspect, message, wait and verify.
+4. Pin the worker model in every role so it cannot inherit the controller's route.
+5. Fail closed when the cheap route is unhealthy; do not silently spend the frontier model.
+6. Measure uncached prompt, cache reads and completion separately for every task.
+7. Treat accepted output as the finish line. Cheap tokens attached to rejected work are not savings.
+
+The architecture is not clever. The discipline is.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;We Finally Moved the Work Off Sol and Onto GLM&rdquo; on 2026-09-04. That page now redirects here.</p>
+
+## One agent, two models
+
+Four layers of orchestration sat between a request and the work. The telemetry said most of it was overhead; this is the simpler arrangement that replaced it.
+
+### What we're doing now
+
+The new setup has one rule: one agent per task, and you have to say why before you escalate.
+
+Every task is planned, edited, tested, and reported by a single agent in the same session. The everyday workhorse is GLM-5.3-Flash, a fast and cheap model from Zhipu routed through [OpenRouter](https://openrouter.ai). Across all four of my coding tools — Codex, OMP, Hermes, and Claude Code — the same model handles the routine path, which keeps the cost predictable and the behavior consistent.
+
+When something genuinely hard shows up, the task escalates once, and the escalation has to state a reason. For Codex that reason triggers GPT-5.6 Sol, because it matches Codex's native protocol best. For OMP, Hermes, and Claude Code, it triggers Claude Opus 5, which has the strongest tool-calling record through OpenRouter of the frontier models I tested. The point is not that these are the only good models. The point is that the choice is deliberate and the reason is recorded, so a frontier model can't fire just because a task was labelled scary.
+
+Beads, NTM, and Agent Mail are still installed. They just stopped sitting between the request and the work. ToolHive still provides isolated MCP endpoints when a task needs browser or retrieval access, and Agent Mail still exists as an optional cross-tool bridge — none of it runs by default anymore.
+
+<figure className="not-prose my-10">
+  <img
+    src="/images/blog/one-agent-two-models/after.svg"
+    alt="After diagram: one agent plans, edits, tests and reports directly, routing everyday work to GLM-5.3-Flash through OpenRouter and escalating hard tasks to GPT-5.6 Sol or Claude Opus 5, with every call logged through Langfuse, Prometheus and Grafana"
+    className="relative left-1/2 block w-[min(96vw,92rem)] max-w-none -translate-x-1/2 rounded-2xl border border-slate-200 bg-white shadow-sm"
+  />
+  <figcaption className="mx-auto mt-3 max-w-3xl text-center text-sm leading-6 text-slate-600 dark:text-slate-400">
+    The new path. One agent, two tiers, and a telemetry side-channel that makes every call measurable. <a className="font-medium underline underline-offset-4" href="/downloads/one-agent-two-models-after.excalidraw">Download the editable Excalidraw source</a>.
+  </figcaption>
+</figure>
+
+### What the data actually shows
+
+I ran the same small canary through both tiers to see the difference in practice.
+
+The routine canary — add a function, run the test — went through GLM-5.3-Flash in about two and a half minutes of agent time, roughly 50k tokens of session traffic, and cost pennies. It edited the file, ran the test, and reported pass. No escalation was needed and none was triggered.
+
+The escalation canary — a deliberately architectural question about whether that same tiny program should be restructured — went to Claude Opus 5. It cost more and took about a minute. What it produced was the interesting part: it correctly declined to restructure a two-function file, and instead flagged the real risk, which was that the `add` function silently concatenates strings and lists because it defers to Python's `+` operator. That is a materially sharper judgment than a routine implementation pass would give, and it is exactly the kind of call worth paying for.
+
+<figure className="not-prose my-10">
+  <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
+    <table className="w-full text-sm">
+      <thead className="border-b bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
+        <tr className="text-left">
+          <th className="px-4 py-3 font-semibold">Canary</th>
+          <th className="px-4 py-3 font-semibold">Model</th>
+          <th className="px-4 py-3 font-semibold">Latency</th>
+          <th className="px-4 py-3 font-semibold">Tokens</th>
+          <th className="px-4 py-3 font-semibold">What it proved</th>
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+        <tr>
+          <td className="px-4 py-3">Routine edit and test</td>
+          <td className="px-4 py-3">GLM-5.3-Flash</td>
+          <td className="px-4 py-3">~2m 29s</td>
+          <td className="px-4 py-3">~50k</td>
+          <td className="px-4 py-3">Ordinary work needs no frontier model</td>
+        </tr>
+        <tr>
+          <td className="px-4 py-3">Architecture judgment call</td>
+          <td className="px-4 py-3">Claude Opus 5</td>
+          <td className="px-4 py-3">~56s</td>
+          <td className="px-4 py-3">small</td>
+          <td className="px-4 py-3">Escalation earns its cost when justified</td>
+        </tr>
+        <tr>
+          <td className="px-4 py-3">Multi-file direct edit</td>
+          <td className="px-4 py-3">GLM-5.3-Flash</td>
+          <td className="px-4 py-3">~1m 47s</td>
+          <td className="px-4 py-3">small</td>
+          <td className="px-4 py-3">Multiple files alone never triggers delegation</td>
+        </tr>
+        <tr>
+          <td className="px-4 py-3">Native subagent delegation</td>
+          <td className="px-4 py-3">parent + 1 child</td>
+          <td className="px-4 py-3">~6 min incl. spawn</td>
+          <td className="px-4 py-3">minimal</td>
+          <td className="px-4 py-3">Delegation path still works, still capped at one</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption className="mx-auto mt-3 max-w-3xl text-center text-sm leading-6 text-slate-600 dark:text-slate-400">
+    Same repo, same task shape, two tiers. The cheap model handles the routine path; the expensive model is reserved for judgment calls that need it.
+  </figcaption>
+</figure>
+
+Across the whole migration window, GLM-5.3-Flash accumulated roughly $1.96 in cumulative cost while doing the bulk of the routine work, versus about $2.50 for Claude Opus 5 over a comparable period doing far fewer, far more targeted calls. Those are cumulative counters from the Grafana dashboard, not per-task bills, so treat them as a shape rather than an invoice. The shape is what matters: the cheap tier does the volume, the expensive tier does the judgment, and the telemetry makes both visible.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;My AI Agents Spent More on Oversight Than on Work. Here's the Data That Made Me Delete the Middlemen.&rdquo; on 2026-08-28. That page now redirects here.</p>
+
+## One gateway for every token
+
+To compare models fairly you need one place where every request passes. I pointed three apps at one local gateway and one OpenRouter account, which is also how any of the three harnesses above can reach hosted models.
+
+### What the door looks like
+
+The gateway is [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI), running on localhost. It exposes a Claude-compatible API, so Claude Desktop connects to it like a normal Anthropic endpoint. Nothing in the app changes. No rebuild, no patched binary, no vendor login inside a proxy I don't control.
+
+```text
+Claude Desktop ──┐
+Codex CLI ───────┼──▶ CLIProxyAPI :8319 ──▶ OpenRouter ──▶ GLM / DeepSeek / Qwen / Kimi / MiniMax
+Oh My Pi ────────┘
+```
+
+Behind OpenRouter I keep a small stable of models: GLM for the everyday workhorse traffic, DeepSeek for flash tasks, Qwen, Kimi and MiniMax for variety. One API key. One invoice. And, the part I care about most, one ledger of every call.
+
+### What the first numbers show
+
+The window is short, but the shape is already clear.
+
+<div className="not-prose my-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <div className="border border-slate-200 p-5 dark:border-slate-800">
+    <div className="text-3xl font-semibold text-slate-950 dark:text-white">12.97M</div>
+    <div className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">Input tokens, one model</div>
+    <div className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">GLM 5.3 Flash handled this in 1,206 requests at a total cost of $0.21.</div>
+  </div>
+  <div className="border border-slate-200 p-5 dark:border-slate-800">
+    <div className="text-3xl font-semibold text-slate-950 dark:text-white">$0.32</div>
+    <div className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">Spend, last 24 hours</div>
+    <div className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">Across every model that passed through the door that day.</div>
+  </div>
+  <div className="border border-slate-200 p-5 dark:border-slate-800">
+    <div className="text-3xl font-semibold text-slate-950 dark:text-white">10.9K</div>
+    <div className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">Requests, last 24 hours</div>
+    <div className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">Most of them are small agent-loop calls, not long chats.</div>
+  </div>
+  <div className="border border-slate-200 p-5 dark:border-slate-800">
+    <div className="text-3xl font-semibold text-slate-950 dark:text-white">47s</div>
+    <div className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">p95 latency, slowest model</div>
+    <div className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">Long agent turns on the cheap flash model. The dashboard turns "the cheap model feels slow" into a number.</div>
+  </div>
+</div>
+
+Three things I learned from the data that I could not have told you last week:
+
+1. **My agent traffic is many small calls, not few big ones.** The average request is tiny; the volume is the bill. Cost per request matters less than requests per task.
+2. **The cheap model is doing enormous reading.** Nearly 13 million input tokens against 26 thousand output tokens. The value is in what it reads, not what it writes, which is exactly what I want from a workhorse.
+3. **Latency and cost disagree.** The cheapest model is also the slowest at p95. Whether that trade is worth it depends on the task, and now I can see the trade instead of guessing.
+
+### What it cannot see yet
+
+Honest limits, because a dashboard that overclaims is worse than no dashboard:
+
+- Codex CLI and Oh My Pi also send their own OpenTelemetry traces straight to Langfuse. Those calls run on an OpenAI subscription, so they show up with token counts and $0 cost. Request totals therefore count all models; the cost panels only move for billed work.
+- The Mac sleeps. My laptop hosts the funnel, so a sleeping Mac misses any traces sent while it sleeps. The gap shows up as flat hours in the charts, not as wrong numbers.
+- The dashboard is young. The spend-by-model panel gets useful once Prometheus has days of history, not minutes.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Every Model I Use Now Passes Through One Door. Here Is What the Door Counts.&rdquo; on 2026-08-28. That page now redirects here.</p>
+
+## An OpenRouter-backed AI team
+
+The cost case for splitting a lead model from lower-cost specialists, with the historical evidence and what it does not prove.
+
+### The short version
+
+<div className="not-prose my-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <div className="border-t-4 border-sky-500 bg-slate-50 p-5 dark:bg-slate-900">
+    <div className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Lead</div>
+    <div className="mt-2 text-3xl font-semibold text-slate-950 dark:text-white">GPT-5.6</div>
+    <div className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Understands the request, assigns work, checks evidence and answers me.</div>
+  </div>
+  <div className="border-t-4 border-emerald-500 bg-slate-50 p-5 dark:bg-slate-900">
+    <div className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Text workers</div>
+    <div className="mt-2 text-3xl font-semibold text-slate-950 dark:text-white">DeepSeek</div>
+    <div className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Reads files, drafts, implements, researches and runs tests.</div>
+  </div>
+  <div className="border-t-4 border-rose-500 bg-slate-50 p-5 dark:bg-slate-900">
+    <div className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Visual worker</div>
+    <div className="mt-2 text-3xl font-semibold text-slate-950 dark:text-white">Qwen</div>
+    <div className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Inspects screenshots, interfaces, diagrams and other visual evidence.</div>
+  </div>
+  <div className="border-t-4 border-amber-500 bg-slate-50 p-5 dark:bg-slate-900">
+    <div className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Working limit</div>
+    <div className="mt-2 text-3xl font-semibold text-slate-950 dark:text-white">3 slots</div>
+    <div className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">A small queue prevents a crowd of agents duplicating the same work.</div>
+  </div>
+</div>
+
+All four roles use high reasoning effort. That matters to me: delegation should change who does the work, not quietly lower the standard of thought.
+
+### The old flow and the new flow
+
+<div className="not-prose my-8 grid gap-5 lg:grid-cols-2">
+  <div className="border border-rose-200 bg-rose-50/70 p-6 dark:border-rose-500/20 dark:bg-rose-500/10">
+    <div className="text-xs font-semibold uppercase text-rose-800 dark:text-rose-300">Before</div>
+    <h3 className="mt-3 text-xl font-semibold text-rose-950 dark:text-rose-50">Everything passed through the lead</h3>
+    <div className="mt-5 space-y-3 text-sm text-rose-950 dark:text-rose-100">
+      <div className="border-l-2 border-rose-400 pl-4">Read many source files</div>
+      <div className="border-l-2 border-rose-400 pl-4">Run tools and absorb their full output</div>
+      <div className="border-l-2 border-rose-400 pl-4">Implement the change</div>
+      <div className="border-l-2 border-rose-400 pl-4">Run and interpret every test</div>
+      <div className="border-l-2 border-rose-400 pl-4">Remember all of it while answering</div>
+    </div>
+    <div className="mt-6 border-t border-rose-200 pt-4 text-sm font-medium text-rose-900 dark:border-rose-500/20 dark:text-rose-200">Result: the premium model carries both the decision and the bulk material.</div>
+  </div>
+  <div className="border border-emerald-200 bg-emerald-50/70 p-6 dark:border-emerald-500/20 dark:bg-emerald-500/10">
+    <div className="text-xs font-semibold uppercase text-emerald-800 dark:text-emerald-300">Now</div>
+    <h3 className="mt-3 text-xl font-semibold text-emerald-950 dark:text-emerald-50">Specialists return compact evidence</h3>
+    <div className="mt-5 space-y-3 text-sm text-emerald-950 dark:text-emerald-100">
+      <div className="border-l-2 border-emerald-400 pl-4">Lead defines one exact assignment</div>
+      <div className="border-l-2 border-emerald-400 pl-4">Worker receives only the files it needs</div>
+      <div className="border-l-2 border-emerald-400 pl-4">Worker reads, changes or tests them</div>
+      <div className="border-l-2 border-emerald-400 pl-4">Worker returns findings and proof</div>
+      <div className="border-l-2 border-emerald-400 pl-4">Lead checks the result and decides</div>
+    </div>
+    <div className="mt-6 border-t border-emerald-200 pt-4 text-sm font-medium text-emerald-900 dark:border-emerald-500/20 dark:text-emerald-200">Result: OpenAI sees the decision material, while OpenRouter handles more of the supporting work.</div>
+  </div>
+</div>
+
+```mermaid
+flowchart LR
+  U["My request"] --> L["GPT-5.6 lead"]
+  L -->|"Exact text task"| D["DeepSeek worker"]
+  L -->|"Exact visual task"| Q["Qwen worker"]
+  D -->|"Compact findings + proof"| L
+  Q -->|"Visual findings + proof"| L
+  L --> V["Validated result"]
+```
+
+The workers do not receive the whole conversation by default. They get the smallest complete package: the goal, the relevant files and the evidence they need. Credentials and unrelated private material stay out of those packages.
+
+### How this changes the bill
+
+There is no magic removal of cost. The cost moves and, when the system behaves properly, shrinks at the expensive end.
+
+<div className="not-prose my-8 overflow-hidden border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+  <div className="grid md:grid-cols-[1fr_auto_1fr] md:items-stretch">
+    <div className="p-6">
+      <div className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">OpenRouter workers receive</div>
+      <div className="mt-3 text-xl font-semibold text-slate-950 dark:text-white">The bulky working material</div>
+      <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+        <li>Relevant files and documentation</li>
+        <li>Test commands and their output</li>
+        <li>Search results and comparisons</li>
+        <li>Screenshots for visual review</li>
+      </ul>
+    </div>
+    <div className="hidden w-px bg-slate-200 dark:bg-slate-800 md:block" />
+    <div className="bg-slate-950 p-6 text-white">
+      <div className="text-xs font-semibold uppercase text-slate-400">OpenAI lead receives</div>
+      <div className="mt-3 text-xl font-semibold">The smaller decision package</div>
+      <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-300">
+        <li>What the worker changed or found</li>
+        <li>The evidence that it works</li>
+        <li>Risks, failures and open questions</li>
+        <li>Enough detail to verify the result</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+Each model request is charged according to how much text it processes and produces. Keeping bulky working material away from the lead therefore reduces the amount OpenAI has to process. Large intermediate outputs are handled elsewhere and returned as shorter reports.
+
+The OpenRouter calls have their own bill, so the honest comparison is not “paid versus free.” It is **work moved from the more expensive lead to lower-cost specialists**, plus a smaller lead-model review.
+
+The exact saving will vary by task. A short question may not benefit at all. A long task involving dozens of files, test logs or screenshots can benefit much more.
+
+### What this proves, and what it does not
+
+<div className="not-prose my-8 grid gap-5 md:grid-cols-2">
+  <div className="border-t-4 border-emerald-500 bg-slate-50 p-6 dark:bg-slate-900">
+    <div className="text-sm font-semibold text-slate-950 dark:text-white">What I can support</div>
+    <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+      <li>The previous workflow placed very large context and tool output in the OpenAI parent session.</li>
+      <li>Delegation can move raw supporting work to lower-cost OpenRouter models.</li>
+      <li>Compact reports reduce the candidate volume that must return to the lead.</li>
+      <li>The routing and audit controls passed their test suite and an independent check.</li>
+    </ul>
+  </div>
+  <div className="border-t-4 border-amber-500 bg-slate-50 p-6 dark:bg-slate-900">
+    <div className="text-sm font-semibold text-slate-950 dark:text-white">What I cannot support yet</div>
+    <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+      <li>A guaranteed percentage reduction for every task.</li>
+      <li>An exact change to OpenAI account limits, because their quota formula is not present in local logs.</li>
+      <li>The claim that worker tokens are free; OpenRouter usage is charged separately.</li>
+      <li>A broad before-and-after average from only a handful of delegated sessions.</li>
+    </ul>
+  </div>
+</div>
+
+That distinction is important. “We changed the plumbing, therefore the bill fell by 80%” would be a good headline and bad evidence.
+
+The honest conclusion is still useful: I now have a working system designed to reserve OpenAI's expensive context for the work that benefits most from it. The supporting labour can be sent to capable, lower-cost specialists, and the lead remains accountable for the result.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;I Gave My AI a Team. Here Is What Happened to the Expensive Work.&rdquo; on 2026-08-04. That page now redirects here.</p>
+
+## Plan with one model, execute with another
+
+The same idea from the OpenCode side: keep a strong model for planning and review, and send bounded execution to a cheaper one.
+
+### One task, from request to review
+
+Suppose I ask for a report that needs research, file changes, and checks. Codex first turns that request into a plan. It writes a saved task record. The record names the task, allowed files, budget, finish test, and evidence path.
+
+The scheduler then gives the task to one worker. In this setup, Beads is the durable task list. BVR is the small set of rules that checks task ownership and state. These names matter less than their function: they stop two workers from claiming the same job.
+
+NTM starts and watches the worker. Agent Mail is the message channel. It carries an acknowledgement, progress, a blocker, or a completion note. It does not own the task. It does not carry credentials.
+
+OpenCode Go reads the task record by path. It does the bounded slice. It writes the requested files and a result record. It must repeat the task ID and packet hash before work starts. That reply proves it received the right instructions.
+
+The parent then reviews the result. It checks the files, evidence, scope, and finish test. It accepts the task only when the checks pass and the work answers the request.
+
+If the worker stops, the saved record makes a safe restart possible. The replacement reads the last checkpoint, which is a saved restart position. It does not need to replay the whole chat. A lease is a short reservation that says who may work on a task or file. When the lease expires, a new worker can take over under the same rules.
+
+### What worked, and what failed
+
+The useful part was the identity chain. One task could be joined to its Codex task, NTM worker, Bead, Agent Mail thread, OpenCode session, and usage record. That made the return auditable.
+
+The weak part was recovery. One worker touched an unrelated coordination path. The controller rejected the result. That was the right outcome. The worker found useful information, but it did not complete the assigned task.
+
+The system also needs a hard boundary around orchestration. A worker must not become a second parent. It must not create its own worker tree. It must not take a browser already reserved by another worker.
+
+### What the benchmark means
+
+In one completed bounded task, the Codex parent used **4,997,110 tokens**. The OpenCode Go worker used **11,967,667 tokens**. The known total was **16,964,777 tokens**. OpenCode Go therefore held **70.54%** of the known total.
+
+Those are measured counts. They show where work occurred in that task. They do not show how much work Codex would have done alone.
+
+This was one delegation-heavy completed-task window, not a representative calendar day. It shows where measured work occurred, not what would have happened without delegation, and supports no causal savings claim.
+
+The word token means a small unit of text used by a model. Different models can split the same sentence into different numbers of tokens. They can also use different amounts of reasoning. A provider is the service that supplies the model. Provider counts are useful evidence, but they are not a matched experiment.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Can I Make Codex Last Longer Without Lowering the Quality?&rdquo; on 2026-08-25. That page now redirects here.</p>

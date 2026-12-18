@@ -1,12 +1,35 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import GithubSlugger from "github-slugger";
 import { describe, expect, it } from "vitest";
 
 import nextConfig from "../../../next.config";
 import { legacyRedirects } from "@/lib/legacy-redirects";
 
 const root = join(__dirname, "../../..");
-const postSlugs = new Set(readdirSync(join(root, "content/posts")).map((f) => f.replace(/\.mdx?$/, "")));
+const postFiles = readdirSync(join(root, "content/posts")).filter((f) => /\.mdx?$/.test(f));
+// File names and slugs can differ, so read the frontmatter slug.
+const postText = new Map(
+  postFiles.map((f) => {
+    const text = readFileSync(join(root, "content/posts", f), "utf8");
+    return [/^slug:\s*"?([^"\n]+)"?\s*$/m.exec(text)?.[1].trim() ?? f.replace(/\.mdx?$/, ""), text] as const;
+  }),
+);
+const postSlugs = new Set(postText.keys());
+
+/** Heading ids exactly as rehype-slug (github-slugger) produces them. */
+function headingIds(text: string): Set<string> {
+  const slugger = new GithubSlugger();
+  const ids = new Set<string>();
+  let fenced = false;
+  for (const line of text.split("\n")) {
+    if (line.trim().startsWith("```")) fenced = !fenced;
+    if (fenced) continue;
+    const m = /^#{2,6} (.+)$/.exec(line);
+    if (m) ids.add(slugger.slug(m[1].replace(/\*\*|`/g, "")));
+  }
+  return ids;
+}
 
 describe("legacy redirects", () => {
   it("are all permanent 301s and wired into next.config", async () => {
@@ -45,6 +68,15 @@ describe("legacy redirects", () => {
       }
       const sol = /^\/solutions\/([^/]+)$/.exec(path)?.[1];
       if (sol) expect(existsSync(join(root, "src/app/solutions", sol)), `${r.destination} has no route`).toBe(true);
+    }
+  });
+
+  it("land on an anchor that exists in the destination post", () => {
+    for (const r of legacyRedirects) {
+      const [path, anchor] = r.destination.split("#");
+      const blog = /^\/blog\/([^/]+)$/.exec(path)?.[1];
+      if (!blog || !anchor) continue;
+      expect(headingIds(postText.get(blog) ?? "").has(anchor), `${r.destination} has no heading #${anchor}`).toBe(true);
     }
   });
 });

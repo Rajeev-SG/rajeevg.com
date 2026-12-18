@@ -1,0 +1,867 @@
+---
+title: "Marketing measurement: GA4, consent and tagging"
+slug: marketing-measurement-ga4-consent-and-tagging
+date: 2026-03-23
+updated: 2026-12-18
+description: "Marketing measurement with GA4, consent and tagging: why numbers disagree, how to build the dataLayer, consent and GTM, and when server-side tagging or a warehouse is worth it."
+tags: [analytics, ga4, gtm, consent, measurement, bigquery, marketing]
+draft: false
+---
+
+<div className="not-prose my-6 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5">
+  <p className="m-0 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">TL;DR</p>
+  <p className="mt-2 mb-0 text-base leading-7">Reliable marketing measurement starts with accepting what GA4 cannot see: consent choices, browser limits and modelled data mean your numbers will differ from back-end truth. Build the dataLayer, consent state and GTM first, QA with evidence, and add server-side tagging or a warehouse only when the cost is justified.</p>
+</div>
+
+- Consent, browser privacy controls and modelling mean GA4 will never match your back-end data exactly; plan for blended sources and do not claim causality.
+- Build in order: dataLayer, consent state, GTM, GA4 property, then the warehouse.
+- Agents can write the tagging plan and the configuration, but QA and consent decisions need a person.
+- Server-side tagging and a warehouse are choices with a running cost: justify them first.
+
+<p className="text-sm text-muted-foreground">Updated 18 December 2026. This guide replaces several earlier posts; each old address redirects to the matching section below.</p>
+
+## In this guide
+
+- [Why measurement is harder than it looks](#why-measurement-is-harder-than-it-looks)
+- [A consented first-party analytics stack](#a-consented-first-party-analytics-stack)
+- [Finishing the GA4 property setup](#finishing-the-ga4-property-setup)
+- [Letting agents implement analytics](#letting-agents-implement-analytics)
+- [Collection, warehousing and when the heavy stack is wrong](#collection-warehousing-and-when-the-heavy-stack-is-wrong)
+
+## Why measurement is harder than it looks
+
+Browser privacy controls, consent, modelling and back-end data pull your numbers in different directions. Start here to know what you can and cannot claim.
+
+### The short version
+
+<div className="not-prose my-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Persisted votes</p>
+    <p className="mt-2 text-4xl font-semibold">297</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">The live voting app’s source-of-truth API returned `297` stored votes on the hackathon event day.</p>
+  </div>
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">GA4 raw submits</p>
+    <p className="mt-2 text-4xl font-semibold">172</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">GA4 recorded `172` `vote_submitted` events for `vote.rajeevg.com` on March 25, 2026.</p>
+  </div>
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">GA4 clean submits</p>
+    <p className="mt-2 text-4xl font-semibold">163</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">After removing explicit test rows and malformed entry rows, only `163` submit events matched real competition entries.</p>
+  </div>
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Raw BigQuery tables</p>
+    <p className="mt-2 text-4xl font-semibold">0</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">The GA4 export link was enabled for both daily and streaming export, yet `ga4_498363924` still had no landed raw tables.</p>
+  </div>
+</div>
+
+That means three things at once:
+
+- the browser telemetry was useful, but incomplete
+- the back-end ledger was the only trustworthy completed-outcome count
+- the warehouse layer could not help, because the raw export never materialized
+
+<ArticleFigure
+  src="/images/blog/measurement-reality/measurement-fracture.svg"
+  alt="Four conflicting measurement answers from the same hackathon day"
+  eyebrow="Hard Quant"
+  title="One event day, four different stories"
+  caption="The numbers in this article come from the live hackathon setup on March 25, 2026: the public summary endpoint at `vote.rajeevg.com`, direct GA4 Data API queries against property `498363924`, and direct BigQuery checks against `personal-gws-1:ga4_498363924` and `personal-gws-1:hackathon_reporting`."
+/>
+
+### How browser technology and consent distort measurement
+
+The mechanism is not mysterious. It is just stacked.
+
+#### 1. The browser reduces identifier continuity
+
+Cross-site analytics has always depended on some form of durable identity. That might be a third-party cookie, a same-site cookie linked through redirects, or a chain of browser-stored identifiers that survive long enough to stitch sessions together.
+
+Modern browsers are deliberately hostile to that pattern.
+
+- Apple’s WebKit says [full third-party cookie blocking](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/) removes statefulness in cookie blocking and also applies a [7-day cap on all script-writeable storage](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/).
+- Firefox says Standard Enhanced Tracking Protection blocks [cross-site tracking cookies](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop), and Strict blocks [all cross-site cookies](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop).
+- MDN explicitly lists [collecting analytics across multiple sites](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Third-party_cookies) as one of the use cases that third-party cookies historically powered, and also notes that developers need to reduce reliance on them because blocked cookies break assumptions.
+
+That matters because spend-effectiveness proof often requires continuity:
+
+- ad exposure to visit
+- visit to lead
+- lead to customer
+- customer back to revenue
+
+If identifier continuity weakens, the chain becomes more inferential and less observed.
+
+#### 2. Consent changes what GA4 can know
+
+Consent is not just a legal banner. It changes the structure of the dataset.
+
+Google’s own GA4 documentation says that when users decline consent, Analytics is missing data, and [behavioral modeling for consent mode](https://support.google.com/analytics/answer/11161109?hl=en) uses machine learning to estimate behavior from similar users who did accept analytics cookies.
+
+That changes the question from “what happened?” to two separate questions:
+
+- what was directly observed?
+- what was estimated inside a reporting surface?
+
+Google also states that when users do not grant consent, events are not associated with a persistent user identifier, which means GA4 may see a set of events but cannot reliably tell whether that was one user or many. That is why counts like `first_visit` and `session_start` can inflate under denied consent.
+
+#### 3. Consent mode only helps if the tags still load
+
+This is the part many teams miss.
+
+Google’s guidance on [unblocking tags when using consent mode](https://support.google.com/analytics/answer/12962079?hl=en) says tags should load in all cases. If consent is denied, those tags can still communicate non-identifying signals like consent state and country, which improve conversion modeling and enable behavioral modeling.
+
+If teams block tags entirely until consent is granted, they are not just being “more compliant.” They are also removing the signals that make modeled reporting possible.
+
+This is also why first-party collection and server-side tagging need to be described honestly. They can improve delivery resilience and give you more control over the transport path, but they do not override browser privacy controls and they do not turn a denied-consent visit into a fully observed identified user.
+
+#### 4. GA4 UI numbers and BigQuery numbers are not supposed to match perfectly
+
+Google says in its own comparison guide that [some discrepancies between Analytics and BigQuery are normal](https://support.google.com/analytics/answer/13578783?hl=en) because the two systems have access to different data and use different assumptions.
+
+Two of the biggest ones are:
+
+- GA4 reports can use reporting identities beyond device ID, while [BigQuery export is device-ID based](https://support.google.com/analytics/answer/13578783?hl=en).
+- [Behavioral modeled data is not supported in data export, including BigQuery export](https://support.google.com/analytics/answer/11161109?hl=en).
+
+That means a team can compare the GA4 interface against BigQuery, see a mismatch, and think something is broken when part of the difference is structural.
+
+### Why back-end source-of-truth data often differs from GA4
+
+Back-end systems and browser analytics do not fail in the same places.
+
+Back-end outcome data is usually stronger for completed business truth because it is written at the moment the transaction is committed. But it is weaker on upstream behavior.
+
+Browser analytics is usually stronger for pathing and interaction context because it lives in the session, but it is weaker on final truth.
+
+That difference is structural:
+
+- the browser can fire an event before the write succeeds
+- the write can succeed even if the browser event is blocked, delayed, malformed, or dropped
+- custom parameters can be missing even when the core event arrives
+- test traffic can pollute browser telemetry without changing production business truth
+- consent-denied traffic can remain observable only in a reduced, cookieless form
+
+The hackathon data shows all of those forces in a compact way.
+
+| Layer | Number | Why it differs |
+| --- | ---: | --- |
+| Persisted votes in the app DB | `297` | Final stored outcome |
+| Raw GA4 `vote_submitted` | `172` | Browser-observed submits, including non-production and malformed rows |
+| Clean real-entry GA4 submits | `163` | Real entries only, after isolating test and malformed rows |
+| Explicit test GA4 submit rows | `4` | Telemetry pollution |
+| Malformed GA4 submit rows | `5` | Missing slug or name on the event payload |
+
+This is why I prefer treating back-end source-of-truth data as the answer to “how many completed outcomes happened?” and browser analytics as the answer to “what happened around that outcome?”
+
+<div className="not-prose my-8 grid gap-4 md:grid-cols-2">
+  <div className="rounded-2xl border border-emerald-200/70 bg-emerald-50/70 p-5 shadow-sm dark:border-emerald-900/60 dark:bg-emerald-950/30">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-300">Back-end answer</p>
+    <p className="mt-3 text-2xl font-semibold text-foreground">How many completed outcomes really happened?</p>
+    <p className="mt-3 text-sm leading-6 text-muted-foreground">In the hackathon case, that answer lives in the voting database and the public summary snapshot. If the app stored `297` votes, the business-correct total is `297`, even if browser telemetry saw fewer submits.</p>
+  </div>
+  <div className="rounded-2xl border border-sky-200/70 bg-sky-50/70 p-5 shadow-sm dark:border-sky-900/60 dark:bg-sky-950/30">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-700 dark:text-sky-300">Browser answer</p>
+    <p className="mt-3 text-2xl font-semibold text-foreground">What did the session look like on the way to that outcome?</p>
+    <p className="mt-3 text-sm leading-6 text-muted-foreground">GA4 is still valuable here. It tells you that `342` vote dialogs opened, `339` scores were selected, and only `163` clean real-entry submits were observed. That is pathing and telemetry context, not the final ledger.</p>
+  </div>
+</div>
+
+### Why a blended measurement stack is usually more realistic
+
+<ArticleFigure
+  src="/images/blog/measurement-reality/source-mix-calibration.svg"
+  alt="Three-source measurement calibration model using browser analytics, back-end truth, and offline data"
+  eyebrow="Measurement Design"
+  title="A defensible effectiveness read usually comes from calibration, not one dashboard"
+  caption="Browser analytics, back-end source-of-truth data, and offline or post-event outcomes answer different questions. The useful move is to calibrate them, not force one layer to behave like all the others."
+/>
+
+The stack I trust most looks like this:
+
+```mermaid
+flowchart TB
+  Browser["Browser analytics<br/>journeys, paths, friction, intent"] --> Blend["Calibration layer"]
+  Backend["Back-end truth<br/>orders, votes, leads, bookings"] --> Blend
+  Offline["Offline / post-event data<br/>store sales, calls, exports, CRM"] --> Blend
+  Blend --> Decision["Spend effectiveness view"]
+  Decision --> Experiments["Incrementality tests + MMM"]
+```
+
+Each layer plays a different role:
+
+| Layer | Best for | Common failure |
+| --- | --- | --- |
+| Browser analytics | pathing, click behavior, page friction, content engagement | consent loss, blocked identifiers, modeled assumptions, export differences |
+| Back-end truth | completed transactions, booked outcomes, final eligibility checks | thin channel context, weaker exposure information |
+| Offline or post-event data | revenue realization, store or call outcomes, delayed commercial proof | matching lag, upload windows, CRM hygiene, duplicate handling |
+| Warehouse or modeled reporting layer | normalization, joining, QA, trend views | dependent on exports actually landing and on the assumptions of each input |
+
+The point is not to average them. The point is to let each one answer the question it is actually built for.
+
+### What I think is the defensible answer
+
+If you want a measurement story that survives scrutiny, the workflow is usually:
+
+- use browser analytics to understand reach, pathing, friction, and assisted behavior
+- use the back-end ledger to answer “how many completed outcomes really happened?”
+- use offline or post-event records to connect those outcomes to real commercial value
+- use warehouses and modeled layers to normalize, join, and QA the above
+- use experiments or MMM when the real question is causality, not just reporting
+
+That is more complicated than pointing at one conversion card in GA4.
+
+It is also more honest.
+
+On the hackathon day in this article, the honest answer was not:
+
+- “GA4 says 172 so the answer is 172”
+
+It was:
+
+- the browser observed `172` submit events
+- only `163` were clean real-entry submit events
+- the application actually stored `297` votes
+- the consent state was mostly denied in the clearest page-level consent split we could observe
+- the BigQuery export path was linked but empty
+
+That is not a failure of measurement. That is measurement behaving like the real world.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Why Browser Privacy, Consent, And Source Blending Make Marketing Effectiveness Harder To Prove&rdquo; on 2026-03-26. That page now redirects here.</p>
+
+## A consented first-party analytics stack
+
+A walkthrough of a server-side analytics build from March 2026, before the live site was simplified back to client-side GTM and GA4. Read it as a record of how consent, dataLayer and GTM fit together.
+
+### The short version
+
+<div className="not-prose my-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Web container</p>
+    <p className="mt-2 text-lg font-semibold">`GTM-K2VRQS47`</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">Clean web GTM rebuild, published live, pointing at the first-party server endpoint.</p>
+  </div>
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Server container</p>
+    <p className="mt-2 text-lg font-semibold">`GTM-W4GKTR3H`</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">Server-side GTM running on Cloud Run and serving collection through `/metrics`.</p>
+  </div>
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">GA4 property</p>
+    <p className="mt-2 text-lg font-semibold">`498363924`</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">Promoted custom dimensions and metrics for the app-owned event schema.</p>
+  </div>
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Warehouse</p>
+    <p className="mt-2 text-lg font-semibold">`personal-gws-1:analytics_498363924`</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">BigQuery export linked to the live stream, ready for warehouse-side analysis and QA.</p>
+  </div>
+</div>
+
+If you want the implementation source of truth, the canonical repo docs are:
+
+- [Analytics Contract](https://github.com/Rajeev-SG/rajeevg.com/blob/main/docs/analytics.md)
+- [Google Tagging Stack Audit](https://github.com/Rajeev-SG/rajeevg.com/blob/main/docs/google-tagging-stack.md)
+
+### What the site now measures
+
+The most important design choice was that the application, not GTM, owns the measurement vocabulary.
+
+That means every event carries stable context such as:
+
+- `browser_session_id`
+- `page_view_id`
+- `page_view_sequence`
+- page metadata like `page_type`, `site_section`, `content_id`, `content_tags`
+- device and viewport state
+- referrer classification
+- current consent state
+- interaction-specific metadata like `selected_tags`, `search_term`, `destination`, `interaction_sequence`, and engagement summaries
+
+This was the opposite of a thin "just fire page_view and click" implementation. The site now emits a stream that is useful in GA4 reports, clean to relay via server-side GTM, and structured enough to make sense in BigQuery later.
+
+<div className="not-prose my-6 flex flex-wrap gap-2">
+  <ArticleExplain term="dataLayer">The browser-side event queue that GTM listens to. In this setup the app owns the schema and pushes structured events into `window.dataLayer`, instead of asking GTM to infer context from the DOM.</ArticleExplain>
+  <ArticleExplain term="First-party path">A same-site endpoint such as `https://rajeevg.com/metrics`. It makes GTM delivery and GA collection look like they come from the site itself before the request is relayed upstream.</ArticleExplain>
+  <ArticleExplain term="sGTM">Server-side Google Tag Manager. The browser sends to a first-party endpoint, then the Cloud Run-hosted server container relays or transforms measurement traffic.</ArticleExplain>
+</div>
+
+### Phase 2: make consent a real state machine
+
+The second major shift was that consent could not be treated as an afterthought. It needed:
+
+- default denied analytics storage
+- always-denied ad consent
+- persistent visitor choice
+- rehydration on return visits
+- explicit eventing when preferences change
+
+The consent model lives in `src/lib/consent.ts`.
+
+```ts
+export function createConsentState(options: {
+  analyticsStorage: ConsentChoice
+  source: ConsentSource
+  updatedAt?: string
+}): ConsentState {
+  return {
+    analytics_storage: options.analyticsStorage,
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    functionality_storage: "granted",
+    security_storage: "granted",
+    updated_at: options.updatedAt ?? new Date().toISOString(),
+    source: options.source,
+  }
+}
+```
+
+And the UI plus Google propagation sits in `src/components/consent-manager.tsx`:
+
+```ts
+const updateConsent = (analyticsStorage: ConsentChoice, source: ConsentSource) => {
+  const nextConsentState = createConsentState({ analyticsStorage, source })
+
+  persistConsentState(nextConsentState)
+  applyGoogleConsentState(nextConsentState)
+  setConsentState(nextConsentState)
+  setIsBannerOpen(false)
+
+  pushDataLayerEvent("consent_state_updated", {
+    consent_source: source,
+    consent_preference: analyticsStorage,
+    consent_updated_at: nextConsentState.updated_at,
+  })
+}
+```
+
+The important nuance is that this is consent-aware tracking, not absolute zero-network tracking. Because GTM loads with Consent Mode defaults set to denied, Google can still send cookieless pings before analytics storage is granted.
+
+That matters enough to say plainly:
+
+> This setup respects storage consent, but it still allows Consent Mode v2 style modeled measurement traffic before analytics storage is granted.
+
+<ArticleFigure
+  src="/images/blog/analytics-stack/consent-banner-card.png"
+  alt="Consent banner on rajeevg.com"
+  eyebrow="Consent"
+  title="The live consent gate on the site"
+  caption="This is the actual banner the visitor sees. It defaults analytics storage to denied, keeps advertising-related consent denied, and makes the consent choice explicit before storage is granted."
+/>
+
+<ArticleFigure
+  src="/images/blog/analytics-stack/evidence-consent-granted.png"
+  alt="Consent state and cookies after analytics are accepted"
+  eyebrow="Proof"
+  title="What changed after explicit consent"
+  caption="In a fresh production browser session, granting consent persisted a consent object to localStorage and created the expected GA cookies. That is the difference between pre-consent and post-consent state in concrete terms."
+/>
+
+### Proof that it actually behaved correctly
+
+This part matters. It is easy to write a nice narrative about analytics infrastructure. It is harder, and much more useful, to prove what the browser actually did in a fresh session.
+
+For this pass the evidence was captured against the live production article URL in a clean Playwright context, then cross-checked against the app-owned `dataLayer` and the first-party `/metrics` requests.
+
+<div className="not-prose my-6 flex flex-wrap gap-2">
+  <ArticleExplain term="Playwright">Used here as the repeatable proof tool. It opened the live site in a clean browser context, captured requests, inspected storage and cookies, clicked the consent UI, and saved the resulting evidence to JSON.</ArticleExplain>
+  <ArticleExplain term="Chrome DevTools MCP">Used separately for the logged-in Google admin screenshots, because those depended on the already authenticated Chrome session rather than a fresh automated browser.</ArticleExplain>
+  <ArticleExplain term="Consent Mode">Google’s consent signaling layer. In this implementation it starts denied, can still send cookieless modeled-measurement pings, and switches to granted storage only after an explicit action.</ArticleExplain>
+</div>
+
+<div className="not-prose grid gap-5 lg:grid-cols-2">
+  <ArticleFigure
+    src="/images/blog/analytics-stack/evidence-consent-default.png"
+    alt="Pre-consent proof showing denied consent and no cookies"
+    eyebrow="Evidence"
+    title="Before consent"
+    caption="Fresh browser context, zero analytics cookies, no stored consent object, and `htmlConsent: denied`."
+    imgClassName="max-h-[28rem]"
+  />
+  <ArticleFigure
+    src="/images/blog/analytics-stack/evidence-consent-granted.png"
+    alt="Post-consent proof showing granted consent and GA cookies"
+    eyebrow="Evidence"
+    title="After consent"
+    caption="After clicking `Allow analytics`, the site persisted consent in localStorage and wrote the expected GA cookies."
+    imgClassName="max-h-[28rem]"
+  />
+  <ArticleFigure
+    src="/images/blog/analytics-stack/evidence-datalayer-before.png"
+    alt="Pre-consent dataLayer evidence"
+    eyebrow="Evidence"
+    title="The dataLayer before consent"
+    caption="The first events are the default denied consent call, GTM bootstrap, and a `page_context` event whose shared dimensions already show `analytics_consent_state: denied`."
+    imgClassName="max-h-[34rem]"
+  />
+  <ArticleFigure
+    src="/images/blog/analytics-stack/evidence-datalayer-after.png"
+    alt="Post-consent dataLayer evidence"
+    eyebrow="Evidence"
+    title="The dataLayer after consent"
+    caption="Once consent is granted, the site emits `consent_state_updated` and then replays `page_context` with `analytics_consent_state: granted` plus `consent_rehydrated: true`."
+    imgClassName="max-h-[34rem]"
+  />
+</div>
+
+<ArticleFigure
+  src="/images/blog/analytics-stack/evidence-network-requests.png"
+  alt="Network evidence showing first-party GTM and collection requests"
+  eyebrow="Evidence"
+  title="First-party transport proof"
+  caption="The live browser session hit `https://rajeevg.com/metrics/gtm.js` successfully and sent GA4 collection requests through the same first-party path. The captured request parameters show the denied-state collect request and the later granted-state request."
+  imgClassName="max-h-[30rem]"
+/>
+
+That evidence came from a saved proof artifact:
+
+- [analytics-article-evidence-20260324/proof.json](https://github.com/Rajeev-SG/rajeevg.com/blob/main/output/acceptance/analytics-article-evidence-20260324/proof.json)
+
+The most important takeaways from the proof run were:
+
+- before consent, there were no GA cookies and no stored consent object
+- before consent, the app still emitted a denied-state `page_context` event
+- after consent, the app persisted a granted consent object and wrote the expected `_ga` cookies
+- the first-party `/metrics` transport worked for both GTM delivery and GA collection
+- the browser-side event stream visibly recorded the consent transition instead of hiding it inside GTM
+
+### The exact stack as shipped
+
+| Layer | Live value |
+| --- | --- |
+| Site | `https://rajeevg.com` |
+| Measurement ID | `G-675W3V0C78` |
+| Web GTM container | `GTM-K2VRQS47` |
+| Server GTM container | `GTM-W4GKTR3H` |
+| First-party path | `https://rajeevg.com/metrics` |
+| Live sGTM service | `https://sgtm-live-6tmqixdp3a-nw.a.run.app` |
+| GCP project | `personal-gws-1` |
+| BigQuery dataset | `personal-gws-1:analytics_498363924` |
+| Looker Studio report | `b599834d-939c-4f4d-8b93-b5e3ccab699f` |
+
+The Codex-side MCP config that supported this work currently resolves to:
+
+```text
+analytics_mcp  enabled
+gcloud         enabled
+gtm_mcp        enabled
+chrome_devtools enabled
+playwright      enabled
+```
+
+Those were verified locally with:
+
+```bash
+$ codex mcp list
+analytics_mcp    ... enabled
+gcloud           ... enabled
+gtm_mcp          ... enabled
+chrome_devtools  ... enabled
+playwright       ... enabled
+```
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;How We Built A Consented First-Party Analytics Stack On rajeevg.com&rdquo; on 2026-03-23. That page now redirects here.</p>
+
+## Finishing the GA4 property setup
+
+The property configuration pass: what finished meant, the screens that mattered and the checklist.
+
+### What “finished” meant here
+
+For `rajeevg.com`, “finished” did not mean "every GA4 toggle in the UI was touched." It meant the property was coherent for a content-heavy portfolio and publishing system.
+
+<div className="not-prose my-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Property</p>
+    <p className="mt-2 text-lg font-semibold">`498363924`</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">Live GA4 property for the main site, with timezone corrected to London and reporting identity left on blended.</p>
+  </div>
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Web stream</p>
+    <p className="mt-2 text-lg font-semibold">`G-675W3V0C78`</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">Receives browser-side events for the main site. At the time of capture this flowed through `/metrics`; the live site now uses direct client-side collection.</p>
+  </div>
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Reporting model</p>
+    <p className="mt-2 text-lg font-semibold">`Blended`</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">Chosen to preserve the GA4 reporting experience that best fits a consent-aware property with modeled behavior.</p>
+  </div>
+  <div className="rounded-2xl border bg-card p-4 shadow-sm">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Live proof</p>
+    <p className="mt-2 text-lg font-semibold">Realtime + Admin</p>
+    <p className="mt-2 text-sm leading-6 text-muted-foreground">The final pass used the actual GA admin UI, the Analytics realtime API, and fresh production interactions on the site.</p>
+  </div>
+</div>
+
+The finished property state I cared about looked like this:
+
+| Layer | Live value |
+| --- | --- |
+| Site | `https://rajeevg.com` |
+| Property ID | `498363924` |
+| Display name | `rajeevg.com main` |
+| Currency | `GBP` |
+| Time zone | `Europe/London` |
+| Service level | `Google Analytics Standard` |
+| Measurement ID | `G-675W3V0C78` |
+| Reporting identity | `Blended` |
+| Current transport mode | `Client-side GTM + GA4 only` |
+| Web GTM container | `GTM-K2VRQS47` |
+| BigQuery dataset | `personal-gws-1:analytics_498363924` |
+
+### The property screens that actually mattered
+
+There are a lot of places to click in GA4 Admin. Only a handful mattered for this pass.
+
+<div className="not-prose my-6 flex flex-wrap gap-2">
+  <ArticleExplain term="Reporting identity">The rule GA4 uses to stitch events into users in reporting. In this property the setting stays on `Blended`, which means GA can combine user ID, device ID, and modeled behavior where available.</ArticleExplain>
+  <ArticleExplain term="Key event">GA4’s name for the events that matter most to the business or product. On this site, portfolio and contact interactions matter more than generic auto-collected clicks.</ArticleExplain>
+  <ArticleExplain term="DebugView">A development-focused event stream that only shows traffic flagged as debug traffic. It is useful, but it is not the same thing as realtime reporting.</ArticleExplain>
+  <ArticleExplain term="Realtime">The fastest generally useful proof surface inside GA4 for seeing whether the live property is receiving the events you expect.</ArticleExplain>
+</div>
+
+The first screen I cared about was the Events hub, because that is where the property’s key-event posture becomes visible.
+
+<ArticleFigure
+  src="/images/blog/ga4-property-setup/ga4-admin-events-hub.png"
+  alt="GA4 admin events hub for the rajeevg.com property"
+  eyebrow="GA4 Admin"
+  title="Events hub in the live property"
+  caption="This was captured from the live `rajeevg.com main` GA4 property during the documentation pass. It shows the Events hub in Admin, including the stubborn legacy `purchase` key event that could not be unstarred through the Admin API."
+/>
+
+The second screen that mattered was Reporting identity.
+
+<ArticleFigure
+  src="/images/blog/ga4-property-setup/ga4-reporting-identity.png"
+  alt="GA4 reporting identity screen showing blended identity"
+  eyebrow="GA4 Admin"
+  title="Reporting identity left on blended"
+  caption="The property is configured to use the blended identity. That keeps the reporting layer aligned with the kind of consent-aware, modeled measurement GA4 is designed to support."
+/>
+
+And the third screen was Realtime overview, because it is where the property proves it is not just theoretically configured.
+
+<ArticleFigure
+  src="/images/blog/ga4-property-setup/ga4-realtime-overview.png"
+  alt="GA4 realtime overview showing event counts and project_click in the key events card"
+  eyebrow="GA4 Realtime"
+  title="Fresh live activity after agent-triggered production interactions"
+  caption="This screenshot was taken after the agent opened the production projects page, clicked a live project GitHub link, and revisited the live analytics article. In this capture the lower cards visibly show custom event activity like `scroll_depth`, `article_progress`, `page_context`, and `post_click`, and the key-events card shows `project_click` with a count of `2`."
+/>
+
+I also checked DebugView because it is the obvious developer instinct, and the result was instructive:
+
+<ArticleFigure
+  src="/images/blog/ga4-property-setup/ga4-debugview-empty.png"
+  alt="GA4 DebugView with no debug devices visible"
+  eyebrow="DebugView"
+  title="Useful, but empty until debug mode is actually enabled"
+  caption="DebugView was empty during this pass because none of the browser sessions used for the proof run were flagged as GA debug devices. That is why Realtime, not DebugView, became the stronger proof surface for this production-oriented validation pass."
+/>
+
+That empty DebugView is not a failure. It is a reminder that the right surface depends on the question:
+
+- DebugView is great for debug-mode development devices
+- Realtime is better for live-site proof when you want to verify traffic is reaching the property now
+- standard reports are better once GA4 has had time to process and aggregate
+
+### The exact setup checklist
+
+This is the part I wish more GA4 write-ups would spell out plainly.
+
+#### 1. Property metadata had to stop being generic
+
+The property itself was checked and corrected first:
+
+- timezone was updated to `Europe/London`
+- currency was confirmed as `GBP`
+- reporting identity was left on `Blended`
+- Google Signals stayed enabled
+- event and user data retention were both set to `14 months`
+- `Reset on new user activity` stayed enabled
+
+This sounds small, but it has real downstream effects. A wrong timezone quietly distorts daily reporting, dashboards, and stakeholder conversations. Fixing the timezone was one of the highest-signal property cleanups in the whole pass.
+
+<ArticleFigure
+  src="/images/blog/ga4-property-setup/ga4-data-retention.png"
+  alt="GA4 data retention screen showing 14-month event and user data retention"
+  eyebrow="GA4 Admin"
+  title="Data retention explicitly set to the 14-month window"
+  caption="The live property now shows `14 months` for both event data and user data retention, with `Reset on new user activity` enabled. That matters for longer-horizon exploration work and keeps the property aligned with the reporting window I wanted for this site."
+/>
+
+#### 2. Auto-collected noise needed to be trimmed
+
+One of the easiest ways to make a GA4 property feel "kind of messy" is to let enhanced measurement and custom event modeling overlap.
+
+That is exactly what needed cleanup here.
+
+The site already had a richer application-owned event model for:
+
+- `project_click`
+- `post_click`
+- `navigation_click`
+- `scroll_depth`
+- `page_context`
+- `page_engagement_summary`
+- `blog_search`
+- `copy_code`
+
+So the property setup intentionally disabled some enhanced-measurement defaults that would muddy that vocabulary:
+
+- outbound-click auto collection was turned off
+- scroll auto collection was turned off
+
+This left the site’s own custom vocabulary in charge instead of asking GA4 to emit a parallel, lower-context version of the same behavior.
+
+#### 3. The right key events had to be promoted
+
+For this site, the important outcomes are not ecommerce purchases. They are:
+
+- `contact_click`
+- `project_click`
+- `profile_click`
+
+Those are the interactions I actually want surfaced, trended, and visible in reporting.
+
+The awkward footnote is that the property also had a legacy `purchase` key event hanging around. That could not be cleanly removed through the Admin API during this pass, so it was documented instead of silently ignored. That is the kind of detail worth saying out loud in an implementation record.
+
+#### 4. The custom parameters had to become first-class reporting fields
+
+The site’s event stream was already richer than vanilla GA4. The problem was that an unpromoted parameter is still second-class inside reporting.
+
+The property pass therefore promoted the important event parameters into GA4 custom definitions.
+
+Some of the dimensions that matter most on this site are:
+
+- `analytics_consent_state`
+- `analytics_section`
+- `content_slug`
+- `content_id`
+- `content_tags`
+- `page_type`
+- `site_section`
+- `viewport_category`
+- `screen_orientation`
+- `color_scheme`
+- `theme`
+- `filter_state`
+- `selected_tags`
+- `search_term`
+- `referrer_type`
+
+And some of the metrics that matter most are:
+
+- `result_count`
+- `scroll_depth_percent`
+- `article_progress_percent`
+- `page_view_sequence`
+- `engaged_seconds_total`
+- `interaction_sequence`
+- `interaction_count`
+- `route_depth`
+
+This is the move that turns a nice `dataLayer` into a property that can actually answer content and portfolio questions later.
+
+### What went wrong, and how that got handled
+
+#### 1. The first browser path hit Google sign-in
+
+The first attempt to open Google Analytics used the Playwright browser tool. That landed on the standard Google sign-in flow instead of the already-authenticated property.
+
+That was not a dead end, but it meant Playwright was the wrong browser for this part of the job.
+
+The fix was to switch to the Chrome DevTools MCP, which had access to a live signed-in Chrome session and existing GA tabs. That immediately unlocked:
+
+- the property admin screens
+- the realtime overview
+- the reporting identity screen
+- a truthful screenshot trail from the real property
+
+This is a small example of a larger lesson: when the job depends on live authenticated state, the right browser matters as much as the right script.
+
+#### 2. DebugView was not the best proof surface
+
+I checked DebugView because it was the natural "developer verification" instinct.
+
+It was empty.
+
+That happened for a simple reason: the site sessions used for the proof run were not explicitly marked as GA debug devices. DebugView therefore had nothing to show, even though the property itself was receiving events perfectly well.
+
+The fix was not to force the wrong tool harder. The fix was to switch proof surfaces:
+
+- use Realtime overview for live production validation
+- use the Analytics realtime API to confirm event names and counts
+- use DebugView only when debug-mode traffic is actually part of the flow
+
+#### 3. One admin screen briefly lagged behind the underlying property state
+
+During the first capture pass, the Custom definitions admin page briefly rendered like an empty table even though the property definitely had promoted definitions.
+
+That is the kind of moment where it is tempting to keep reloading the same screen and lose time.
+
+Instead, I cross-checked with the Admin/Data API and treated that as the authority first. Once the property state was confirmed there, I came back and recaptured the UI only after the definitions table had fully populated. That made the API the source of truth and the UI screenshot a verified illustration instead of a guess.
+
+#### 4. Legacy configuration still leaks into “clean” setups
+
+The property had a legacy `purchase` key event that did not fit the site and could not be cleanly removed through the Admin API in the same way the newer events were managed.
+
+The right response was not to pretend it did not exist.
+
+The right response was:
+
+- document it
+- avoid building new reporting logic around it
+- make sure the genuinely relevant key events were configured correctly
+
+#### 5. Realtime is fast, standard reports are not
+
+Another small but important difficulty is expectations management.
+
+The property can be correctly configured, and the live event flow can be correct, and yet the standard reporting surfaces still lag behind Realtime.
+
+That is normal GA4 behavior.
+
+So the proof order that worked best here was:
+
+1. trigger live production interactions
+2. confirm them in realtime
+3. confirm property settings in admin
+4. let the standard reports and warehouse layers catch up on their normal timelines
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;How We Finished The GA4 Property Setup On rajeevg.com&rdquo; on 2026-03-24. That page now redirects here.</p>
+
+## Letting agents implement analytics
+
+Requirements, tagging plans, GTM and GA4 configuration and QA can be largely automated, with humans holding the controls that matter.
+
+### What agents actually change
+
+The claim is not "AI did the tags." The valuable shift is in the bottleneck stages:
+
+- **Requirements and tagging plans** used to be consultant weeks. An agent drafts the event vocabulary, properties, owners and consent model from a requirements conversation in hours. Humans still approve it, but approval is cheaper than authorship.
+- **GTM and GA4 configuration** used to mean clicking through hundreds of admin screens. Agents now build workspaces versioned against the contract, and publish through APIs like `gtm_mcp` and the Analytics Admin API instead of fragile manual UI work.
+- **QA** used to be the stage everyone skipped, because it needed a person to walk a browser through every consent path and check DebugView afterwards. Agents can now run those journeys in a real browser, record what actually fired, and compare it against the contract. That is the difference between "configured" and "verified" — and it is the difference a marketer can feel, because a configured-but-broken property under-counts silently and produces confident reports from incomplete data.
+
+What does **not** change: the decision about which events matter, what consent means, whether a number is trusted, and what ships to production. Those stay human. The rest becomes substantially automatable.
+
+### The implementation loop
+
+<Figure src="/images/editorial/agentic-analytics-loop.png" alt="Four-band draw.io loop: measurement contract, agentic GTM and GA4 build, browser-real QA verification with a dashed feedback arrow back to build, and reconciled reporting" caption="Two human gates: nothing is built until the measurement contract is approved, and nothing ships until the QA harness has fired the real consent journey in a browser and measured the configured-versus-firing gap. The dashed amber arrow is the loop the traditional process skipped — QA findings feeding straight back into a revised build." slug="agentic-analytics-loop" date="29 August 2026" />
+
+The loop has exactly two human gates, and both sit in front of the automation rather than behind it: nothing is built until the measurement contract is approved, and nothing ships until the QA harness has replayed the real consent journey in a browser and measured the gap between what was configured and what actually fired. The dashed amber arrow is the path traditional implementations skipped — QA findings feed straight back into a revised build instead of dying in a meeting. Everything between the gates is agent work; the gates themselves stay human.
+
+### From business question to deployed property
+
+Here is the concrete sequence, taken from the [GA4 property pass on this site](/blog/marketing-measurement-ga4-consent-and-tagging#finishing-the-ga4-property-setup) and reshaped into the repeatable method it should have been from the start.
+
+#### 1. Start with the questions, not the tool
+
+The pass began with the [GA Reporting Playbook](https://cms.metricsandmotion.com/assets/downloads/GA_Reporting_Playbook_Oct2025.pdf)'s framing: GA4 has multiple reporting surfaces and they are not interchangeable. Realtime answers "is anything arriving right now?" Standard reports answer "how has content performed this quarter?" Explore answers the bespoke questions the standard reports cannot. The property exists to serve those questions, not to tick GA4 settings boxes.
+
+#### 2. Fix the property metadata first
+
+Timezone was corrected to `Europe/London` and currency confirmed as `GBP` — the kind of detail that quietly distorts daily reporting for months if wrong. Reporting identity was left on `Blended`, and data retention was set to `14 months` with `Reset on new user activity` enabled. None of these are exciting. All of them are the difference between a property that answers questions and one that produces confident-looking noise.
+
+#### 3. Build the event vocabulary as a contract
+
+The site already had an application-owned event vocabulary: `project_click`, `post_click`, `navigation_click`, `scroll_depth`, `page_context`, `page_engagement_summary`, `blog_search`, `copy_code`. In the original setup, that vocabulary came from an agent that understood the site's code; the work was wiring it into the property. In the repeatable method, the contract is written first — events, properties, owners, the consent model — and the tags are generated against it. Enhanced-measurement defaults that would muddy that vocabulary (outbound-click auto collection, scroll auto collection) are deliberately disabled so the site's own terms stay authoritative.
+
+#### 4. Promote key events and custom definitions
+
+An unpromoted parameter is second-class inside reporting. The pass promoted `contact_click`, `project_click` and `profile_click` as key events, then promoted the important parameters into custom definitions — `analytics_consent_state`, `content_slug`, `content_tags`, `page_type`, `site_section`, `search_term`, and the engagement metrics like `scroll_depth_percent` and `engaged_seconds_total`. This is the move that turns a nice `dataLayer` into a property that can answer content and portfolio questions later.
+
+#### 5. Publish through the API, then prove it in a real browser
+
+GTM changes were published through `gtm_mcp` rather than hand-clicked. The proof was not a screenshot of the workspace — it was a live run: an agent opened the production projects page, clicked a project GitHub link, visited the live analytics article and used a code-copy button. The GA4 Realtime overview then showed `project_click` with a count of `2`, plus `page_context`, `section_view`, `scroll_depth`, `page_engagement_summary`, `engaged_time` and `copy_code` — the site-owned vocabulary, not generic auto-collected noise. The Analytics realtime API cross-checked the same mix from the machine side.
+
+The proof surfaces were chosen deliberately. DebugView was empty during the pass because none of the sessions were flagged as GA debug devices; Realtime was the correct surface for live production validation. Standard reports lag by design and were confirmed on their normal timeline. That ordering — interaction first, Realtime second, DebugView only when debug traffic is intentionally part of the flow, standard reports last — is now part of the method rather than a lucky guess.
+
+### Limitations, honestly
+
+Not everything automates, and some of what automates has real cost:
+
+- **Consent-adjacent judgment stays human.** Deciding whether an event is essential enough to fire under partial consent is a policy and legal decision, not a technical one. Agents can enforce the policy; they should not invent it.
+- **Agent access to live authenticated surfaces is the awkward part.** The original pass hit a Google sign-in wall in Playwright and had to switch to Chrome DevTools against an already-authenticated session. That is a real operational dependency — agents need the right browser path, and that path is often the one with human sign-in state behind it.
+- **Legacy configuration leaks.** The `purchase` key event from an earlier experiment could not be cleanly removed through the Admin API in the same pass. Real estates have cruft; documentation beats pretending it is gone.
+- **Realtime is fast, standard reports are not.** The property can be correct and the live event flow correct while standard reporting surfaces lag by design. That expectation gap is normal and needs to be set with stakeholders up front.
+- **DebugView is not proof for production traffic.** It only shows debug-flagged devices. Using it as the sole verification surface silently proves nothing about the live property.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Agentic web analytics implementation&rdquo; on 2026-08-29. That page now redirects here.</p>
+
+## Collection, warehousing and when the heavy stack is wrong
+
+From event to warehouse: the full stack, its quality checks, and an honest account of when it is overkill.
+
+### The stack, honestly
+
+<Figure src="/images/editorial/agentic-collection-warehousing.png" alt="Draw.io system diagram with four bands: a blue collection band containing a consent-gated browser, an orange heavy path through a first-party sGTM endpoint, Cloud Run and raw BigQuery, a green light path through client-side GA4 with a BigQuery export, and a purple use band with reconciled reporting; a footer note states the decision variable is first-party control and event transformation, not volume" caption="One consent decision, two possible paths, one destination that matters. The heavy path buys first-party cookie control and event transformation — capabilities most content sites never need. The light path answers the same questions with one stack to maintain. Both end at the same place: reconciled reporting where platform claims meet backend truth." editableHref="/downloads/agentic-collection-warehousing.drawio" editableLabel="Download the editable draw.io source" date="29 August 2026" />
+
+**Consented collection** starts in the browser. A consent manager decides what may fire before any tag runs; nothing downstream — not server-side GTM, not the warehouse — changes that decision. It only changes where the event travels next.
+
+**Server-side GTM** is a first-party endpoint that receives events, transforms them, and routes them onward. Its two real benefits are control — you decide exactly what leaves, and can strip or enrich payloads with server-side secrets — and cookie lifetime on your own domain. Both benefits are conditional on traffic mix and business model, not automatic.
+
+**Cloud Run** (or an equivalent container host) runs the sGTM container, and it is where the bill and the operational burden live. On a warm, always-on deployment the cost is fixed infrastructure, not usage. That cost shape matters more than any per-event pricing.
+
+**BigQuery** is the warehouse: raw, queryable events joined to backend truth. For most organisations this is the component that survives even when sGTM does not. The GA4 BigQuery export delivers a structurally identical event stream without any custom infrastructure at all.
+
+### One event's full journey
+
+Concrete sequence, using a fictional content site that sells a paid newsletter. A visitor arrives on an article about pricing strategy. Consent is already granted from a previous visit, so the consent manager passes `analytics_consent_state=granted` into the application's event context.
+
+1. **The application pushes a structured event.** `post_read` enters the `dataLayer` with `content_slug`, `page_type=article`, `engaged_seconds_total`, and the consent state. The application — not GTM — owns this vocabulary, so the same fields mean the same thing next month and next year.
+2. **Web GTM matches the event to its tag configuration.** The tag for `post_read` fires, sending the payload to the site's collection path. Under the light path that is GA4's default collection endpoint. Under the heavy path it is `https://thesite.com/metrics`, a same-origin endpoint that proxies to server-side GTM.
+3. **The heavy path transforms before it forwards.** The sGTM container strips an internal query parameter, stamps a server-side timestamp, and forwards to GA4 and to a first-party logging destination. Nothing in this step is possible from the browser, because it depends on a server-side secret that never leaves the container.
+4. **GA4 receives the event either way.** Custom definitions promote `content_slug`, `analytics_consent_state` and engagement metrics into reportable dimensions. The property is configured, verified in a real browser, and reconciled against a backend measure of actual newsletter signups.
+5. **The warehouse gets the same stream.** Under the light path, the GA4 BigQuery export lands raw events in a dataset once a day. Under the heavy path, sGTM routes events to a raw BigQuery table directly, adding server-side enrichment fields the browser never saw.
+6. **A nightly model reconciles the two truths.** A scheduled query joins platform-reported conversions against the newsletter system's own signup records, keyed on a shared identifier. Where the numbers disagree, the disagreement is recorded, not silently overwritten.
+
+The critical structural point: steps 3 and 5 differ between the paths, but steps 1, 2, 4 and 6 do not. The measurement discipline is identical. What changes is the amount of infrastructure standing between the browser and the warehouse — and that infrastructure is only justified when the transformations it enables have business value.
+
+### Quality checks that catch silent breakage
+
+Analytics breakage is almost always silent: a tag stops firing, a consent default changes, a site redesign renames a `dataLayer` field, and dashboards keep rendering from stale or missing data without complaint. The checks that catch this are cheap and boring.
+
+- **Volume anomaly checks.** A daily query counts events per type and compares against a trailing 28-day baseline. A sudden drop to zero on a previously steady event — or a spike after a release — is a signal worth paging on.
+- **Schema conformance checks.** Every event type has a contract: required fields, types, allowed values. A nightly query scans the day's raw events for missing required fields and reports the percentage. Anything above a small threshold blocks the weekly reporting refresh.
+- **Consent-state reconciliation.** The percentage of events with `analytics_consent_state=granted` versus `denied` should track the consent banner's own acceptance rate. A divergence means consent state is not propagating correctly — a privacy failure, not just a measurement failure.
+- **Platform-versus-backend reconciliation.** GA4's reported conversion count versus the newsletter system's actual signups, compared weekly. Some gap is expected and permanent — different identifiers, different timing, different dedup rules. A growing gap is a defect; a stable, understood gap is a measurement characteristic you can reason about.
+
+The last check deserves emphasis because it is the one most teams skip. A marketer who trusts a dashboard without reconciliation has no way to know whether the number is real. A marketer who has seen the reconciliation report — even a simple table showing "platform said 412, backend said 388, gap explained by identifier mismatch and consent-denied cross-device journeys" — has grounds for justified confidence. That is the difference between a dashboard and a measurement system.
+
+### Where the heavy stack is the wrong answer
+
+The decision variable is not volume. It is whether you need **first-party cookie control and event transformation** — server-side secrets, PII scrubbing, vendor fan-out, durable same-origin identifiers. If you do not, the heavy stack is expensive complexity with no payoff.
+
+The [cost autopsy](/blog/when-not-to-use-server-side-tagging) on this site is the concrete case: a March 2026 Cloud Run bill of £8.42 for the measured period, almost entirely from instance-based CPU on an always-on service, extrapolating to roughly £31 net per month. The request volume during that period was effectively zero; the cost was driven by keeping the container warm, not by traffic. Combined with a 4.6% Safari/iOS share, no visible paid media, and an already-disciplined client-side setup, the economics were unambiguous: the stack was removed and the site reverted to client-side GTM and GA4.
+
+The general decision table, adapted from that autopsy:
+
+| Signal | Stay client-side when... | Test server-side when... |
+| --- | --- | --- |
+| Paid media | absent or small | a real ongoing channel, and the warm-runtime cost is under about 1% of monthly ad spend |
+| Safari + iOS share | combined share in low single digits | above roughly 20%, and much more compelling above 30% |
+| Conversion value | missed attribution is annoying, not costly | each recovered lead or sale is worth enough that £30-50/month is invisible |
+| Data control needs | simple GA4 and light pixels suffice | server-only secrets, PII scrubbing, enrichment, or vendor fan-out are required |
+| Ops tolerance | lowest-maintenance setup preferred | comfortable owning Cloud Run, GTM web + server containers, routing, and proof workflows |
+
+Multiple implementation patterns fit different organisations, and pretending one stack fits all is how projects fail:
+
+- **Client-side only.** GTM + GA4 + consent mode. One surface, no infrastructure, full measurement discipline. Correct for most content sites, portfolios, and small businesses.
+- **Client-side + warehouse.** Adds the GA4 BigQuery export. Still no custom infrastructure, but now joins to backend truth are possible. The default recommendation for any organisation that needs to reconcile platform claims against reality.
+- **Server-side + warehouse.** Adds sGTM on a container host between the browser and the warehouse. Justified when first-party control is a requirement, not a preference — typically larger paid-media programmes, consent-heavy ecommerce, or multi-vendor fan-out.
+- **Full event pipeline.** Custom collection endpoints, schema validation, streaming ingestion, and warehouse-native modelling. The right answer for product-led companies with engineering ownership of measurement, and overkill for everyone else.
+
+[The consented first-party stack article](/blog/marketing-measurement-ga4-consent-and-tagging#a-consented-first-party-analytics-stack) documents when the heavy stack was the right call on this site: consent-gated collection into BigQuery with a reporting layer on top, built and proven in March 2026, retired a week later when the cost and traffic profile became clear. Both lessons belong to the same flagship article because they are two halves of one decision.
+
+### The verdict: the heavy stack is a rent payment, not a default
+
+The heavy stack — server-side GTM on a container host, feeding a warehouse — is a real architecture with real benefits, and it is also a rent payment for capabilities most organisations do not need. The decision variable is specific: first-party cookie control and event transformation. Everything else — volume, team size, industry, ambition — is noise.
+
+What survives regardless of that decision: an application-owned event contract, explicit consent state on every event, a raw warehouse layer that is never edited, a modelled layer that joins platform claims to backend truth, quality checks that catch silent breakage, and a reconciliation practice that makes disagreement visible instead of hidden. Those are the components of a measurement system. Server-side GTM is an implementation detail — sometimes worth it, usually not, and never a substitute for the discipline underneath.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Agentic data collection and warehousing&rdquo; on 2026-08-29. That page now redirects here.</p>

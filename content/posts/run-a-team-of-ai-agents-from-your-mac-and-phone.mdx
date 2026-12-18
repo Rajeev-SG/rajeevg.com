@@ -1,0 +1,1133 @@
+---
+title: "Run a team of AI agents from your Mac and phone"
+slug: run-a-team-of-ai-agents-from-your-mac-and-phone
+date: 2026-08-13
+updated: 2026-12-18
+description: "Run a team of AI agents from your Mac and phone: private access, a chat controller, GitHub as memory, one dashboard and simple coordination, with what broke along the way."
+tags: [ai, agents, multi-agent, chatgpt, claude, mac, remote, observability, knowledge]
+draft: false
+---
+
+<div className="not-prose my-6 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5">
+  <p className="m-0 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">TL;DR</p>
+  <p className="mt-2 mb-0 text-base leading-7">You can run a small team of AI agents from your Mac and phone with a private network route, a chat model as controller, GitHub as memory and one dashboard for cost and health. Keep coordination simple, give each agent one job, and invest in memory and retrieval before more orchestration.</p>
+</div>
+
+- Treat your Mac as the operations centre: services on local ports, reachable from your phone through a private route, nothing exposed publicly.
+- Use a chat model (ChatGPT or Claude, by voice or text) as the controller; keep durable state in GitHub, not in the chat.
+- Give every agent one job, one branch and one pull request, and make authority explicit.
+- Coordination can stay simple: a mesh with a boss and a shared inbox beat four layers of orchestration.
+- Add observability, memory and retrieval early: dashboards for cost and health, and a way to find what you already made.
+
+<p className="text-sm text-muted-foreground">Updated 18 December 2026. This guide replaces several earlier posts; each old address redirects to the matching section below.</p>
+
+## In this guide
+
+- [Your Mac as the operations centre](#your-mac-as-the-operations-centre)
+- [Control agents by talking to ChatGPT or Claude](#control-agents-by-talking-to-chatgpt-or-claude)
+- [ChatGPT as the remote task controller](#chatgpt-as-the-remote-task-controller)
+- [One issue, one branch, one pull request](#one-issue-one-branch-one-pull-request)
+- [A two-agent personal cloud on a server](#a-two-agent-personal-cloud-on-a-server)
+- [One control room for six agents](#one-control-room-for-six-agents)
+- [Getting agents to talk to each other](#getting-agents-to-talk-to-each-other)
+- [One rebuild across three models](#one-rebuild-across-three-models)
+- [What survived contact with reality](#what-survived-contact-with-reality)
+- [Agent operations without the infrastructure jargon](#agent-operations-without-the-infrastructure-jargon)
+- [Why agent systems get slow, expensive and fragile](#why-agent-systems-get-slow-expensive-and-fragile)
+- [Why the assistant kept forgetting](#why-the-assistant-kept-forgetting)
+- [Find what you already made](#find-what-you-already-made)
+- [Knowledge systems agents can trust](#knowledge-systems-agents-can-trust)
+
+## Your Mac as the operations centre
+
+Start with the machine. This is how a laptop becomes something you can reach from your phone without exposing anything to the internet, and what honestly goes wrong when the lid closes.
+
+### The layers, in plain English
+
+The stack has four layers, and each one answers a different question.
+
+<figure className="not-prose my-10">
+  <a href="/images/editorial/mac-ops-boundary-map.svg" target="_blank" rel="noopener" className="block rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700">
+    <img
+      src="/images/editorial/mac-ops-boundary-map.svg"
+      alt="Four-zone reachability map: the Mac's launchd keepers, agent sessions and local listeners on loopback; OrbStack containers published to loopback only; the Tailscale mesh as the only credentialed path in for devices, SSH and ops boards; and the public surface holding Vercel and Telegram, where Telegram is reached by outbound long-poll and nothing public can dial into the Mac"
+      className="block w-full h-auto"
+    />
+  </a>
+  <figcaption className="mx-auto mt-3 max-w-3xl text-center text-sm leading-6 text-slate-600 dark:text-slate-400">
+    What can reach what. Every listener is reachable only along the paths drawn: the Mac's own services, agent A2A endpoints on 127.0.0.1:8391–8394 and OrbStack containers all live inside the loopback zone; your devices, SSH and the ops boards reach them only through the Tailscale mesh with credentials; Vercel and Telegram face the internet, but Telegram is reached by an outbound connection the Mac itself opens. If a path is not drawn, it does not exist.{" "}
+    <a className="font-medium underline underline-offset-4" href="/images/editorial/mac-ops-boundary-map.svg">Open the full-size diagram</a>, or{" "}
+    <a className="font-medium underline underline-offset-4" href="/downloads/mac-ops-boundary-map.drawio">download the editable draw.io source</a>. <span className="text-xs">Evidence date: 31 August 2026.</span>
+  </figcaption>
+</figure>
+
+What the figure adds that prose cannot: the *connectivity*, not the inventory. A list of components tells you what exists; the bands show what can reach what — and, just as importantly, what cannot. There is no arrow from Vercel into the Mac because no such path exists. There is no arrow from Telegram into the Mac because Telegram never dials in; the Mac holds an outbound connection open. Once you have seen the boundary drawn, "is this safe?" stops being a feeling and becomes a lookup.
+
+#### Processes and ports — what the machine is doing
+
+Everything running on your Mac is a **process**, and every network service a process offers listens on a numbered **port**. When this article says `localhost:3000`, it means "port 3000, on this machine only". The address 127.0.0.1 — the *loopback* address — is a loop the network stack never sends outside the machine. A service bound to loopback is unreachable from your Wi-Fi network, let alone the internet, no matter what your firewall or router does. That single property is what makes the whole architecture safe by construction rather than by configuration: the default is private, and you have to take a deliberate, visible action (bind to `0.0.0.0`, or forward a port) to make something public.
+
+This matters for a practical reason. On a rig like this one, a dozen services run at any moment — agent sessions, collectors, dashboards, small apps — and none of them should be individually hardened, because none of them is reachable in the first place. The hardening happens once, at the boundary, instead of twelve times, at each service.
+
+#### launchd and services — what keeps running
+
+A **service** is a process that should keep running: it starts at boot, restarts when it dies, and records when it did. On macOS the mechanism is **launchd**. A launchd *plist* (a small XML file in `~/Library/LaunchAgents/`) says what to run, when to run it, and what to do when it exits. `launchctl kickstart` starts one; `launchctl print` shows its state and last exit code; the logs land in files the keeper also rotates. This is the layer the rest of this site's operations depend on — the keepers that restart agents, collectors and alert channels all live here.
+
+The beginner-relevant property is not the XML syntax, it is the contract: a service supervised by launchd has exactly one owner and one recovery path. It either comes back up on its own or it stays down and says so in its log. Nothing else on the rig tries to resurrect it, because a supervisor that also improvises is a second failure mode wearing a recovery costume.
+
+#### OrbStack and containers — what runs in isolation
+
+Some services run best **isolated**: the VictoriaMetrics metrics store, the Grafana dashboards, and a small Coolify-managed stack live in containers rather than directly on the Mac. Isolation buys two things. First, dependency separation — a container brings its own libraries and runtime, so it cannot conflict with anything else on the machine. Second, clean state — each container mounts named **volumes**, so the metrics history survives a container replacement and a container can be deleted and recreated without touching the host.
+
+On a Mac the container runtime of choice here is **OrbStack**, which provides the Docker engine without the ceremony and resource footprint of Docker Desktop. `orb` starts it, `orbctl` manages machines, and ordinary `docker` commands work unchanged. The one line that matters for the boundary is this: containers that must be reachable are published with their ports bound to `127.0.0.1`, not to all interfaces. That is the purple band in the figure — isolated from the host, but still inside the loopback perimeter.
+
+#### The outside world — what is deliberately public
+
+Exactly two things face the internet. **Vercel** serves rajeevg.com — a static and serverless site with no state and no ability to open a connection back into the Mac. **Telegram** is the operator chat surface, and it is reached by the opposite of a public port: the Mac's agent holds an outbound connection (a long-poll) to Telegram's servers, so no inbound port ever exists to attack. The public surface is therefore two services, neither of which can initiate anything toward the machine — and that is the entire exposure of this rig.
+
+### The phone-to-system journey
+
+This is the practical payoff of the boundary: an incident finds you on your phone, from anywhere, without a single public port existing.
+
+1. **An alarm fires.** A collector stops reporting, a service dies and does not come back, or a token burn exceeds its budget. The alert path is one human channel, not a dashboard you have to remember to look at.
+2. **Your phone receives it.** The Telegram bot delivers the message through the outbound connection described above. Because the Mac reached out rather than listening, the alert works from hotel Wi-Fi, a train, or a phone in another country.
+3. **You open the board.** Grafana or the ops board loads over the tailnet. The tailnet is running, so this works the same at home as it does from anywhere else — the network is the mesh, not the room you are sitting in.
+4. **You read the runbook.** Every known failure has a named runbook: what it means, what to check first, what the fix is, and when to delegate instead of doing it yourself.
+5. **You fix it, or delegate the fix.** A one-line restart you do over SSH. Anything bigger goes to an agent, in a worktree, with a contract — the loop the [Agent Ops article](/blog/run-a-team-of-ai-agents-from-your-mac-and-phone#agent-operations-without-the-infrastructure-jargon) describes.
+6. **You confirm recovery.** The telemetry — not the vibe — says the counter is moving again and the failure did not repeat.
+
+What the journey buys for a real operator: a client escalation at 11pm becomes a two-minute check instead of a night in front of a terminal, because the alarm, the board and the runbook are all reachable from the device in your pocket. The journey is the whole reason the boundary matters — it is what the perimeter is *for*.
+
+### Laptop sleep, honestly
+
+Sleep pauses everything — agents, containers, collection, alerting. For a personal rig that is the correct default, not a limitation to apologise for. The bill is bounded by the hours the machine is open; the attack surface is bounded the same way; and a rig that only runs when you are working is a rig that cannot surprise you at 3am with an invoice.
+
+The trade-off is honest and worth stating plainly: a sleeping Mac is not an operations centre for anything that must be continuously available. Long-running collection, a public-facing API, an uptime-critical agent — those belong on a small always-on host, and this rig uses one: the [two-agent personal cloud](/blog/run-a-team-of-ai-agents-from-your-mac-and-phone#a-two-agent-personal-cloud-on-a-server) runs OpenClaw and Hermes on Coolify over Hetzner precisely because those workloads must outlive a closed lid. The laptop and the cloud host are complementary: the laptop is the dense, local, cheap surface where most work happens; the small host is the thin always-on surface for the things that cannot pause. Knowing which workload belongs where is the decision that keeps both honest.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Your Mac as an AI operations centre&rdquo; on 2026-08-29. That page now redirects here.</p>
+
+## Control agents by talking to ChatGPT or Claude
+
+The front door: a live voice conversation that can see what your bots and coding threads are doing and send them work.
+
+### The setup in one picture
+
+<ArticleDiagramFigure
+  wide
+  src="/images/editorial/voice-front-door/01-one-voice-many-hands.svg"
+  mobileSrc="/images/editorial/voice-front-door/01-one-voice-many-hands-mobile.svg"
+  alt="System map titled One voice, many hands. 1, I talk to ChatGPT Live on my phone. 2, ChatGPT Live is the front desk and holds three private plugins: Orca team, T3 Code, and T3 Code on a backup server. 3, a private tunnel that my machines dial out on, so nothing is open to the internet and only my ChatGPT account gets in. 4, the plugins reach my team in Orca on the Mac (Private Office, Head of Ventures, Head of R&D, Head of Agency Ops and Head of Tech, each with its own tools such as Gmail, Calendar, Google Deep Research and a work browser) and the engines: T3 Code on the Mac and on an always-on server, running worker threads on Claude, DeepSeek and Codex. 5, I hear the answer. A footer notes the £20 front door and the limits: tap to approve on screen, and the Mac must be on for the team."
+  caption="ChatGPT is the front door, not the worker. Requests travel through tunnels that my own machines dial out on, so nothing is exposed to the internet."
+  editableHref="/downloads/voice-front-door/01-one-voice-many-hands.drawio"
+  editableLabel="Download the editable draw.io source"
+  date="10 December 2026"
+/>
+
+There are three layers.
+
+1. **The front door: ChatGPT Live voice.** I talk to it on my Android phone like a phone call. Since 11 December, live chat in the Claude app can do the same job ([more below](#update-claude-has-joined-the-setup)).
+2. **The team: five AI heads in Orca.** Each one has a job title, its own memory, standing instructions, scheduled jobs and tools. Each has a **Home Chat**, a running conversation where its work and its reports live.
+3. **The engine room: T3 Code.** This is where coding and agent threads run, on my Mac and on other machines I've linked to it, using Claude, DeepSeek and Codex.
+
+The five heads, and what each one looks after:
+
+- **Manager, Private Office:** calendar, life admin, property and finances.
+- **Head of Ventures:** growth and revenue for my startups.
+- **Head of R&D:** research across finance, e-commerce, startups, AI and the economy. It runs Google Deep Research for anyone who asks.
+- **Head of Agency Ops:** media-operations work for my agency job, using my logged-in work browser.
+- **Head of Tech:** servers, measurement, security, backups and the agent fleet itself.
+
+From ChatGPT I can list the heads, send any of them a task, read their latest replies, check or run their scheduled jobs, and list, start, message and read T3 threads. A task I send lands in that head's Home Chat exactly as if I'd typed it there.
+
+### Live, not dictation
+
+Voice input on its own isn't new. Dictation turns your speech into a typed message. You still have to know what you want before you start, say it in one go, then wait and read.
+
+> "The maddest and best thing about this whole thing is the fact that it's live chat, not dictation."
+
+Live voice is a two-way conversation. You can interrupt, change direction halfway through a sentence, and it talks back while you think. That changes what you can delegate.
+
+<ArticleDiagramFigure
+  wide
+  src="/images/editorial/voice-front-door/04-dictation-vs-live.svg"
+  mobileSrc="/images/editorial/voice-front-door/04-dictation-vs-live-mobile.svg"
+  alt="Two bands showing the same stretch of time. Dictation: you work it all out in your head, say it in one go, it turns into text, you fix it and send, then wait, read the whole text reply and start again. Live conversation: you ask for Ventures to price something, interrupt to switch the job to R&D, ChatGPT confirms and mentions a coding thread that just finished, you tap to approve and R&D starts researching while you keep talking, think out loud about checking rivals, ChatGPT adds that to R&D's brief, and you ask a follow-up."
+  caption="With dictation, the thinking has to happen before you speak. With Live, it happens during the conversation, while your team is already working."
+  editableHref="/downloads/voice-front-door/04-dictation-vs-live.drawio"
+  editableLabel="Download the editable draw.io source"
+  date="10 December 2026"
+/>
+
+The best way to describe it: **Live is a call with a chief of staff who can delegate.** You can think out loud, work out the request as you go, and ask follow-ups about what a bot just said. When I wrote that sentence down, my note next to it was "super significant!"
+
+### Model, harness, bot, control plane: the words that matter
+
+If you use agents a lot, you'll have heard these words used loosely. They describe different layers, and knowing which is which tells you what to buy, what to build and what to blame when something goes wrong.
+
+<ArticleDiagramFigure
+  wide
+  src="/images/editorial/voice-front-door/03-plain-english-map.svg"
+  mobileSrc="/images/editorial/voice-front-door/03-plain-english-map-mobile.svg"
+  alt="Six AI words drawn as one office, read from the inside out. 1, the model is the brain. 2, the harness is the desk and hands that let it act. 3, a bot is an employee: a brain at a desk with a job title, memory, instructions, a schedule and a Home Chat. 4, the control plane is the office manager that steers many bots and coding threads, such as Orca and T3 Code. Outside the office, 5, an API is a service counter for one program, and 6, MCP is a universal plug with a menu, which is how ChatGPT's voice front door plugs into the office."
+  caption="The same plug, MCP, that gives a bot your calendar also gives ChatGPT your bots."
+  editableHref="/downloads/voice-front-door/03-plain-english-map.drawio"
+  editableLabel="Download the editable draw.io source"
+  date="10 December 2026"
+/>
+
+- **Model = the brain.** It thinks and writes, but on its own it can't open a file or press a button. Claude, GPT, Gemini and DeepSeek are models.
+- **Harness = the desk and hands.** The software that lets a model read files, use tools and run things on a real computer: Claude Code, Codex, OpenCode.
+- **Bot = an employee.** A model in a harness, given a job title, memory, standing instructions, a schedule and its own Home Chat. My five heads are bots.
+- **Control plane = the office manager.** The place that starts, watches and steers many bots and threads at once. Orca does this for the team, T3 Code for coding threads.
+
+The practical use: when something goes wrong, ask which layer failed. A weak answer is usually the model. A tool that didn't run is the harness. A job done the wrong way is the bot's instructions. Work that never started is the control plane.
+
+#### API vs MCP, in simple terms
+
+You've probably used both through your agents without needing to know the difference.
+
+- An **API** is a service counter: one program's own window for its data and actions. It's built for programmers, and every counter works differently. Gmail has one; so does Google Calendar.
+- **MCP** (Model Context Protocol) is a universal plug with a menu. Every app gets the same plug shape, and the menu tells any AI which tools exist and how to use them. An MCP server often sits in front of one or more APIs and does the counter work for the AI.
+
+ChatGPT's private plugins are MCP servers. That's the whole trick: the same kind of plug that gives a bot access to your calendar can give ChatGPT access to your bots.
+
+### What it costs
+
+Nothing extra, which I also marked "super significant". This runs on my £20/month ChatGPT Plus plan, which includes 3 hours of Live voice a day ([OpenAI help centre](https://help.openai.com/en/articles/20001274-chatgpt-voice)).
+
+ChatGPT is the front door, not the worker. The heavy work still runs where it already did:
+
+| Subscription | £/month | Job |
+|---|---:|---|
+| ChatGPT Plus | 20 | Voice front door |
+| Claude | 100 | Heavy thinking |
+| OpenCode Go | 10 | Cheap workers |
+| Google AI Pro | 20 | Deep Research |
+
+Before this, I was already thinking of:
+
+> "just demoting [Codex] and ChatGPT purely to use its live conversational feature as like my single point of entry into like my entire agentic setup."
+
+That's now how it works. The goal from here: "I would like to just use it through live voice as a single point of entry everywhere."
+
+If you want the wider version of this cost logic, see [Token maxxing](/blog/cut-ai-agent-costs-tokens-subagents-and-ci#spend-tokens-where-they-matter).
+
+### Set up your own
+
+You don't need my exact tools. You need agents that can be reached through MCP, and ChatGPT on a plan with Live voice.
+
+1. **Decide where your agents live.** That could be a bot app like Orca, a coding-agent app like T3 Code, or any agent tool that offers an MCP server. If yours does, you're most of the way there.
+2. **Connect it to ChatGPT as a private plugin.** If it runs on your own computer, use OpenAI's [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels): a small program you run that dials out to OpenAI, so nothing is opened up to the internet and only your ChatGPT account can use it. If it's a cloud service with its own MCP address, add that directly. For Claude, add it as a custom connector instead. Claude's servers need a normal public web address, so I put mine behind Cloudflare tunnels, which also dial out from my machines, and each connector signs in with a secret key.
+3. **Let an agent do the fiddly bit.** I didn't hand-type any of this. Ask your coding agent: *"Connect my [tool]'s MCP server to ChatGPT through OpenAI's Secure MCP Tunnel, then prove it works from a real ChatGPT chat."* Insist on that last part.
+4. **Give each bot a job, not a personality.** A title, what it looks after, which tools it may use, and how to report back. Short reports read well out loud. Mine are told to lead with the outcome and keep it to about 100 words.
+5. **Keep the approvals on** for anything that sends a message, spends money or starts work.
+6. **Practise three moves:** delegate ("ask R&D to…"), check in ("what's running?"), and follow up ("what did Tech say about the backups?").
+
+How I know it works: on 10 December 2026, in a real ChatGPT chat, it listed all five heads, read back the Head of Tech's latest reply, and listed my recent T3 threads with their status.
+
+If you want to go further, the ideas here build on earlier pieces: [a remote control plane for cheap coding workers](/blog/run-a-team-of-ai-agents-from-your-mac-and-phone#chatgpt-as-the-remote-task-controller), [what should be an agent and what should be normal code](/blog/ai-agents-for-agencies-and-businesses-what-to-automate#what-should-be-an-agent), and [agent ops for people who don't run infrastructure](/blog/run-a-team-of-ai-agents-from-your-mac-and-phone#agent-operations-without-the-infrastructure-jargon). If you're earlier on the journey, start with [moving from AI pilots to business value](/blog/ai-agents-for-agencies-and-businesses-what-to-automate#start-with-one-working-use-case).
+
+### FAQ
+
+#### Can ChatGPT's voice mode control other apps?
+
+Yes. Live voice can use the plugins and connected apps available to your account. If an action needs approval, ChatGPT asks you to confirm it on screen.
+
+#### How long can I use ChatGPT Live voice each day?
+
+On ChatGPT Plus it's 3 hours in a rolling 24-hour window. Higher plans get more. Check OpenAI's help centre for the current numbers.
+
+#### What's the difference between a ChatGPT plugin and MCP?
+
+MCP is the standard plug. A plugin is how your ChatGPT account installs one. My plugins are private MCP servers that only my account can use.
+
+#### Does it work on Android?
+
+Yes. I use it from the ChatGPT app on an Android phone.
+
+#### What is OpenAI's Secure MCP Tunnel?
+
+An outbound-only connection from a machine you control to OpenAI. ChatGPT can then reach an MCP server on that machine without you opening it to the internet.
+
+#### Do I need to be technical?
+
+Not very. You need to know what you want each bot to do and be willing to ask an agent to do the setup, then check it really works. The hard part is deciding the jobs, not writing code.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;How I control all my AI agents by talking to ChatGPT Live&rdquo; on 2026-12-10. That page now redirects here.</p>
+
+## ChatGPT as the remote task controller
+
+The coding side of the same idea: a chat model plans and reviews, GitHub holds the durable state, and a worker on your Mac does the implementation.
+
+### Five components, five jobs
+
+| Component | What it owns | What it does not own |
+|---|---|---|
+| **ChatGPT** | intent, scope, issue creation, routing, review, merge decision | implementation |
+| **GitHub** | issue, branch, PR and durable evidence | agent reasoning |
+| **Remote Desktop Commander** | admin, debug and fallback transport to the Mac | the critical execution path, coding or durable state |
+| **OMP** | local worker session and coding tools | final authority |
+| **GLM-5.3-Flash** | low-cost execution inside OMP | scope or merge decisions |
+
+The harness and the model are separate choices. OMP is the harness; GLM is the model. I can swap OMP for Codex as the worker harness without changing the control model, and I can choose a different worker model without making it the controller.
+
+This sounds pedantic until you debug the system. If you confuse the harness with the model, every failure becomes "the AI failed" rather than a specific question: did the bridge die, did the harness wedge, did the model produce bad work, or did the controller give it a crap contract?
+
+### Authority is the real boundary
+
+<Figure
+  src="/images/blog/chatgpt-remote-coding-workflow/responsibility-split.svg"
+  alt="Diagram splitting the workflow into a control plane where ChatGPT and GitHub decide scope, file the private control issue, read the results proof and promote, review and merge the target pull request, and a worker plane where the GitHub Actions job, the self-hosted Mac runner and OMP on GLM take the dispatch, clone, implement, validate and commit locally before returning the patch, with a review boundary so the worker can never publish to the target or merge"
+  caption="The useful split is authority, not intelligence. The worker may take a dispatched job, inspect, edit, test and commit locally, and return a patch — never publish to the target repository or merge. The controller decides, files the contract, reads the proof and promotes it; it should not quietly do the implementation."
+  editableHref="/downloads/chatgpt-remote-coding-responsibility-split.excalidraw"
+  editableLabel="Download the editable Excalidraw source"
+  date="7 September 2026"
+/>
+
+The controller sends a **contract** across that boundary: an issue with concrete deliverables and acceptance criteria.
+
+The worker sends **proof** back: a diff and validation results, which the controller turns into a pull request.
+
+That makes review cheaper as well. ChatGPT does not need to replay the whole worker transcript. It can inspect the issue, the changed files and the validation evidence. The worker's self-assessment is not proof; the repository state is.
+
+### GitHub is the memory that matters
+
+Agent sessions are useful caches. They are terrible databases.
+
+For each task I use one issue, one branch and one PR. The issue contains the contract. The branch contains checkpoints. The PR contains the proposed result and review evidence. That means a worker session can disappear without taking the project history with it.
+
+If the OMP session is healthy, ChatGPT resumes the same session and sends the next instruction. That preserves repository context and avoids paying to reconstruct everything from scratch.
+
+If the session is lost or wedged, a fresh worker starts against the same issue and branch. It rebuilds from GitHub rather than from a conversation memory. At worst, I want to lose the current uncommitted step — not the task itself.
+
+This is also why I do not reuse an unrelated parked worker session for a new issue. One task gets one worker context. Durable state survives outside it.
+
+### The first real test found a bigger failure than a dead child process
+
+This article was meant to be the next end-to-end proof of the workflow.
+
+ChatGPT created GitHub issue **#116**, reached the Mac through RDC, confirmed the local OMP and GitHub CLI setup, and launched an OMP session on `z-ai/glm-5.3-flash`. The GLM worker successfully read the issue, inspected the site's MDX and Excalidraw conventions, and read the workflow documentation that defined the task.
+
+Then the **entire RDC device disappeared from the ChatGPT side before the worker had pushed a branch**.
+
+Repeated RDC calls returned no connected device. The already-tested local `launchd` supervisor did not restore end-to-end reachability during this run.
+
+That distinction matters. I had proved that the supervisor can recover a killed local RDC child. I had **not** proved that it can recover every failure between ChatGPT and the authorised device. Process supervision is not the same thing as end-to-end availability.
+
+So this test does **not** get a fake green tick.
+
+There was no pushed worker branch to recover from at that point, so the GitHub delivery lane was still clean. I used the connected GitHub control plane to land this article and its Excalidraw sources instead. That is a fallback, not the intended worker path, and it leaves one clear reliability task: determine why the authorised RDC device vanished and add an end-to-end health/recovery mechanism rather than only supervising the local child process.
+
+I prefer that result to a demo that quietly papers over the failure. The architecture is now more accurately specified because a real task found the boundary of what had actually been tested.
+
+### How I set this up from scratch
+
+The minimal version is six steps:
+
+1. **Connect ChatGPT to GitHub** and give it access to the repositories you want it to control.
+2. **Connect RDC to the Mac** and verify ChatGPT can make a real tool call on the machine.
+3. **Authenticate `gh` locally** so results can be published and pull requests created from the Mac.
+4. **Install OMP and configure the OpenRouter-backed GLM route.** Keep provider credentials local.
+5. **Put repository guidance in `AGENTS.md`** where a repo needs specific boundaries, style or validation rules.
+6. **Smoke-test one tiny issue** all the way through issue → worker → result → PR → controller review before trusting the loop with substantive work.
+
+Steps 2 and 3 are the original RDC-era setup. Since the follow-up below, the dispatch entry point is a GitHub Actions runner on the same Mac, and the worker deliberately holds no broad credential for the target repository.
+
+For an existing repository, ChatGPT should also check for an in-flight branch or PR before launching another worker. Duplicate workers are a very efficient way to buy two sets of tokens for one result.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;I Built a Remote Control Plane for Cheap Coding Workers&rdquo; on 2026-09-06. That page now redirects here.</p>
+
+## One issue, one branch, one pull request
+
+The version of that workflow I run end to end, with the guardrails that keep a cheap worker honest.
+
+### One issue, one branch, one PR
+
+The operating sequence is deliberately boring:
+
+1. Pick an existing issue, or have ChatGPT create one that states scope and acceptance criteria.
+2. Check for in-flight work on that issue — reuse the open branch or PR rather than starting a duplicate.
+3. ChatGPT launches a worker against the issue through RDC.
+4. The worker creates an issue-linked branch, implements, validates, commits, pushes, and opens a PR with `Closes #N`.
+5. ChatGPT reviews the PR, requests changes or merges, and the issue closes with the merge.
+
+The pacing rules do as much work as the steps: one issue gets one branch and one PR; both are reused until merge, not respawned per correction. The worker validates before committing; ChatGPT verifies claimed results during review rather than trusting the summary. And if a slice grows beyond one reviewable PR, it gets checkpointed and the remainder becomes a follow-up issue. A sprawling task is not a sign of ambition — it is a review-quality problem with a cost attached.
+
+### The bridge that restarts itself
+
+RDC is the dependency that can quietly ruin the whole arrangement: ChatGPT reaches the Mac *only* through it, so if the bridge dies, the entire loop stops — not just one task. RDC has some reconnect logic of its own, but a remote process can still exit or wedge into a state where it reports itself offline. So the bridge is supervised.
+
+<ArticleDiagramFigure
+  src="/images/blog/remote-coding-workflow/remote-coding-workflow-rdc-recovery.svg"
+  alt="Recovery pattern diagram: a launchd LaunchAgent with KeepAlive starts a supervisor script at login and relaunches it if it dies; the supervisor launches the Desktop Commander remote process and restarts it when it exits or logs a fatal message; alongside, why this matters, the live verification, and GitHub holding the durable state"
+  caption="Two layers: launchd keeps the supervisor alive; the supervisor keeps RDC alive. The recovery was verified by killing the active RDC child on purpose and watching it come back — no manual restart."
+  editableHref="/downloads/remote-coding-workflow-rdc-recovery.excalidraw"
+  editableLabel="Download the editable Excalidraw source"
+  date="6 September 2026"
+/>
+
+The pattern is two layers of the same trick:
+
+- **launchd keeps the supervisor alive.** A per-user LaunchAgent with `KeepAlive` runs a small supervisor script at login. If the supervisor itself dies, launchd starts it again.
+- **The supervisor keeps RDC alive.** The supervisor launches the Desktop Commander remote process (`npx -y @wonderwhy-er/desktop-commander@latest remote`), restarts it if the process exits, and also watches the current run's log lines for RDC's explicit fatal messages — `offline for remote calls` or `Restart the terminal running Desktop Commander` — and restarts when they appear.
+
+This was verified live rather than assumed: the active RDC child was killed deliberately, the device went offline, and it came back online automatically within seconds; a real RDC tool call after recovery succeeded.
+
+Because the bridge is replaceable machinery, it gets none of my trust as storage — that is the previous section's point. When I need to poke at it manually, the same primitives the supervisor uses are copy-pasteable from any shell:
+
+```sh
+# Is the supervisor running under launchd?
+launchctl print gui/$(id -u)/<your-rdc-label>
+
+# Follow the RDC log for restarts and fatal messages
+tail -f <your-rdc-log>
+
+# Force a clean supervisor restart if needed
+launchctl kickstart -k gui/$(id -u)/<your-rdc-label>
+```
+
+### The guardrails
+
+The boundaries are short enough to keep in your head, which is the point:
+
+- **Secrets never touch the repo.** Provider keys live in local configuration — `gh` auth, OMP config. The worker uses them through the environment; a credential appearing in a diff is a blocking review failure, not a style note.
+- **Destructive actions need explicit authorization at the point of the action** — force pushes, deleting branches, resetting state. External side effects like publishing or sending are out of the worker's scope by default.
+- **RDC is an admin dependency, not a convenience.** It is the path ChatGPT uses to run tools on the machine, so treat it — and worker sessions — as replaceable machinery, never as storage.
+- **Cost control is context control.** Token cost is dominated by context size and tool output, so: read the sections of files that matter instead of dumping trees; cap tool output by extracting counts and filtered lines instead of streaming logs; stay on the workhorse model unless difficulty is demonstrated; and right-size slices, because small well-specified issues mean shorter sessions and cheaper reviews than one sprawling task.
+- **Review discipline closes the loop.** A worker's self-assessment is not proof; the controller checks the actual diff and validation evidence. Failed validation is a failure to fix, not something to explain away.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;ChatGPT as Controller, GitHub as Memory, a Local GLM Worker as the Workforce&rdquo; on 2026-09-06. That page now redirects here.</p>
+
+## A two-agent personal cloud on a server
+
+Once one agent works on your Mac, you may want an always-on pair running on a small server. This is the layout, the security boundaries and what I would change.
+
+### Why separate agents instead of one
+
+I tried the single-agent approach first. One assistant that does research and engineering both. The problem is not capability. It is context.
+
+Research wants broad search, loose constraints, exploratory queries. Engineering wants tight file access, specific commands, careful version control. When one agent tries to do both, the research context bleeds into the engineering session, and vice versa.
+
+Separating them means:
+
+- OpenClaw can run with broader permissions for web search, without those permissions following into the engineering workspace
+- Hermes can have repository access and Git credentials, without those being available to the research side
+- Each can restart, update, or fail without taking the other down
+- The mailbox creates an explicit handoff: research produces a message, engineering consumes it
+
+This is not about having more agents. It is about having clearer boundaries.
+
+### The infrastructure: Coolify on Hetzner
+
+Coolify is an open-source platform that manages applications, databases, and services on your own servers. It sits between raw infrastructure and the applications, handling deployment, environment variables, and basic networking.
+
+The Hetzner instance has 2 vCPU and about 3.7 GiB RAM, located in Germany. This is not high-end hardware. It is enough for two agents because each is relatively light when idle and scales up only when working.
+
+#### What Coolify actually manages
+
+Each agent is a service in Coolify:
+
+- **OpenClaw**: A Node.js application, Telegram bot polling, Brave search integration
+- **Hermes**: A Docker container with headless OpenCode, git, Node.js, and Python tooling
+- **Agent Mail**: The Dicklesworthstone MCP Agent Mail service, handling message queues between agents
+
+Coolify handles the reverse proxy, SSL certificates through Let's Encrypt, and environment variable injection. The web interface is accessible over HTTPS, authenticated with a strong password.
+
+#### What was proven about access
+
+I verified these access controls work:
+
+- **HTTPS Coolify access**: The Coolify dashboard is reachable only via HTTPS; the legacy public port 8000 is blocked
+- **Port 8000 blocked externally**: The Coolify internal port is not exposed to the public internet
+- **UFW restricted**: Uncomplicated Firewall allows only ports 22 (SSH), 80 (HTTP redirect), and 443 (HTTPS)
+
+```bash
+$ sudo ufw status
+Status: active
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW       Anywhere
+80/tcp                     ALLOW       Anywhere
+443/tcp                    ALLOW       Anywhere
+```
+
+This is basic hygiene, but I verified it rather than assuming.
+
+### Agent Mail: The coordination layer
+
+Both agents connect to the same mailbox service running at agentmail.rajeevg.com. This is an authenticated MCP (Model Context Protocol) service based on Dicklesworthstone's MCP Agent Mail.
+
+#### How the mailbox works
+
+- **Authenticated**: Each agent authenticates with a token. Unauthenticated requests are rejected
+- **Namespaced**: Messages are addressed to specific agents (e.g., "hermes", "openclaw", "amberowl", "silverforge")
+- **Acknowledged**: When a message is consumed, the mailbox sends an acknowledgement back to the sender
+- **Replies**: Agents can reply to messages, creating threaded conversations
+- **Five-minute polling**: Agents poll the mailbox every five minutes when idle, checking for new work
+
+The polling interval is a tradeoff. Shorter intervals mean faster response but more server load. Five minutes is a reasonable middle ground for personal use where immediate response is not required.
+
+#### AmberOwl and SilverForge
+
+The mailbox supports more than two agents. I have defined four:
+
+- **OpenClaw**: Research agent
+- **Hermes**: Engineering agent
+- **AmberOwl**: Planning and review agent (currently minimal use)
+- **SilverForge**: Testing and validation agent (currently minimal use)
+
+For now, most traffic is between OpenClaw and Hermes. The other two are placeholders for future separation of concerns.
+
+### Security boundaries
+
+The setup has several deliberate security boundaries:
+
+| Boundary | Implementation |
+|----------|----------------|
+| Agent isolation | Separate containers, separate credentials, communicate only through mailbox |
+| Network access | UFW restricts to 22/80/443, internal ports not exposed |
+| Repository access | Deploy key is repository-scoped, not account-scoped |
+| Telegram access | Allowlist rejects unknown user IDs |
+| Mailbox authentication | Token-based, agents cannot impersonate each other |
+| HTTPS only | Coolify enforces SSL, no plain HTTP access |
+
+No security setup is perfect. These boundaries reduce risk, not eliminate it.
+
+### Lessons learned
+
+#### 1. Separation of concerns beats clever integration
+
+I initially tried to make one agent that could do research and engineering. It was technically possible but practically messy. The separation into OpenClaw and Hermes, with explicit handoffs through the mailbox, is simpler to reason about and safer to operate.
+
+#### 2. Polling is fine for personal use
+
+I considered webhooks, sockets, and push notifications. Polling every five minutes is simpler, more reliable, and sufficient for my use case. The complexity of real-time coordination was not worth the benefit.
+
+#### 3. Verification matters more than configuration
+
+I configured UFW, but I also ran `ufw status` to verify. I set up HTTPS and verified the Coolify hostname works over HTTPS. Configuration files lie. Verification catches the lies.
+
+#### 4. Deploy keys are better than personal tokens
+
+A personal access token would have been easier to set up. It would also have given the agent access to every repository I can touch. The deploy key is more work but limits blast radius if the key leaks.
+
+#### 5. External dependencies take time
+
+The Gmail OAuth and Cloudflare token require setup steps that are not yet complete. I cannot rush these steps. The lesson is to build without them first, then add them when ready, rather than waiting to launch.
+
+### The honest bottom line
+
+I have two agents now. They run on a server I control, they coordinate through a mailbox I own, and they deploy to a site I built. They are not magic. They are careful plumbing: clear boundaries, explicit handoffs, verified constraints.
+
+The real value is not having AI agents. It is having agents that stay running, stay separate, and stay honest about what they can and cannot do.
+
+The Gmail OAuth and Cloudflare token will be ready when the setup steps are complete. Until then, the system works without them. That is the point: build what you can verify, ship what you can maintain, and be honest about what remains pending.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Building a Two-Agent Personal Cloud on Coolify and Hetzner&rdquo; on 2026-08-13. That page now redirects here.</p>
+
+## One control room for six agents
+
+With several agents you need to see health, token use and recent activity in one place, privately.
+
+### The role split is a default, not a cage
+
+The first change was giving each agent a clear starting job:
+
+- **OpenClaw is personal by default.** It handles personal email, calendar, Drive, web research and everyday requests.
+- **Hermes is work-focused by default.** It handles engineering and work workflows.
+- **Codex and OMP are general-purpose agents and escalation routes.** They take larger builds, difficult investigations and work that benefits from a stronger harness.
+
+These are routing hints, not hard permission walls. I deliberately kept each agent broadly capable. The point is to reduce confusion about where a request should start, not to make an assistant refuse useful work because a label says “personal” or “work”.
+
+The main hard boundary is ownership: only I should be able to instruct the private agents. Credentials stay in the macOS Keychain on the laptop, or in the protected environment of the server service that needs them.
+
+<ArticleFigure
+  src="/images/blog/agent-control-room/agent-control-room-architecture.svg"
+  alt="System diagram showing four location-labelled Telegram bots routing to OpenClaw and Hermes, with Codex and OMP as general-purpose escalation routes and a shared telemetry path to Grafana and Tokenmaxxing"
+  eyebrow="System map"
+  title="Roles guide the route; telemetry joins the result"
+  caption="The MacBook and Coolify bots are named by location. OpenClaw starts personal work, Hermes starts work workflows, and Codex or OMP can take larger tasks without turning those defaults into permission walls."
+  imgClassName="bg-white"
+/>
+
+<div className="-mt-6 text-sm text-muted-foreground">
+  <a className="font-medium underline underline-offset-4" href="/downloads/agent-control-room-architecture.excalidraw" download>Download the editable Excalidraw source</a>.
+</div>
+
+### The five dashboards I actually need
+
+I removed the old Grafana views and replaced them with five plain-English dashboards:
+
+1. **System Overview** — whether the tracked services, endpoints and harnesses are up.
+2. **Usage and Cost** — tokens and known spend by agent, model and project.
+3. **Reliability** — failed exports, stale collectors and unhealthy components.
+4. **Work and Activity** — filterable session-level usage without conversation content.
+5. **Data Quality** — unavailable sources, stale data and sessions whose cost is unknown.
+
+The local Prometheus and OpenTelemetry stack remains the source. Prometheus writes a second copy to VictoriaMetrics on my Coolify server, where Grafana reads it. Both remote endpoints use HTTPS. Grafana requires a login, and the public metrics endpoint accepts authenticated writes but does not expose the query API.
+
+I also migrated the existing local history rather than starting the remote charts from zero. The retained window covers 30 July onward and continues rolling for 90 days.
+
+In the final browser proof, all 19 tracked components were up and the page loaded without console errors. The snapshot showed about 1,180 indexed sessions, roughly 545 million known tokens attached to sessions active in the previous 24 hours, and $9.33 in known spend. Those are point-in-time operational figures, not an invoice or a claim that every provider cost is captured.
+
+### What it costs
+
+Grafana, Prometheus and VictoriaMetrics are open source. I did not add a paid observability service. The remote control room uses spare capacity and persistent storage on the Hetzner server I already run through Coolify, so the side effect is incremental CPU, memory, network traffic and disk use rather than a new SaaS bill.
+
+Model use is different. The reporting command itself is deterministic, but agents still incur their normal subscription or provider usage when they do real work. Where a provider price is not measured, the system says “unknown”. That is less satisfying than a complete total, but more useful than a confident lie.
+
+### The practical lesson
+
+The biggest improvement did not come from adding another agent. It came from making identity, evidence and failure states boring.
+
+Every bot name says where it runs. Every role is a helpful default rather than an overzealous restriction. Every important integration is tested through the same path I use. Every dashboard explains what an empty value means. And every remote-control claim is limited to what the system can genuinely do.
+
+That makes the agents feel less like six separate experiments and more like one system I can understand.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;How I Built One Control Room for Six AI Agents&rdquo; on 2026-08-28. That page now redirects here.</p>
+
+## Getting agents to talk to each other
+
+I connected four agents with the A2A protocol, proved every route, and ended up with a much simpler coordination rule.
+
+### A2A in one minute
+
+A2A is a standard envelope for agent-to-agent work. It does not merge the agents, share their memories, or decide which one is in charge.
+
+The destination publishes an **agent card** at a predictable URL. That card describes the agent, the skills it exposes, and the endpoint a client should call. The originating agent sends a JSON-RPC request such as `message/send`. The destination accepts the work as a task, updates its state, and returns artifacts or a final message under a stable task ID.
+
+The useful part is not the JSON. It is the agreement around the JSON. A Codex client and an OpenClaw server can disagree about almost everything inside their own runtimes and still agree on discovery, submission, task state and results.
+
+<figure className="not-prose my-10">
+  <div className="relative left-1/2 w-[min(96vw,86rem)] -translate-x-1/2 overflow-x-auto rounded-2xl border border-stone-200 bg-[#fbfaf5] shadow-sm dark:border-stone-700">
+    <img
+      src="/images/blog/a2a-agent-mesh/a2a-protocol-in-one-minute.svg"
+      alt="Excalidraw-style diagram showing an originating agent discovering an agent card, sending a JSON-RPC message, and following a destination task through to a completed response with stable task and context identifiers"
+      className="block min-w-[720px] w-full max-w-none sm:min-w-0"
+    />
+  </div>
+  <figcaption className="mx-auto mt-3 max-w-3xl text-center text-sm leading-6 text-slate-600 dark:text-slate-400">
+    <span className="block sm:hidden">Swipe sideways to inspect the full diagram. </span>The smallest useful A2A exchange. <a className="font-medium underline underline-offset-4" href="/downloads/a2a-protocol-in-one-minute.excalidraw">Download the editable Excalidraw source</a>.
+  </figcaption>
+</figure>
+
+A2A sits beside MCP rather than replacing it. MCP gives an agent access to tools and context. A2A lets one agent ask another agent to do work. One connects an agent to capabilities; the other connects agents to each other.
+
+### The current system is a full mesh
+
+Each agent service publishes an agent card. Any of the other three can discover it and send work directly.
+
+<figure className="not-prose my-10">
+  <div className="relative left-1/2 w-[min(96vw,90rem)] -translate-x-1/2 overflow-x-auto rounded-2xl border border-stone-200 bg-[#fbfaf5] shadow-sm dark:border-stone-700">
+    <img
+      src="/images/blog/a2a-agent-mesh/a2a-four-agent-mesh.svg"
+      alt="Excalidraw-style full mesh diagram connecting Codex, OpenClaw, OMP and Hermes over four loopback A2A endpoints, representing 12 tested directed routes"
+      className="block min-w-[720px] w-full max-w-none sm:min-w-0"
+    />
+  </div>
+  <figcaption className="mx-auto mt-3 max-w-3xl text-center text-sm leading-6 text-slate-600 dark:text-slate-400">
+    <span className="block sm:hidden">Swipe sideways to inspect the full diagram. </span>The physical topology is a mesh: six bidirectional links, or 12 directed routes. <a className="font-medium underline underline-offset-4" href="/downloads/a2a-four-agent-mesh.excalidraw">Download the editable Excalidraw source</a>.
+  </figcaption>
+</figure>
+
+For every route, the test followed the same sequence:
+
+1. Fetch the destination's agent card.
+2. Send one small task through `message/send`.
+3. Record the returned `taskId` and `contextId`.
+4. Wait for `state: completed`.
+5. Read the destination's real reply from the task status or artifacts.
+
+The replies included fixed canary strings such as `A2A-CODEX-TO-HERMES-OK`, plus one small calculation that OpenClaw returned as `42`. A healthy HTTP endpoint would have proved very little. The destination agent had to receive the instruction, run through its own runtime, and return the expected answer through A2A.
+
+One Hermes-originated shell run hit a transient `DaemonThreadPoolExecutor` error inside Hermes. The route completed after the Hermes process recovered. That failure belongs to the executor, not the A2A exchange, but it is still part of the operational picture.
+
+I also checked the duplication boundary. Two sends sharing one A2A context produced exactly one OpenClaw session. Each deliberate `message/send` still receives its own task ID, which is how A2A defines a task, but OpenClaw did not create a second conversation for the same context.
+
+### A mesh with a boss, but no compulsory middleman
+
+My current hypothesis is deliberately small.
+
+Codex is the primary delegator and decision point. It chooses where work starts and unblocks agents when a decision crosses boundaries. Codex generally does not receive delegated work itself unless I ask for that or a defined execution boundary requires it.
+
+Once another agent receives a task, it should do the substantive work itself. It should not bounce every step back through Codex. OpenClaw remains broad, with personal and general work as a useful default. Hermes remains the work and engineering default. OMP remains the fast route for bounded execution. Those are starting points, not capability walls.
+
+If an agent is stuck, it tries one reasonable alternative first. If that fails, it reports to Codex with three things: what it tried, what failed, and what decision or access it needs. Work that clearly belongs to another agent's named domain can go there directly. If Codex is unavailable, the agent continues where it safely can and logs the unresolved question for later review.
+
+<figure className="not-prose my-10">
+  <div className="relative left-1/2 w-[min(96vw,90rem)] -translate-x-1/2 overflow-x-auto rounded-2xl border border-stone-200 bg-[#fbfaf5] shadow-sm dark:border-stone-700">
+    <img
+      src="/images/blog/a2a-agent-mesh/a2a-codex-coordination-hypothesis.svg"
+      alt="Excalidraw-style hub-and-spoke policy diagram with Codex as the primary delegator and decision point, delegating to OpenClaw, Hermes and OMP while allowing direct domain-fit handoffs and evidence-backed escalation"
+      className="block min-w-[720px] w-full max-w-none sm:min-w-0"
+    />
+  </div>
+  <figcaption className="mx-auto mt-3 max-w-3xl text-center text-sm leading-6 text-slate-600 dark:text-slate-400">
+    <span className="block sm:hidden">Swipe sideways to inspect the full diagram. </span>A full technical mesh with lightweight hub-and-spoke governance. <a className="font-medium underline underline-offset-4" href="/downloads/a2a-codex-coordination-hypothesis.excalidraw">Download the editable Excalidraw source</a>.
+  </figcaption>
+</figure>
+
+The distinction prevents Codex from becoming a slow central proxy. It is the place for assignment, judgment and escalation, not a toll booth every message must pass through.
+
+### What I would measure before adding more machinery
+
+I do not yet need another orchestrator. I need evidence about whether the policy reduces confusion.
+
+For the next small batch of cross-agent tasks, I would record:
+
+- who originated the task and who completed it;
+- whether the first destination was the right one;
+- how many handoffs occurred;
+- whether the same context created duplicate destination sessions;
+- time spent waiting for a decision;
+- whether the final result passed its normal acceptance check.
+
+Repeated missed handoffs would justify a generated capability registry. Repeated endpoint downtime would justify persistent launch services. Repeated ambiguity about ownership would justify a durable task ledger. Until those failures appear in real work, the standard protocol plus a short policy is enough.
+
+My next change is that policy: Codex decides and unblocks, each agent works where it is, and direct domain handoffs remain allowed. I will add a persistent supervisor only when repeated tasks show that it is needed.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;I Got Four AI Agents Talking to Each Other. The Protocol Was the Easy Part.&rdquo; on 2026-08-29. That page now redirects here.</p>
+
+## One rebuild across three models
+
+A candid case study of a real rebuild: who did what, what went wrong and what the model mix actually cost.
+
+### Who did what, exactly
+
+One task, three model roles, four artefacts:
+
+- **Sol supervisor** — Codex Desktop session `01a04e0b-0c32-7483-a71c-316899c31cb6`, running `gpt-5.6-sol`. It owned the plan, wrote the worker contracts, created the native Codex task, monitored the worker, ran the corrective rounds, and performed final acceptance. It never edited an article file.
+- **GLM implementation thread** — Codex thread `01a04ecb-ced8-7590-926e-8aa284b5d58a`, running `z-ai/glm-5.3-flash`, created as a native Codex task (visible in the session metadata as `agent_created_thread`). It did the substantive work: article and solution-page implementation, figure generation, index integration — all inside an isolated worktree checkout (`worktrees/18cc/rajeevg.com`), not the main tree.
+- **Opus narrative review** — OpenCode session `ses_fb10c0ea9ffedNiTORIrFXoBhd`, running `anthropic/claude-opus-5`. One bounded task: read the 13 rendered articles as a reader would and return verdicts. It had no file access and changed nothing.
+- **Parent acceptance** — the same Sol supervisor, after the GLM amendments, re-checked the rendered output independently before merging. This is the step that caught what everyone else missed.
+
+The execution shipped three merged PRs: `#31` (`9d67b0c`) — the portfolio solutions reframe and flagship editorial rebuild; `#33` (`f2327bc`) — the corrective 13-solution inventory, date ordering, and homepage curation; and `#35` (`bf06c11`) — the visual remediation that re-art-directed eleven flagship figures and fixed solution-card treatment.
+
+### The loop, and why the boundaries matter
+
+The contract sent to the GLM worker named the exact durable runbook paths to read, the writable scope (article, figures, index and metadata integration only), and the acceptance checks it had to satisfy before opening a PR. The worktree isolation is not ceremony: it meant a worker mistake could never disturb the main checkout, and a rejected PR could be discarded without archaeology.
+
+Monitoring was bounded, not a polling loop. The supervisor waited on the task, read its final summary, and sent a corrective message only when the worker's own summary or the PR evidence showed a gap — the corrective pass that produced PR `#33` after the first merge left the solution inventory incomplete, and the remediation contract that produced PR `#35` after parent QA rejected the first batch of figures.
+
+The review loop is the part worth copying. Opus received the rendered articles — the same pages a reader sees — with instructions to review and return verdicts. It had no edit capability, so it could not silently "improve" the article it was reviewing. Its verdicts came back to the supervisor, which routed them to the GLM worker as amendments inside the worker's own scope. Review findings never became edits by themselves; the worker applied them, and the supervisor re-checked.
+
+That last role is why the execution survived its own failures, which is the next section.
+
+### What went wrong
+
+Three findings, in order of how embarrassing they are.
+
+**The first visual gate was insufficient.** The original 44 role-based figures from PR `#31` were batch-generated card strips — generic prose-in-coloured-boxes with identical grammar across articles. They passed the check that existed at the time ("does the figure render and link correctly?") but would have failed the visual standard the site now enforces: no information the prose doesn't carry, no identical box-and-arrow grammar across articles. A correct diagram can still be a bad figure. The remediation PR re-art-directed eleven articles and removed 28 generic card strips, keeping figures only where they taught something the prose could not.
+
+**Editable-source links were wrong on some figures.** The remediation commit re-pointed article figure references to the new art-directed assets, but the first pass left some figures pointing at stale editable-source paths — the rendered image showed the new figure while the download link offered the old one. Parent QA caught it because it checked the *download URL*, not just the rendered image.
+
+**An earlier acceptance-evidence commit reintroduced a defect that had already been fixed.** Commit `e7a144a` ("Add production acceptance evidence for the corrective release") shipped screenshots *and* — alongside them, in the same commit — a change to `src/app/page.tsx` and `src/lib/portfolio-projects.ts` that reverted the homepage back to the six-item solution list the corrective release had just fixed. The regression rode in on an otherwise reasonable commit because acceptance evidence and product code shared a diff, and nobody re-read the code adjacent to the screenshots.
+
+Each failure has the same shape: a check that validated the wrong layer, and a human-supervisor pass that caught what the automated gate could not. That is the strongest argument for independent supervisor QA — not that the supervisor is cleverer, but that it is the only actor in the loop whose acceptance criteria are not inherited from the worker's own summary of its work.
+
+### The model mix, measured
+
+<Figure src="/images/editorial/ma-execution-economics.svg" alt="Two-panel economics: a bounded Opus review at 56,747 tokens and $0.47, beside lifetime Prometheus counters for the GLM thread and Sol session that are explicitly labelled not comparable, with the Opus per-task delta marked unknown" caption="Only the Opus review produced a clean per-task number. The GLM and supervisor figures are lifetime session counters — shown to be transparent, not to be compared." slug="ma-execution-economics" date="30 August 2026" />
+
+The numbers first, with their provenance and caveats:
+
+- **Opus narrative review** (session `ses_fb10c0ea9ffedNiTORIrFXoBhd`, one step-finish record): 56,747 total tokens — 2 input, 4,212 output, 2,020 reasoning, 50,513 cache-write — measured cost **$0.47151625**. Verified independently against OpenCode's SQLite store (`~/.local/share/opencode/opencode.db`), not taken from a prior report.
+- **GLM implementation thread** — lifetime Prometheus counters at query time: 202.2M prompt tokens, 157K completion tokens. These counters include every other job that thread ever did; there is no clean per-rebuild delta, so none is claimed.
+- **Sol supervisor session** — lifetime counters: 76.7M prompt, 86K completion. Same caveat.
+- **Opus within this specific execution** — its per-task bounded delta inside the parent execution is unknown (the clean $0.47 figure is the standalone narrative review; its contribution to the execution window is not separately measurable). Reported as unknown, not zero.
+
+The directional claim is the only honest one: the cheap workhorse (`z-ai/glm-5.3-flash`) absorbed essentially all of the implementation volume — writing, figure generation, build iterations — while the expensive model was deliberately capped at one small, high-value review task that cost under fifty cents *because it was bounded*. Nothing here is a benchmark; the token shares are descriptive and non-causal, and the lifetime counters are not comparable to each other or to the Opus delta.
+
+The general pattern this execution recommends:
+
+1. **A capable supervisor on the control plane** — it writes contracts, holds the acceptance bar, and never does the mechanical work itself. This is `gpt-5.6-sol` here; the specific model matters less than the role.
+2. **A cheap, capable workhorse for bounded implementation** — GLM 5.3 Flash wrote the bulk of the build in an isolated worktree. Its cost profile is what makes the topology economically interesting at all.
+3. **An expensive specialist for narrow, high-value review** — Opus reading thirteen articles as a reader costs almost nothing when the task is scoped to *judgement, not output*.
+4. **GLM amendments applied inside the worker's scope** — verdicts become code changes through the same disciplined channel, not by a reviewer reaching into the tree.
+5. **Independent supervisor acceptance** — fresh eyes on the rendered result before merge. This is the gate that caught all three failures above.
+6. **Rotation only on real triggers** — context pressure or a genuine stall, not token counts or phase-complete events.
+
+The same shape maps onto work outside this repository:
+
+- **Analytics implementation** — a supervisor defines the tracking contract, a cheap worker implements the tag changes, a specialist reviews only the data-layer contract and consent implications, and a separate acceptance run checks the live property.
+- **Martech QA** — a workhorse executes the tag/browser test matrix; a specialist reviews the consent model once, at the end, read-only; the supervisor verifies production against the original requirements.
+- **Code delivery** — the default: a cheap worker writes the PR, a frontier model reviews the risky 10% (SQL, auth, trust boundaries), the supervisor merges only after its own pass.
+- **Research synthesis** — a cheap worker drafts the corpus and extracts claims; an expensive reviewer audits sourcing and argument quality; the supervisor decides what is shippable.
+- **Operations and runbooks** — a cheap worker drafts or updates runbooks from real incident data; a supervisor confirms the commands actually run before the doc ships.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;The multi-agent execution behind one rebuild&rdquo; on 2026-08-30. That page now redirects here.</p>
+
+## What survived contact with reality
+
+The history of one multi-agent setup, layer by layer, with what the traces said and what was deleted.
+
+### Phase 1 — native Codex subagents: parallelism without evidence
+
+The first instinct was the one almost everyone has: spawn a worker per task, let them run in parallel, harvest the results. On a 2026 Codex subscription the native subagent route made this a one-line operation, and for a while the rig ran exactly that way. The instinct was not wrong — parallel work genuinely moves bounded slices off the main model's context — but the execution had a structural blind spot: no shared memory, no per-worker trace, no attribution of tokens to the worker that spent them.
+
+**Measured.** An audit of the historical sessions that fed [what 551 Codex sessions revealed](/blog/cut-ai-agent-costs-tokens-subagents-and-ci#what-551-agent-sessions-showed) showed the shape of the problem clearly: one GPT-5.6 parent recorded 25,980,767 measured tokens against 45,741,825 from its children, and the bulk of that child volume came not from the bounded DeepSeek workers (1,590,714 tokens across three of them) but from two oversized GPT-5.6 recovery children — one of which had effectively become a second orchestrator. The parent called `wait_agent` 93 times. Parallelism worked; supervision was invisible and expensive.
+
+The failure that surfaced was operational, not theoretical: when two workers disagreed, there was no trace to settle the disagreement. No recoverable handoff existed. The lesson carried forward into phase 2 was specific — the instinct to delegate survives, but delegation without measurement is unfalsifiable, and unfalsifiable delegation cannot be improved.
+
+**What phase 2 changed:** per-worker traces, token attribution, and recoverable handoffs became the design priority before any further layer was added.
+
+### Phase 5 — the current model: five hops, each paying its way
+
+What survives is a two-part model. The **general core** — three roles, each justified by a specific failure it catches — is what every multi-agent task needs:
+
+1. **Codex as supervisor** — understands the request, writes the worker contract, holds the acceptance bar, and edits nothing itself. The role matters more than the model name; the point is that the actor writing the contract is not the actor doing the work.
+2. **GLM-5.3-Flash as the workhorse, via native Codex task rotation** — bounded implementation inside an isolated worktree, fresh context per task. Rotation is a trigger, not a timer: context pressure or a genuine stall, not token counts or phase-complete events.
+3. **Independent parent acceptance** — the same supervisor re-checks the rendered result with criteria it did not inherit from the worker's summary. In the case study this gate caught all three real failures: an insufficient visual gate, stale editable-source links, and a homepage regression that rode in on an otherwise reasonable evidence commit.
+
+The **conditional extension** — two more steps this editorial batch added on top of the core — applies when the work needs expensive narrative or design judgement:
+
+4. **Targeted Claude Opus through OpenCode for expensive narrative review** — read-only, bounded, judging what a reader sees. The case study measured one such review at 56,747 tokens and $0.47 — cheap *because* it was bounded, not because Opus is cheap.
+5. **GLM amendments inside the worker's own scope** — review verdicts become edits through the same disciplined channel that produced the original work, never by a reviewer reaching into the tree.
+
+The loop then returns to step 3 — independent parent acceptance — which re-checks the amended result under the same criteria before anything merges. Acceptance is not a separate sixth step; it is the same gate every path closes through, and it never inherits its criteria from the work it is checking.
+
+**Measured.** The full execution behind [The multi-agent execution behind one rebuild](/blog/run-a-team-of-ai-agents-from-your-mac-and-phone#one-rebuild-across-three-models) — this same loop applied to a real 13-article rebuild — is the case study, and its economics are stated there with their provenance and caveats. This article does not repeat the numbers; it states the structural claim the numbers support: the expensive model is affordable when its task is judgement, the cheap workhorse absorbs the volume, and the acceptance gate is what converts all of it from "the agent said it worked" into a shippable result.
+
+**Recommendation.** For general multi-agent work, the three-step core — supervisor/contract, bounded workhorse, independent acceptance — is the minimum honest loop, and many tasks need nothing more. Add the two-step judgement extension only when the output itself needs expensive review that the workhorse cannot self-apply: editorial, design, or high-consequence work. This batch used all five steps; the next task might need only three. Anything beyond the extended five — a second coordinator, a message protocol between the hops, lifecycle state machines — needs to show a failure it prevents that this loop does not already prevent. Nothing in the traced history did.
+
+### What survived, stated plainly
+
+Three things carried through every phase, and none of them is a tool:
+
+- **Measurement as a first-class citizen.** Every architectural claim in this article is checkable against a trace, a session store, or a published article's evidence pack. That habit — built in phase 2 — is what made every later deletion possible. Without it, the story would be a sequence of opinions.
+- **Role-aware routing instead of model loyalty.** Cheap workhorse by default, frontier escalation only for genuinely hard judgement. The conclusion outlives the specific model names on this page.
+- **The minimum loop that catches real failures.** A three-step core, extendable to five when the work demands expensive judgement. Everything else was removed on traced overhead and the absence of demonstrated need.
+
+The older field notes remain as the paper trail — [the OpenRouter-backed AI team](/blog/how-i-ran-qwen-locally-inside-codex#an-openrouter-backed-ai-team), [making subagents measurable](/blog/cut-ai-agent-costs-tokens-subagents-and-ci#make-subagent-work-measurable), [one agent, two models](/blog/how-i-ran-qwen-locally-inside-codex#one-agent-two-models), [the A2A mesh](/blog/run-a-team-of-ai-agents-from-your-mac-and-phone#getting-agents-to-talk-to-each-other), and [the Sol/OpenCode split](/blog/how-i-ran-qwen-locally-inside-codex#plan-with-one-model-execute-with-another). They are evidence, not the through-line; this article is the through-line.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;The multi-agent journey: what survived contact with reality&rdquo; on 2026-08-29. That page now redirects here.</p>
+
+## Agent operations without the infrastructure jargon
+
+What it takes to keep a fleet of agents doing real work: the operating loop, the failure modes that eat beginners, and a checklist.
+
+### The loop, not the dashboard
+
+The most common beginner mistake is thinking Agent Ops is a monitoring problem: install Grafana, wire some alerts, call it done. Monitoring is one third of the loop, and on its own it produces anxiety, not recovery. The other two thirds happen before anything runs and after anything fails.
+
+<Figure
+  src="/images/blog/agent-ops/agent-ops-operating-loop.svg"
+  alt="The Agent Ops operating loop: work is handed off and done in a bounded worktree, the acceptance gate closes the loop by merging or discarding, failures branch into recovery through one runbook and a cause fix, and both outcomes feed a learning path that changes the contract and routing rule for the next run"
+  caption="The loop, reduced to the three paths that decide whether your rig gets better or just busier. Green is the work path. Orange is the acceptance gate — the merge-or-discard close that turns a run into finished or thrown-away work. Red is the incident path: one runbook, one cause fix, back into the loop. The purple path is the close most people skip: what went wrong updates three rules — contract, routing, permissions — before the next hand-off."
+  slug="agent-ops-operating-loop"
+  editableHref="/downloads/agent-ops-operating-loop.excalidraw"
+  editableLabel="Download the editable Excalidraw source"
+  date="31 August 2026"
+/>
+
+What the diagram adds that prose cannot: the loop closes in two places, not one. The obvious close is from merge back to the next task. The one that actually determines whether you get better or just busier is the learning band — the path from "what just went wrong" back into "what the contract, the routing rule, or the permission should say next time". If your loop only has the first close, you will run the same incident again in three weeks with a different agent name.
+
+### The failure modes that actually eat beginners
+
+These are the recurring ways an agent rig rots, in rough order of how much damage they do per month of ignoring them.
+
+| Failure mode | What it looks like | What it costs | What fixes it |
+|---|---|---|---|
+| No contract | "It said it was done" as the acceptance test | Re-work, silent breakage, agents you cannot delegate to | Write the contract first; checkable acceptance criteria, not vibes |
+| Shared context | One mega-session carrying three weeks of accumulated context | Cost bloat, dilution, the agent confidently wrong about the current task | One session per task; retrieval over memory |
+| Unscoped permissions | Agent has ambient shell, network, or write access everywhere | Blast radius is the whole machine, not one worktree | Scope tool grants to the contract; sandbox by default |
+| Missing telemetry | No idea what anything costs or which model did what | Bill shock, and no way to know when escalation earned its cost | Log every call by default; review weekly, not after the fact |
+| Alert fatigue | Every alarm looks the same, so nothing gets looked at | Real failures hidden in the noise; the on-call becomes the person who learned to ignore it | One human channel; one runbook per known failure; blast radius decides urgency |
+| Orphaned session | Agent process still running after its task is over | Tokens burning for nothing; state that no one owns | Keeper restarts what died; the session dies with the worktree |
+| No learning loop | Same incident three times because nothing fed back into the rules | The rig becomes a museum of past decisions | Post-fix review into contract, routing, and permission rules |
+
+The pattern across all seven: none of them are exotic. Every one is a shortcut that feels free the day you take it and bills you continuously for months. The loop in the first diagram is not bureaucracy; it is the shortest set of habits that keeps each of these failure modes from compounding.
+
+### Retries and recovery without heroics
+
+Retries are where beginners either panic or burn money, and the fix in both cases is the same distinction: transient versus structural.
+
+A **transient** failure — network blip, rate limit, a model that returned an empty response — is worth one automatic retry. If the same call fails twice for the same reason, it is no longer transient and retrying is just burning money on a deterministic failure.
+
+A **structural** failure — the contract was ambiguous, the permission was wrong, the model was the wrong choice for the task — is never fixed by a retry. It is fixed by changing the thing that made it likely: the contract language, the tool grant, the routing rule. Retrying a structural failure is not resilience; it is hoping.
+
+Recovery is simpler than it sounds once worktrees exist. If a run went bad and the worktree is salvageable, the agent fixes the specific failure and re-runs acceptance. If it is not salvageable, you delete the worktree and start a fresh session with a better contract. The keeper — launchd on this rig, systemd on Linux, whatever supervises processes on your platform — restarts what died and does nothing else. A keeper that also tries to recover state is a second failure mode wearing a recovery costume.
+
+### Acceptance: proving it, not vibe-checking it
+
+Acceptance is the only thing that makes an agent output a deliverable instead of a draft. The pattern is the same whether the task is code, content, or a data pipeline:
+
+- **The contract names the checks**, not the agent. "Build passes, tests pass, the article renders without broken links, no unrelated files changed" is a contract; "make it good" is not.
+- **The checks are independent of the agent.** They run outside the agent's control — CI, a script, a human with a checklist — because an agent marking its own homework is a single point of failure dressed as a quality gate.
+- **The checks are cheap enough to run every time.** If acceptance takes longer than the work, people will skip it, and then you are back to vibes. The right level of proof is the one that actually runs.
+
+The proof artefact matters too. This rig keeps a short acceptance note per task: what was built, what checks ran, what evidence exists, what is deliberately not covered. It costs a paragraph and it turns "trust me" into a document the next session can build on. [The readiness article](/blog/ai-agents-for-agencies-and-businesses-what-to-automate#is-your-site-ready-for-agents) uses this same evidence-first gate at portfolio scale.
+
+### A practical operating checklist
+
+Run this once per task, not once per month. It takes about four minutes per task and saves hours per week.
+
+1. Worktree created before the agent touches anything.
+2. Contract written: what done means, which files, which checks.
+3. Tool grants scoped to the contract; sandbox on by default.
+4. One session; context limited to what the task needs.
+5. Telemetry logging confirmed before the run starts.
+6. Acceptance checks run independently of the agent's own report.
+7. Merge, or delete the worktree and start a fresh session.
+8. Post-fix note: what failed, what rule changed, what the next contract should say.
+
+The last item is the one people skip and the one that decides whether the rig gets better. The first seven keep you running. The eighth makes you accumulate compounding returns instead of accumulating incidents.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Agent Ops for people who don't run infrastructure&rdquo; on 2026-08-29. That page now redirects here.</p>
+
+## Why agent systems get slow, expensive and fragile
+
+The measured mechanisms behind agent bloat, and what actually reduced it.
+
+### The four mechanisms
+
+**Context resends make every hop pay for every earlier hop.** When a planner hands work to a worker, the worker receives its instructions again plus enough history to act. The reviewer reads the output plus the original context. Each hop re-bills tokens the previous hop already spent.
+
+**Oversight costs more than the work.** Planning, review and polling are not free supervision — they are real spend, billed in the same tokens as the task itself. In the one-agent-two-models comparison, oversight across four orchestration layers exceeded the tokens the actual task used.
+
+**Failures are cumulative, not isolated.** A single retry is cheap. A retry culture is not: inbox errors, browser reconnects, tool-output bloat and stale workers each add a little, until a two-minute task becomes a twenty-minute session.
+
+**Latency and cost diverge.** A cancelled task still bills its tokens, and long tool calls block the inference loop. That is why "it took ages" and "it cost a lot" are different measurements, and why they need separate dashboards rather than a single blended number.
+
+### The biggest measured source of re-reading
+
+In the four-layer stack I actually ran, the task passed through planning, execution, review, and polling or retry logic. Per-call traces showed that these layers existed and repeatedly received earlier context. A separate audit of five heavy sessions measured what made that repeated context so costly: machine output occupied 60.5 percent of the heaviest transcript.
+
+<Figure src="/images/editorial/agent-transcript-composition.svg" alt="Horizontal bar chart showing machine output at 60.5 percent of the heaviest transcript and all other transcript content at 39.5 percent across five heavy sessions" caption="Measured transcript composition across five heavy sessions. The chart shows the part that repeated orchestration keeps carrying forward: machine output made up 60.5% of the heaviest transcript. It does not claim a universal cost multiplier." date="1 September 2026" />
+
+That is the defensible finding: additional orchestration creates additional model calls, and those calls often re-read material already paid for. The evidence does **not** support a universal 1×→4× multiplier, so this article no longer illustrates or claims one.
+
+### What actually reduced the cost
+
+The structural fixes are boring, and that is the point. Each one names the mechanism it targets.
+
+**Delete layers that do not repay their coordination cost.** The one-agent-two-models comparison showed oversight across four orchestration layers exceeding the tokens spent doing the actual task. The fix was not tuning the layers; it was removing most of them and keeping one agent with a stated escalation rule. The architectural decision is owned by the multi-agent journey article.
+
+**Route by role, not by model loyalty.** The routing rule is one sentence: cheap workhorse by default, frontier for genuinely hard work. The measured GLM routing benchmark, 63&nbsp;percent faster long generations for about £2 more per busy day, shows what "genuinely hard" means in practice — a judgment call worth a stronger model, not a scary label that triggers escalation automatically.
+
+**Bound the tool output you would never read.** The separate audit found about 60.5&nbsp;percent machine output in the heaviest transcript, with a directional estimate of roughly 713,880 tokens of re-reading saved by trimming it. That is not a guarantee for every session; it is the shape of the waste.
+
+**Make stale workers replaceable instead of supervised.** In the historical large session, one "recovery" child became a second orchestrator and recorded 44.1&nbsp;million tokens while three bounded workers used 1.6&nbsp;million. A stale-worker reaper plus owner-checked release is what makes a replacement cheap instead of a second bill.
+
+**Give empty polls zero-token exits.** The cloud-agent work proved an empty-inbox check can run in normal code: the acceptance check completed in about 0.4 seconds with zero provider requests. The lesson generalises — routine absence of work should not be a reasoning problem.
+
+**Watch-outs.** Removing layers is not automatically cheaper; the replacement must not become the new orchestrator, as the 44.1-million-token child proved. Boundless truncation loses context the task needed. And every one of these fixes changes a measurement, so re-check the dashboards after each change rather than assuming the fix worked.
+
+<Figure src="/images/editorial/agent-cost-anatomy.svg" alt="Anatomy of one orchestration request showing where each cost is created and which fix removes it: context resend, oversight layer, retry culture, tool-output bloat, cumulative counter, and missing-data rendering as zero" caption="One request, six named cost points, each mapped to the fix that removes it. The point is not to memorise six things, but to see that each cost has a specific repair." slug="agent-cost-anatomy" date="31 August 2026" />
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Why agent systems become slow, expensive and fragile&rdquo; on 2026-08-29. That page now redirects here.</p>
+
+## Why the assistant kept forgetting
+
+My assistant had 343 instruction sheets and could see only a fraction. How I found the gap and the fix.
+
+### I got the number wrong first
+
+I worked this out on paper before I measured it.
+
+Take all 343 instruction sheets. Add up the name and summary for each. That comes to roughly 24,000 tokens of shortcut text, and the tool's documented budget for the shortlist is 10,000 tokens. Divide one by the other and you get about 42%.
+
+I wrote that down as "half my instruction sheets can never be shown". Then I checked it against what the assistant is actually handed, and the number was wrong. Not slightly wrong. Wrong in a way that changed the conclusion.
+
+| Where the assistant runs | Sheets shown | Missing |
+|---|---|---|
+| The desktop app I use daily | **315 of 343** | about 28 |
+| Background helpers doing long jobs | **250 of 343** | about 93 |
+
+The reason my arithmetic failed is that the shortlist does not show summaries in full. It trims each one to its first sentence. That is why the list the assistant receives has entries that stop mid-word, like a description ending "...and derive visual varia". Shorter entries mean many more of them fit.
+
+It also does not simply take the first 343 and cut the rest off. It chooses a set, and the set changes between sessions. Across 34 sessions I logged ten different list lengths, from 238 skills to 315, with different sheets swapped in and out. On the desktop path the shortfall is about 28 sheets, and they are mostly template and plugin sheets I almost never use.
+
+**Why the measured number is the one to trust.** The calculated number measured text; the measured number measures what is actually in front of the assistant. Only the second one can be checked, and only the second one turned out to be true. It also moves the story somewhere more useful, because it takes away the easy explanation.
+
+The easy explanation was "the list is broken". The list is not broken. It shows about 92% of the collection on the path I actually use.
+
+So what was broken?
+
+<Figure
+  src="/images/blog/why-my-ai-assistant-kept-forgetting-what-it-already-knew/instructions-flow.svg"
+  alt="Three panels. What the assistant has: 343 instruction sheets on disk, a shortlist of about 315 chosen for it, about 28 not shown. What actually broke: the list is only ever read and never searched, nothing prompted a look, and only 13 percent of tasks looked. The fix: a lookup fires at task start, searches all 343 on disk, and 86 percent of tasks look."
+  caption="The shortlist was mostly fine. Nothing made the assistant read it."
+/>
+
+### How I found it
+
+Shortlists are hard to see going wrong. Nothing errors, nothing looks broken, and the assistant never says "I could not find your notes on this". So I went to the transcripts and counted.
+
+I went back through 1,463 saved ones and looked at how often the assistant consulted an instruction sheet at all.
+
+- **3%** consulted one before I had written any rule about it.
+- **13%** consulted one once the rule existed in the assistant's standing orders.
+- **86%** consulted one once I made the check fire on its own.
+
+Read the middle number again. Writing "always look for an instruction sheet first" into the rules moved the figure from 3% to 13%. Instructions to look are requests, and requests get skipped.
+
+That is the part I had been missing while I was busy measuring shortlist sizes. The sheets were mostly there. Almost nobody was looking at them.
+
+### The fix, in three small pieces
+
+1. **A search that reads every sheet off the disk.** Not the shortlist. The disk. It takes about a tenth of a second and cannot go stale, because it reads what is actually there.
+2. **A check that runs automatically at the start of every task.** It puts the best matches in front of the assistant before it begins. No more depending on it to remember to look.
+3. **Better choice of search words.** This was the real bug, and it took two passes to see.
+
+The first pass was the obvious one: the check took the **longest words** in your request and demanded that all of them appear, so one awkward word made the whole search return nothing. Silent. Letting it retry with fewer words fixed that, and took the hit rate on 120 real requests from 11% to 47%.
+
+Then I looked at the queries it was actually building and realised longest is not the same as most useful. "Put the invoice totals into a spreadsheet" produced the search words *spreadsheet invoice extract* — and **invoice** appears in none of my 343 sheets, so it was wasting one of only three slots. The word that mattered was *spreadsheet*.
+
+So the check now picks its words using the sheets themselves:
+
+- it only uses words that appear in at least one sheet, so a word nothing contains cannot waste a slot
+- it prefers distinctive words over common ones — *prometheus* beats *exporter*, even though *exporter* is longer
+- it spots two-word phrases that belong together, like *design review*
+- it understands that *spreadsheet* and *spreadsheets* are the same word
+- and it stays quiet when a message carries no task at all
+
+That last point matters more than it sounds. With a catalogue this size, almost any message contains *some* word that appears in a sheet somewhere. Without a rule to stay quiet, the check would fire on "thanks, that's great" and clutter every reply with irrelevant suggestions.
+
+### What it does not fix
+
+The matches are suggestions, not answers. In the 20 cases where I knew the right sheet, it missed the top three 3 times — and in a couple of those the sheet it did surface was arguably fine. A request to write a requirements document surfaced payment and marketplace sheets, which is defensible and also not obviously right. The assistant still has to judge what it is shown.
+
+Around one request in ten produces no match at all, usually because it contains nothing to go on: "give me the link to it", "please implement 1 and 4". Staying quiet there is correct — better than guessing — but it means the sheet has to be findable some other way, which is the argument for keeping the shortlist.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Why my AI assistant kept forgetting what it already knew&rdquo; on 2026-09-13. That page now redirects here.</p>
+
+## Find what you already made
+
+The bottleneck is not generating more, it is finding what exists. A small glue layer over search.
+
+### The problem, specifically
+
+<ArticleDiagramFigure
+  src="/images/blog/project-recall/how-it-fits.png"
+  alt="Diagram showing coding agents at the top, sessions and deliverables on disk in the middle, archived heavy sessions below, all feeding into a Project Recall index layer, which produces a single answer: project + session + file path + open the original"
+  caption="What Project Recall joins: the agents you run, the sessions they generate, the real deliverables on disk, and the heavy archived logs that are deliberately out of normal indexing. The purple layer is the only new thing; everything else already existed."
+  slug="project-recall-how-it-fits"
+  editableHref="/downloads/project-recall-how-it-fits.excalidraw"
+  editableLabel="Download the editable Excalidraw source"
+  date="17 September 2026"
+/>
+
+Here is the state I was in on a Tuesday: 2,137 agent sessions across 8 providers. Roughly 40 project folders under `~/Work`, `~/Projects`, `~/Code`. A handful of client deliverables (pptx, docx, xlsx, pdf) scattered across output directories. Six archived Codex sessions, one of them 403 MiB, deliberately moved out of normal indexing because they were crashing the reader.
+
+I could ask any one tool a question and get part of the answer:
+
+- `grep -r "executive brief"` found the phrase inside markdown, but also inside Python build scripts and JSON config. It told me nothing about which file was the current deliverable.
+- AgentSessions' search returned 153 sessions mentioning CHANEL. It truncated excerpts at 48 KB and silently skipped two events over 8 MiB — one of which contained the answer I was looking for.
+- QMD found semantically similar markdown about the project, but returned prose chunks, not file paths I could open.
+
+What I actually wanted was: *"the executive brief for CHANEL Grasp, modified Sep 14, in this folder, here is the session that last touched it, and it is not confirmed finished."*
+
+No single tool answered that. The information existed across all three. The join was missing.
+
+### The join layer
+
+<ArticleDiagramFigure
+  src="/images/blog/project-recall/the-join-layer.png"
+  alt="Three existing tools (grep on raw JSONL, AgentSessions FTS, QMD/RAG) each with their strengths and blind spots listed, all feeding into a Project Recall join layer that resolves to one answer: project + session + file path + open the original"
+  caption="Each existing tool covers one slice and misses the others. The join layer is the only new thing: it reads the indexes that already exist, adds cross-references between files and sessions, and produces one answer you can act on."
+  slug="project-recall-the-join-layer"
+  editableHref="/downloads/project-recall-the-join-layer.excalidraw"
+  editableLabel="Download the editable Excalidraw source"
+  date="17 September 2026"
+/>
+
+The insight is that none of the hard problems were unsolved. Recoll has been indexing Office documents and PDFs on macOS since 2005. AgentSessions already has a SQLite index across eight providers. QMD is fine for what it does. The missing piece was a ~500-line adapter that:
+
+1. **Walks configured roots** and records metadata (path, size, mtime, whether it's a repo or worktree, whether it's a cloud placeholder) — without reading file content or hydrating placeholders.
+2. **Reads AgentSessions' existing SQLite index** in read-only mode and produces session cards linked to projects by explicit root, not by guessed cwd.
+3. **Streams archived JSONL** into bounded text chunks with line-offset provenance, so a 403 MiB file is searchable in 1 second using 269 MiB of RSS, and you can open the raw original without re-parsing.
+4. **Generates a Recoll config** that indexes only the real deliverables and skips generated mirrors, then drives `recollindex` and `recollq`.
+
+### Measured results on real data
+
+I ran this against my actual workload: 3 client projects, 2,132 real sessions, 8 archived files, and one 403 MiB session log.
+
+| Target | Result |
+| --- | --- |
+| Warm search p95 across 20 queries | **147 ms** (target: ≤ 2 s) |
+| 403 MiB archive export peak RSS | **269 MiB** (target: ≤ 512 MiB) |
+| Sessions indexed | 2,132 across 8 providers |
+| Archive manifest entries reconciled | 8 (6 archived with chunks extracted, 2 restored) |
+| Time to index pilot roots | ~30 seconds |
+| Network calls during operation | 0 |
+
+The 147 ms p95 is the number that changed my behaviour. At that speed, searching is cheaper than remembering. I stopped trying to keep a mental map of which folder held which deliverable and just asked.
+
+### Making agents use it
+
+Building the index was the easy part. The harder question was: how do coding agents discover it mid-task?
+
+The answer that worked was not an MCP server (overkill for four CLI commands) and not a prompt injection (fragile). It was a **skill** — a markdown file that teaches the agent what commands exist and when to use them, installed into each agent's skill directory.
+
+I wrote one `SKILL.md` describing the four commands, when to reach for each, and what the output format looks like. Then I copied it into `~/.codex/skills/`, `~/.claude/skills/`, `~/.omp/agent/managed-skills/`, and `~/.codeium/windsurf/skills/`. The skill search hook picks it up automatically, and agents invoke the CLI directly. No protocol, no server, no API to maintain.
+
+The first draft failed in an instructive way. I gave it to a Flash-class agent and asked it to find a CHANEL media guidelines session. It burned twelve tool calls trying `recoll -q` (not on PATH), then my wrapper (which re-indexes from scratch every call), then `which` and `--help` probes. The problem wasn't the index — it was that the skill didn't include exact binary paths or warn about the re-indexing trap. The rewrite leads with `/Applications/recoll.app/Contents/MacOS/recollq` as a copy-paste command, adds a "Common Pitfalls" section, and tells the agent to prefer `recollq` over anything that rebuilds. That's the difference between twelve calls and two.
+
+A thin wrapper script at `~/.local/bin/project-recall` handles the `PYTHONPATH` setup so the command works from any directory.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Finding What You Already Made&rdquo; on 2026-09-17. That page now redirects here.</p>
+
+## Knowledge systems agents can trust
+
+Files, email and meetings as a governed markdown layer with owners, review dates and provenance.
+
+### The stack, from raw material to traceable answer
+
+<Figure
+  src="/images/editorial/knowledge-systems-loop.svg"
+  alt="Excalidraw lifecycle loop: messy material flows through extraction with provenance into a governed markdown layer with owners and review dates; qmd indexes it; agents and people query the layer and trace answers to sources; a scheduled refresh path feeds changed sources back into the layer, and conflicts between sources are flagged rather than silently resolved"
+  caption="The lifecycle the rest of the article walks through. Material enters raw and is never edited in place; extraction attaches provenance to every claim; the governed markdown layer is the only thing anyone — human or agent — is allowed to query. The two paths that separate a knowledge layer from a search index are the ones most people skip: the scheduled refresh loop, which keeps review dates honest, and the conflict flag, which records disagreement instead of picking a winner."
+  slug="knowledge-systems-loop"
+  editableHref="/downloads/knowledge-systems-loop.drawio"
+  editableLabel="Download the editable draw.io source"
+  date="31 August 2026"
+/>
+
+What the diagram adds that prose cannot: the loop has two closing paths, and both are load-bearing. The refresh loop is what stops the layer from quietly rotting — changed sources flow back in on a schedule, and lapsed review dates surface as visible debt. The conflict path is what stops the layer from lying — when two sources disagree, the layer records both positions and flags the disagreement for a human, instead of letting retrieval auto-pick a winner and launder it into a confident answer. Remove either path and what remains is a search index with extra steps.
+
+Four rules hold the loop together, and each one exists because its absence produces a specific, recurring failure:
+
+**The source corpus stays raw.** Files, email and decks are never edited in place. The corpus is evidence; the governed layer is interpretation. When you edit evidence you destroy provenance — and provenance is what makes an answer auditable later.
+
+**Extraction attaches provenance to every claim.** Which file, which email, which meeting, which date. A claim without provenance is a rumour with formatting. (The delivery-side discipline of proving claims is owned by [Proof, not prompts](/blog/ai-agents-for-agencies-and-businesses-what-to-automate#proof-not-prompts); this article owns the store that claims live in.)
+
+**The governed layer is canonical.** One version per fact, a named owner, a review date. When two sources disagree, the layer records both and flags the conflict — it never silently picks a winner, because auto-picking is how a system converts a knowledge problem into a confident wrong answer.
+
+**Retrieval asks the layer, not the folder.** Agents and people query the governed layer through one interface. This is the difference between "the AI said" and "the layer says, and here is the source."
+
+### Durable markdown beats a database here, and the reason is boring
+
+The first architectural question for any knowledge layer is where the canonical text lives. On this rig the answer is a docs tree of markdown files — one topic per file, YAML front matter carrying `owner`, `review_date` and `source` fields — and the justification is boring in the way good infrastructure choices usually are.
+
+Markdown is the only format that satisfies three constraints at once. Humans edit it in any editor, so owners actually maintain their files. Agents read it losslessly without a parser, so retrieval works at zero setup cost. Git versions it, so every change has an author, a timestamp and a diff — provenance for the layer itself, for free. A database beats markdown on concurrent writes and structured queries; a knowledge layer for a small team has almost no concurrent writes (one owner per file) and almost no structured queries (the retrieval is semantic). The database wins a competition the knowledge layer never enters.
+
+What replaces the database's job is conventions plus two small scripts. The update loop is a scheduled script that scans `review_date` fields, files anything lapsed into a refresh queue, and opens an issue per topic with the changed sources attached. The retrieval side is qmd: it indexes the tree with BM25 keyword search, semantic vector search, and a hypothetical-document mode that lets an agent describe the answer it expects and find the closest real text. Agents reach it through an MCP server (`mcp__qmd__query`), so a Codex session can search the knowledge base mid-task with the same discipline it uses for any other tool call — query first, read the hit, cite the file.
+
+### The failure modes that actually eat knowledge systems
+
+| Failure mode | What it looks like | What it costs | What fixes it |
+|---|---|---|---|
+| No provenance | Answers cite "the docs" instead of a file | Cannot audit, cannot trust, cannot update safely | Attach source to every claim at extraction time |
+| Stale layer | Review dates lapsed months ago, nobody noticed | Confident wrong answers that read beautifully | Scheduled refresh scan; lapsed dates become visible debt |
+| Auto-picked conflicts | Two sources disagree; the layer serves one silently | Disagreement laundered into certainty; the losing fact disappears | Record both, flag the conflict, keep the human decision in the loop |
+| Retrieval over governance | Vector database over a rotting corpus | Faster access to stale answers; worse, at scale | Govern the layer first; retrieval is a tool, not a strategy |
+| Orphaned ownership | "Owner: unset" files nobody maintains | Every fact ages without a checkpoint | Named owner per file; ownership reviewed on the same schedule as content |
+| Over-indexed context | Every doc stuffed into every agent's prompt | Cost bloat, dilution, and confidently wrong answers about the current task | Retrieval over memory: search the layer when the task needs a fact |
+
+Two of these deserve more than a table row. **Auto-picked conflicts** is the failure that most directly motivates the whole architecture: a naive RAG pipeline retrieves top-k chunks, and when two chunks disagree the model resolves the tension fluently and invisibly. The governed layer's rule — record both, flag the conflict — is what keeps the disagreement visible. **Retrieval over governance** is the failure mode that most often looks like progress: a team installs a vector database, wires up embeddings, and ships an impressive demo — while the underlying documents still rot. The demo fails in production six months later for reasons the vector database cannot fix, because the problem was never retrieval.
+
+### When RAG is overkill
+
+RAG is a retrieval strategy, and it earns its complexity only when three conditions hold together: the corpus is too large for context, too dynamic for caching, and too unstructured for a governed layer to cover with a handful of canonical files. When any one of those fails, RAG is overhead wearing the costume of sophistication.
+
+The decision rule is shorter than most vendor pages make it:
+
+1. **If the knowledge fits in a handful of durable markdown files, skip RAG.** Index the files, search them directly, cite them by path. This rig's entire knowledge layer works this way and answers most questions in under a second.
+2. **If the knowledge is mostly stable facts with owners and review dates, build the governed layer first.** Add retrieval as a thin query interface — which is exactly what qmd does, and why it needs no embedding pipeline to operate.
+3. **If the corpus is genuinely large, fast-moving and unstructured, RAG earns its keep** — but only after the governance layer exists underneath it, because RAG without governance is just faster access to the same staleness.
+
+The trap is starting at step three because it feels like building for the future. Most teams' business knowledge is a few hundred documents with known owners, not a crawl of the internet. Starting where the knowledge actually is — a governed markdown tree — and adding retrieval complexity only when a measured need appears, is the sequence that survives.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Building maintainable knowledge systems from messy business material&rdquo; on 2026-08-31. That page now redirects here.</p>
