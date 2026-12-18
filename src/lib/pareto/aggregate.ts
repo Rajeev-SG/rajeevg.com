@@ -122,14 +122,23 @@ export async function buildParetoSnapshot(): Promise<SnapshotOutcome> {
     }
   }
 
-  // Arena is intentionally NOT fetched on the Pareto critical path: the
-  // dashboard only needs AA quality and OpenRouter cost. Optional Arena
-  // fields/status are served without network work.
-  const arMatched = new Map<string, Partial<CanonicalModel>>();
+  // Arena is never fetched on the page-view path (no network work, no quota).
+  // The scheduled refresh workflow pulls the LM Arena Hugging Face dataset and
+  // writes the scores into the durable snapshot, so we only read them here.
+  const arMatched = new Map<string, Partial<CanonicalModel>>(
+    aaSource.models
+      .filter((model) => model.arena.webdev != null || model.arena.agent != null || model.arena.overall != null)
+      .map((model) => [model.canonicalId, {
+        canonicalId: model.canonicalId,
+        displayName: model.displayName,
+        organisation: model.organisation,
+        arena: model.arena,
+      }])
+  );
   const arUnmatched: UnmatchedRecord[] = [];
-  const arFetchedAt: string | null = null;
-  const arStatus: SourceFreshness["arenaStatus"] = "pending";
-  const arenaPublishedAt: string | null = null;
+  const arFetchedAt: string | null = aaSource.freshness.arenaFetchedAt ?? null;
+  const arStatus: SourceFreshness["arenaStatus"] = aaSource.freshness.arenaStatus ?? "pending";
+  const arenaPublishedAt: string | null = aaSource.freshness.arenaPublishedAt ?? null;
 
   const models = mergeCanonicalModels(aaMatched, orMatched, arMatched);
   void [orUnmatched, arUnmatched]; // unmatched records stay server-side only

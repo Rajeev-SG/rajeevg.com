@@ -82,11 +82,20 @@ export default async function ParetoFrontierPage() {
     dateModified: new Date(updatedIso).toISOString(),
     author: { "@type": "Person", name: "Rajeev Gill" },
   };
-  // No coding benchmark is published at the moment (Artificial Analysis v5 ships
-  // none and the Arena feed is pending), so say so and fall back to the best general model.
+  // Artificial Analysis v5 ships no coding score (its coding and agentic indexes are
+  // null, and its "engineering" index is a professional-domain score, not software
+  // coding). The coding pick therefore comes from LM Arena WebDev human-preference
+  // ratings, and the card says so. Only if that feed is empty do we fall back.
+  const codingSource = answers.bestCoding?.scoreLabel ?? null;
   const codingCard: { label: string; blurb: string; pick: AnswerPick | null } = answers.bestCoding
-    ? { label: "Best for coding", blurb: "Top coding score available; falls back to coding-tuned models when no coding benchmark is published.", pick: answers.bestCoding }
-    : { label: "Best for coding", blurb: "No separate coding score is published right now, so this is the best general model, the safest default for code.", pick: answers.bestOverall };
+    ? {
+        label: "Best for coding",
+        blurb: codingSource?.startsWith("Arena WebDev")
+          ? "Source: LM Arena WebDev leaderboard, human votes on web-app building tasks. Artificial Analysis publishes no coding score."
+          : `Source: ${codingSource ?? "coding benchmark"}. Artificial Analysis publishes no coding score.`,
+        pick: answers.bestCoding,
+      }
+    : { label: "Best for coding", blurb: "No coding score is available right now, so this is the best general model, the safest default for code.", pick: answers.bestOverall };
   const picks: { label: string; blurb: string; pick: AnswerPick | null }[] = [
     { label: "Best overall", blurb: "Highest general quality score.", pick: answers.bestOverall },
     { label: "Best value", blurb: `Cheapest within ${Math.round((1 - VALUE_QUALITY_FLOOR) * 100)}% of the top score.`, pick: answers.bestValue },

@@ -17,6 +17,12 @@ GitHub Actions (.github/workflows/refresh-pareto-frontier.yml)
         │    ├─ validation: ≥1 quality-scored model, finite metrics, zero-quality abort
         │    └─ writes src/data/pareto-aa-fallback.json  (repo-local artefact)
         │
+        ├─ pnpm pareto:arena              (scripts/refresh-pareto-arena.ts)
+        │    ├─ LM Arena HF dataset lmarena-ai/leaderboard-dataset (webdev + agent, `overall` slice)
+        │    ├─ exact match: alias arenaNames, else effort-stripped name == canonical display name
+        │    ├─ base = fresh AA output, or the published snapshot when the AA step was rejected
+        │    └─ on Arena failure: last published scores carried forward, status `stale`
+        │
         └─ node scripts/publish-pareto-data.mjs
              └─ upserts pareto-aa-fallback.json on the `pareto-data` branch
                 (GitHub Contents API; branch created from main's tip on first run)
@@ -24,7 +30,8 @@ GitHub Actions (.github/workflows/refresh-pareto-frontier.yml)
 Runtime  (src/lib/pareto/aggregate.ts → src/lib/pareto/aa-fallback.ts)
   1. durable  : raw.githubusercontent.com/<repo>/pareto-data/pareto-aa-fallback.json
   2. bundled  : src/data/pareto-aa-fallback.json  (last-known-good, committed rarely)
-  OpenRouter is fetched live per request (1h revalidate); Arena is off the critical path.
+  OpenRouter is fetched live per request (1h revalidate). Arena scores are read from the
+  same snapshot (written by `pnpm pareto:arena`); nothing fetches Arena on a page view.
 ```
 
 Two snapshots, two jobs:

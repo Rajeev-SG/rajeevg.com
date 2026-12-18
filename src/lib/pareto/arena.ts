@@ -71,7 +71,7 @@ export async function fetchArenaPage(
       signal,
       cache: "no-store",
     });
-    if ((res.status === 429 || res.status === 502 || res.status === 503) && attempt < maxAttempts) {
+    if ((res.status === 429 || res.status === 500 || res.status === 502 || res.status === 503 || res.status === 504) && attempt < maxAttempts) {
       const retryAfter = res.headers.get("Retry-After");
       const delayMs = (retryAfter ? parseInt(retryAfter, 10) : attempt === 1 ? 5 : 15) * 1000;
       await new Promise((r) => setTimeout(r, delayMs));
@@ -116,9 +116,13 @@ export async function fetchArenaSnapshot(): Promise<ArenaSnapshotData> {
   const webdevRows = await fetchArenaAllRows("webdev");
   await new Promise((r) => setTimeout(r, 2000));
   const agentRows = await fetchArenaAllRows("agent");
+  // The webdev config also carries sub-category slices (webdev-html, webdev-react,
+  // image_to_webdev) with their own rating scale. Only the "overall" slice is the
+  // headline WebDev leaderboard, so keep that and never mix scales per model.
+  const overall = <T extends { category?: string }>(rows: T[]) => rows.filter((r) => r.category === "overall");
   return {
-    webdev: webdevRows.map((r) => r.row as unknown as ArenaBradleyTerryRow),
-    agent: agentRows.map((r) => r.row as unknown as ArenaIpsRow),
+    webdev: overall(webdevRows.map((r) => r.row as unknown as ArenaBradleyTerryRow)),
+    agent: overall(agentRows.map((r) => r.row as unknown as ArenaIpsRow)),
     fetchedAt: new Date().toISOString(),
   };
 }
@@ -203,4 +207,113 @@ export function mapArenaModels(
 
   const arenaPublishedAt = publishDates.length > 0 ? publishDates.sort().at(-1) ?? null : null;
   return { matched, unmatched, arenaPublishedAt };
+}
+
+const EFFORT_TOKENS = new Set(["low", "medium", "high", "xhigh", "max", "thinking", "default"]);
+
+/** Lowercase alphanumerics only, so "GPT-6 Astra" and "gpt 6 astra" compare equal. */
+function squash(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+/**
+ * Arena lists each model once per reasoning-effort tier, e.g. "Claude Opus 5.5
+ * (Max)". Strip a trailing parenthetical only when every token in it is a plain
+ * effort label. Dates, "Codex Harness", "Preview" and other qualifiers are kept,
+ * so those rows stay unmatched rather than being credited to the wrong model.
+ */
+export function arenaBaseName(name: string): string {
+  const m = name.trim().match(/^(.*\S)\s*\(([^()]*)\)$/);
+  if (!m) return name.trim();
+  const tokens = m[2].toLowerCase().split(/[\s,]+/).filter(Boolean);
+  return tokens.length > 0 && tokens.every((t) => EFFORT_TOKENS.has(t)) ? m[1].trim() : name.trim();
+}
+
+export interface ArenaAttachResult {
+  models: CanonicalModel[];
+  matchedModels: number;
+  unmatchedNames: string[];
+  arenaPublishedAt: string | null;
+}
+
+/**
+ * Attach Arena scores to canonical models that already exist (Arena never adds
+ * models: an Arena-only record would have no quality or price on the chart).
+ * Matching is exact and deterministic: the checked-in alias list first, then the
+ * effort-stripped Arena name against the canonical display name. If a display
+ * name is shared by several canonicals the name is treated as ambiguous and
+ * skipped. When several effort tiers match one model, the highest-rated tier wins.
+ */
+export function attachArenaToModels(models: CanonicalModel[], snapshot: ArenaSnapshotData): ArenaAttachResult {
+  const idSet = new Set(models.map((m) => m.canonicalId));
+  const byName = new Map<string, string | null>();
+  for (const m of models) {
+    const key = squash(m.displayName);
+    byName.set(key, byName.has(key) ? null : m.canonicalId);
+  }
+  const resolve = (arenaName: string): string | null => {
+    const alias = resolveArenaName(arenaName);
+    if (alias && idSet.has(alias.canonicalId)) return alias.canonicalId;
+    return byName.get(squash(arenaBaseName(arenaName))) ?? null;
+  };
+
+  const webdev = new Map<string, ArenaBradleyTerryRow>();
+  const agent = new Map<string, ArenaIpsRow>();
+  const unmatched = new Set<string>();
+  for (const row of snapshot.webdev) {
+    const id = resolve(row.model_name);
+    if (!id) { unmatched.add(row.model_name); continue; }
+    const cur = webdev.get(id);
+    if (!cur || row.rating > cur.rating) webdev.set(id, row);
+  }
+  for (const row of snapshot.agent) {
+    const id = resolve(row.model_name);
+    if (!id) { unmatched.add(row.model_name); continue; }
+    const cur = agent.get(id);
+    if (!cur || row.score > cur.score) agent.set(id, row);
+  }
+
+  const dates: string[] = [];
+  const out = models.map((m) => {
+    const w = webdev.get(m.canonicalId);
+    const a = agent.get(m.canonicalId);
+    if (!w && !a) return m;
+    if (w?.leaderboard_publish_date) dates.push(w.leaderboard_publish_date);
+    if (a?.leaderboard_publish_date) dates.push(a.leaderboard_publish_date);
+    return {
+      ...m,
+      arena: {
+        ...m.arena,
+        webdev: w
+          ? {
+              rating: w.rating,
+              ratingLower: w.rating_lower,
+              ratingUpper: w.rating_upper,
+              voteCount: w.vote_count,
+              rank: w.rank,
+              category: w.category,
+              publishedAt: w.leaderboard_publish_date,
+            }
+          : m.arena.webdev,
+        agent: a
+          ? {
+              score: a.score,
+              scoreLower: a.score_ci_lower,
+              scoreUpper: a.score_ci_upper,
+              observationCount: a.observation_count,
+              sessionCount: a.session_count,
+              rank: a.rank,
+              category: a.category,
+              publishedAt: a.leaderboard_publish_date,
+            }
+          : m.arena.agent,
+      },
+    };
+  });
+  return {
+    models: out,
+    matchedModels: out.filter((m) => m.arena.webdev || m.arena.agent).length,
+    unmatchedNames: [...unmatched].sort(),
+    arenaPublishedAt: dates.sort().at(-1) ?? null,
+  };
 }

@@ -42,11 +42,22 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Refresh and validate snapshot
+        id: aa
+        # Arena must still land when AA's own guards reject a run, so a failure
+        # here is surfaced by the final "Fail the run" step instead of stopping the job.
+        continue-on-error: true
         # Writes src/data/pareto-aa-fallback.json (repo-local artefact only; this
         # workflow never commits that file to main, so no deployment is created).
         run: pnpm pareto:refresh
         env:
           ARTIFICIAL_ANALYSIS_API_KEY_PF: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY_PF }}
+
+      - name: Refresh LM Arena scores
+        # Starts from the snapshot the AA step just wrote, or from the last
+        # published snapshot when the AA step failed. Never touches AA/OpenRouter numbers.
+        run: pnpm pareto:arena
+        env:
+          PARETO_ARENA_BASE: ${{ steps.aa.outcome == 'success' && 'local' || 'durable' }}
 
       - name: Publish snapshot to the pareto-data branch
         run: node scripts/publish-pareto-data.mjs
@@ -75,3 +86,9 @@ jobs:
         run: |
           echo "Snapshot published to the pareto-data branch; production reads it at runtime."
           echo "No Git commit to main and no Vercel deployment were created by this run."
+
+      - name: Fail the run if the AA refresh was rejected
+        if: always() && steps.aa.outcome == 'failure'
+        run: |
+          echo "::error::Artificial Analysis refresh was rejected (see its step log). Arena scores were still refreshed on the last published snapshot."
+          exit 1
