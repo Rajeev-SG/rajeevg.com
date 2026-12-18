@@ -1,14 +1,15 @@
 {
-  "generatedAt": "2026-12-18T11:25:03.779Z",
+  "generatedAt": "2026-12-18T19:46:30.143Z",
   "note": "Upstream records the canonical join layer could not place. Reason codes: not_in_alias_map (needs a curated alias; also the regression signal when identity fully verifies), org_unknown (new org), creator_name_mismatch (upstream renamed a creator), no_aa_counterpart (OpenRouter-only, no AA quality source), variant_excluded (effort-variant or batch/contributor record excluded by design).",
   "sources": {
     "aa": {
-      "upstreamRecords": 806,
-      "upstreamModelCount": 806,
-      "upstreamScoredModelCount": 113
+      "upstreamRecords": 811,
+      "upstreamModelCount": 811,
+      "upstreamScoredModelCount": 45,
+      "intelligenceIndexVersion": "5.1"
     },
     "openrouter": {
-      "upstreamRecords": 472
+      "upstreamRecords": 475
     }
   },
   "diagnostics": [
@@ -686,13 +687,6 @@
     },
     {
       "source": "aa",
-      "sourceId": "grok-4-6-medium",
-      "displayName": "Grok 4.6 (Medium) (SpaceXAI)",
-      "reasonCode": "variant_excluded",
-      "org": "SpaceXAI"
-    },
-    {
-      "source": "aa",
       "sourceId": "claude-sonnet-5-5-high",
       "displayName": "Claude Sonnet 5.5 (High, Default Fallback) (Anthropic)",
       "reasonCode": "variant_excluded",
@@ -837,6 +831,13 @@
       "displayName": "DeepSeek-V2-Chat (DeepSeek)",
       "reasonCode": "not_in_alias_map",
       "org": "DeepSeek"
+    },
+    {
+      "source": "aa",
+      "sourceId": "gemini-helium-high",
+      "displayName": "Gemini Helium (High) (Google)",
+      "reasonCode": "variant_excluded",
+      "org": "Google"
     },
     {
       "source": "aa",
@@ -1063,7 +1064,7 @@
       "org": "Shanghai Innovation Institute"
     }
   ],
-  "diagnosticCount": 968,
+  "diagnosticCount": 974,
   "truncated": true,
   "excludedUnscored": [
     {
@@ -1092,10 +1093,15 @@
       "reason": "aa_slug_unscored"
     },
     {
+      "canonicalId": "qwen3.8-max",
+      "aaSlug": "qwen3-8-max",
+      "reason": "aa_slug_unscored"
+    },
+    {
       "canonicalId": "tencent-hy3",
       "aaSlug": "hy3",
       "reason": "aa_slug_unscored"
     }
   ],
-  "excludedUnscoredCount": 6
+  "excludedUnscoredCount": 7
 }
