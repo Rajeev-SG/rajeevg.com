@@ -38,7 +38,12 @@ async function main(): Promise<void> {
   let freshness = { ...base.freshness };
 
   try {
-    const arenaSnapshot = await fetchArenaSnapshot();
+    // Hard deadline shorter than the workflow step timeout, so a hung dataset
+    // server lands in the carry-forward branch below instead of killing the step.
+    const arenaSnapshot = await Promise.race([
+      fetchArenaSnapshot(),
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Arena fetch exceeded 150s")), 150_000)),
+    ]);
     if (arenaSnapshot.webdev.length === 0) throw new Error("Arena webdev leaderboard returned zero overall rows");
     const attached = attachArenaToModels(base.models, arenaSnapshot);
     if (attached.matchedModels === 0) throw new Error("Arena rows matched zero canonical models");
@@ -81,7 +86,11 @@ async function main(): Promise<void> {
   await writeFile(snapshotPath, `${JSON.stringify(out, null, 2)}\n`, "utf8");
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+// Explicit exit: an abandoned in-flight fetch must not keep the process alive.
+main().then(
+  () => process.exit(0),
+  (err) => {
+    console.error(err);
+    process.exit(1);
+  }
+);

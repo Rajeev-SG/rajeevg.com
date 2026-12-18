@@ -53,6 +53,7 @@ jobs:
           ARTIFICIAL_ANALYSIS_API_KEY_PF: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY_PF }}
 
       - name: Refresh LM Arena scores
+        id: arena
         # Enrichment only: a hung or rate-limited Hugging Face server must never
         # cost the job its publish step, so bound it and let it fail softly.
         timeout-minutes: 4
@@ -64,6 +65,9 @@ jobs:
           PARETO_ARENA_BASE: ${{ steps.aa.outcome == 'success' && 'local' || 'durable' }}
 
       - name: Publish snapshot to the pareto-data branch
+        # If AA was rejected AND Arena did not rewrite the file, the local file is
+        # just the bundled copy from main: publishing it would overwrite newer data.
+        if: steps.aa.outcome == 'success' || steps.arena.outcome == 'success'
         run: node scripts/publish-pareto-data.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
