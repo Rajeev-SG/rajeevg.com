@@ -2,6 +2,8 @@ import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import type { NextConfig } from "next";
 
+import { legacyRedirects } from "./src/lib/legacy-redirects";
+
 // Start Velite alongside Next.js in dev only (build runs via npm script)
 const isDev = process.argv.includes("dev")
 if (!process.env.VELITE_STARTED && isDev) {
@@ -110,6 +112,8 @@ const nextConfig: NextConfig = {
         destination: "https://paidmediadecoded.com/:path*",
         statusCode: 301,
       },
+      // Merged pages: see src/lib/legacy-redirects.ts. Nothing is deleted without a 301.
+      ...legacyRedirects,
     ];
   },
   // Keep the error-reporting SDK small: drop its tracing and debug code.

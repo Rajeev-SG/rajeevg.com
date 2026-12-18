@@ -39,7 +39,7 @@ export default async function AgentBenchmarkMatrixPage() {
         </p>
         <p className="text-sm leading-7 text-muted-foreground">
           A blank always means no ingested public result, never a poor score. Looking for the quality-versus-cost view instead?
-          See the <Link href="/solutions/pareto-frontier" className="underline underline-offset-4">LLM Pareto Frontier</Link>.
+          See the <Link href="/solutions/llm-pareto-frontier" className="underline underline-offset-4">LLM Pareto Frontier</Link>.
         </p>
 
         <details className="group rounded-xl border p-3 sm:p-4">

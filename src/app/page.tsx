@@ -128,8 +128,8 @@ export default function Home() {
 
 export function generateMetadata(): Metadata {
   return {
-    title: site.name,
-    description: site.description,
+    title: { absolute: "Rajeev Gill: AI agents, analytics and ad tech" },
+    description: "Rajeev Gill builds AI agents, analytics and ad tech systems. Practical write-ups, live tools and benchmarks on agent costs, measurement and marketing data.",
     alternates: { canonical: "/" },
   }
 }

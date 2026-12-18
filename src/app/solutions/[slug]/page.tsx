@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { getPortfolioProject, portfolioProjects } from "@/lib/portfolio-projects"
+import { redirectedSolutionSlugs } from "@/lib/legacy-redirects"
 import { site } from "@/lib/site"
 
 export const revalidate = 86400
@@ -19,7 +20,7 @@ export function generateStaticParams() {
   // dashboard at /solutions/<slug>) must not also be statically generated here,
   // or the two routes collide on the same output path and one shadows the other.
   return portfolioProjects
-    .filter((project) => project.liveUrl !== `/solutions/${project.slug}`)
+    .filter((project) => project.liveUrl !== `/solutions/${project.slug}` && !redirectedSolutionSlugs.has(project.slug))
     .map((project) => ({ slug: project.slug }))
 }
 

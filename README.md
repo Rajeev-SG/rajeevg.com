@@ -13,7 +13,7 @@ with AI agents, so parts of the build are unusual on purpose.
 | --- | --- |
 | [`/blog`](https://rajeevg.com/blog) | Essays and playbooks. 40+ posts, filterable by tag. |
 | [`/solutions`](https://rajeevg.com/solutions) | Engineering write-ups, plus live dashboards. |
-| [`/solutions/pareto-frontier`](https://rajeevg.com/solutions/pareto-frontier) | The LLM Pareto frontier. Auto-updating quality-vs-cost chart built from Artificial Analysis and OpenRouter data. |
+| [`/solutions/llm-pareto-frontier`](https://rajeevg.com/solutions/llm-pareto-frontier) | The LLM Pareto frontier. Auto-updating quality-vs-cost chart built from Artificial Analysis and OpenRouter data. |
 | [`/projects`](https://rajeevg.com/projects) | Portfolio, with links to the repos and live URLs. |
 | [`/projects/hackathon-voting-analytics`](https://rajeevg.com/projects/hackathon-voting-analytics) | Voting analytics, backed by BigQuery. |
 | [`/projects/site-analytics`](https://rajeevg.com/projects/site-analytics) | GA4 dashboard for this site. |
