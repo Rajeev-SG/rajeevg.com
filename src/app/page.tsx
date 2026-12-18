@@ -21,7 +21,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
 export default function Home() {
   if (isLocalRuntimeOverlayEnabled()) noStore()
 
-  const selectedSlugs = new Set(["open-gtm-index", "local-llm-lab", "hackathon-voting-app"])
+  const selectedSlugs = new Set(["llm-pareto-frontier", "capability-explorer", "hackathon-voting-app"])
   const selectedProjects = getPortfolioProjects().filter((project) => selectedSlugs.has(project.slug))
   const latestPosts = getSortedVisiblePostsLive().slice(0, 3)
   const personJsonLd = {

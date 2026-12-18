@@ -79,4 +79,12 @@ describe("legacy redirects", () => {
       expect(headingIds(postText.get(blog) ?? "").has(anchor), `${r.destination} has no heading #${anchor}`).toBe(true);
     }
   });
+
+  it("fold each retired solution into a card that exists on the earlier-products page", () => {
+    const page = readFileSync(join(root, "src/app/solutions/earlier-products/page.tsx"), "utf8");
+    for (const r of legacyRedirects.filter((x) => x.destination.startsWith("/solutions/earlier-products#"))) {
+      const anchor = r.destination.split("#")[1];
+      expect(page.includes(`"${anchor}"`), `${anchor} is not listed on the earlier-products page`).toBe(true);
+    }
+  });
 });

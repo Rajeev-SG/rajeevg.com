@@ -629,19 +629,7 @@ const publicProjectOrder = [
   "web-automation-microbenchmarks",
   "agent-benchmark-matrix",
   "llm-pareto-frontier",
-  "agent-operations-control-plane",
-  "agent-routing-and-lifecycle-system",
-  "global-measurement-governance-system",
-  "media-qa-attribution-toolkit",
-  "ai-assisted-product-definition-system",
-  "coding-agent-observatory",
-  "model-routing-performance-lab",
-  "local-llm-lab",
-  "open-gtm-index",
-  "model-intelligence-maintainer",
-  "creative-observatory",
   "hackathon-voting-app",
-  "agent-orchestra",
 ] as const
 
 export function getPortfolioProjects() {

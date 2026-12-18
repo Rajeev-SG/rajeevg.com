@@ -68,7 +68,23 @@ export const phase2bRedirects: LegacyRedirect[] = [
   to("/blog/how-google-ads-cross-account-conversion-tracking-credits-the-right-account", "https://paidmediadecoded.com/articles/google-ads-cross-account-conversion-credit/"),
 ]
 
-export const legacyRedirects: LegacyRedirect[] = [...phase1Redirects, ...phase2Redirects, ...phase2bRedirects]
+/** Phase 3: twelve solutions with little traffic folded into the earlier-products page. */
+export const phase3Redirects: LegacyRedirect[] = [
+  to("/solutions/agent-operations-control-plane", "/solutions/earlier-products#agent-operations-control-plane"),
+  to("/solutions/agent-routing-and-lifecycle-system", "/solutions/earlier-products#agent-routing-and-lifecycle-system"),
+  to("/solutions/global-measurement-governance-system", "/solutions/earlier-products#global-measurement-governance-system"),
+  to("/solutions/media-qa-attribution-toolkit", "/solutions/earlier-products#media-qa-attribution-toolkit"),
+  to("/solutions/ai-assisted-product-definition-system", "/solutions/earlier-products#ai-assisted-product-definition-system"),
+  to("/solutions/coding-agent-observatory", "/solutions/earlier-products#coding-agent-observatory"),
+  to("/solutions/model-routing-performance-lab", "/solutions/earlier-products#model-routing-performance-lab"),
+  to("/solutions/local-llm-lab", "/solutions/earlier-products#local-llm-lab"),
+  to("/solutions/open-gtm-index", "/solutions/earlier-products#open-gtm-index"),
+  to("/solutions/model-intelligence-maintainer", "/solutions/earlier-products#model-intelligence-maintainer"),
+  to("/solutions/creative-observatory", "/solutions/earlier-products#creative-observatory"),
+  to("/solutions/agent-orchestra", "/solutions/earlier-products#agent-orchestra"),
+]
+
+export const legacyRedirects: LegacyRedirect[] = [...phase1Redirects, ...phase2Redirects, ...phase2bRedirects, ...phase3Redirects]
 
 /** Slugs under /solutions/ that now redirect and must not be built or listed. */
 export const redirectedSolutionSlugs: ReadonlySet<string> = new Set(
