@@ -7,6 +7,7 @@ import { AA_CREATOR_ALIASES, ORG_BY_OR_SLUG, autoJoin, aaIdentity, orIdentity, p
 import { mergeCanonicalModels } from "../src/lib/pareto/normalise";
 import { classifyAaUnmatched, classifyOrUnmatched, completenessGuard, joinAudit, partitionDeadWeight, DEFAULT_THRESHOLDS } from "../src/lib/pareto/completeness";
 import type { UnmatchedDiagnostic } from "../src/lib/pareto/completeness";
+import { getDurableAaSnapshot, PARETO_SNAPSHOT_URL } from "../src/lib/pareto/aa-fallback";
 import type { CanonicalModel } from "../src/lib/pareto/types";
 
 /**
@@ -321,6 +322,31 @@ const unmatchedByReason = diagnostics.reduce<Record<string, number>>((acc, d) =>
 const upstreamScoredModelCount = new Set(
   aaResult.models.filter(hasAaQuality).map((m) => aaIdentity(m.slug))
 ).size;
+// Baseline for the relative guard: the last published snapshot's scored-identity
+// count (written to the published diagnostics file) and its index version. Both
+// reads are best-effort; unknown baseline means only the absolute floor applies.
+const previousSnapshot = await getDurableAaSnapshot();
+const previousVersions = new Set(
+  (previousSnapshot?.models ?? []).map((m) => m.aa.intelligenceIndexVersion).filter((v) => v != null).map(String)
+);
+const indexVersionChanged =
+  previousVersions.size === 1 && aaResult.intelligenceIndexVersion != null && !previousVersions.has(String(aaResult.intelligenceIndexVersion));
+let previousUpstreamScoredModelCount: number | null = null;
+try {
+  const res = await fetch(PARETO_SNAPSHOT_URL.replace(/[^/]+$/, "pareto-diagnostics.json"));
+  if (res.ok) {
+    const aa = ((await res.json()) as { sources?: { aa?: { upstreamScoredModelCount?: number; intelligenceIndexVersion?: string | null } } }).sources?.aa;
+    // The count is only a valid baseline for the same index version it was measured on;
+    // a diagnostics file from an older version (or one that records none) is ignored.
+    const sameVersion = aa?.intelligenceIndexVersion != null && String(aa.intelligenceIndexVersion) === String(aaResult.intelligenceIndexVersion);
+    if (sameVersion && typeof aa?.upstreamScoredModelCount === "number" && aa.upstreamScoredModelCount > 0) {
+      previousUpstreamScoredModelCount = aa.upstreamScoredModelCount;
+    }
+  }
+} catch {
+  // Unknown baseline: the absolute floor still gates the run.
+}
+console.log(JSON.stringify({ aaGuardBaseline: { previousUpstreamScoredModelCount, upstreamScoredModelCount, indexVersionChanged, previousVersions: [...previousVersions], version: aaResult.intelligenceIndexVersion } }));
 const guard = completenessGuard(
   {
     upstreamModelCount: aaResult.models.length,
@@ -328,6 +354,8 @@ const guard = completenessGuard(
     canonicalCount: models.length,
     qualityScoredCount: aaQualityModels.length,
     unmatchedByReason,
+    previousUpstreamScoredModelCount,
+    indexVersionChanged,
   },
   {
     // Environment-overridable for offline fixtures/tests; production runs use
@@ -341,6 +369,7 @@ const guard = completenessGuard(
     maxCreatorNameMismatches: Number(
       process.env.PARETO_MAX_CREATOR_MISMATCHES ?? DEFAULT_THRESHOLDS.maxCreatorNameMismatches
     ),
+    minScoredRatioVsPrevious: DEFAULT_THRESHOLDS.minScoredRatioVsPrevious,
   }
 );
 if (!guard.ok) {
@@ -389,6 +418,7 @@ const unmatchedQueue = {
       upstreamRecords: aaResult.models.length,
       upstreamModelCount: aaResult.models.length,
       upstreamScoredModelCount,
+      intelligenceIndexVersion: aaResult.intelligenceIndexVersion == null ? null : String(aaResult.intelligenceIndexVersion),
     },
     openrouter: {
       upstreamRecords: orResult.models.length,
