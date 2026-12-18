@@ -1,15 +1,17 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 
-import { AppSidebar } from "@/components/app-sidebar"
 import { ConsentPreferencesButton } from "@/components/consent-preferences-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+
+// The dashboard shell (sidebar, radix tooltip/dialog) is private-only: keep it out of the public bundle.
+const DashboardChrome = dynamic(() => import("@/components/dashboard-chrome").then((m) => m.DashboardChrome))
 
 const publicNavigation = [
   { href: "/", label: "Home" },
@@ -115,25 +117,6 @@ function PublicChrome({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
     </div>
-  )
-}
-
-function DashboardChrome({ children }: { children: React.ReactNode }) {
-  return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <header className="sticky top-0 z-30 border-b border-border bg-background">
-          <div className="flex h-12 items-center gap-2 px-4 sm:px-6">
-            <SidebarTrigger />
-            <div className="ml-auto">
-              <ThemeToggle />
-            </div>
-          </div>
-        </header>
-        <main className="min-w-0 p-4 sm:p-6 lg:p-8">{children}</main>
-      </SidebarInset>
-    </SidebarProvider>
   )
 }
 
