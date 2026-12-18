@@ -99,6 +99,14 @@ export default function MermaidInit() {
         resizeObserver = new ResizeObserver(() => bindScrollableContainers())
         normalizeRenderedDiagrams()
         window.dispatchEvent(new Event("mermaid:rendered"))
+        // Editor preview can add diagrams later: load the runtime the first time one appears.
+        observer = new MutationObserver(() => {
+          if (!document.querySelector(UNPROCESSED_MERMAID_SELECTOR)) return
+          observer?.disconnect()
+          resizeObserver?.disconnect()
+          void init()
+        })
+        observer.observe(document.querySelector("#article-content") ?? document.body, { childList: true, subtree: true })
         return
       }
       const mod = await import("mermaid")
