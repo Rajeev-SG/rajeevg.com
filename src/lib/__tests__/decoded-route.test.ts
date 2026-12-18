@@ -52,6 +52,6 @@ describe("the /solutions/decoded route", () => {
   it("is never content-negotiated", () => {
     expect(isNegotiablePublicPath("/solutions/decoded")).toBe(false);
     expect(isNegotiablePublicPath("/solutions/decoded/learn/the-ad-auction")).toBe(false);
-    expect(isNegotiablePublicPath("/solutions/pareto-frontier")).toBe(true);
+    expect(isNegotiablePublicPath("/solutions/llm-pareto-frontier")).toBe(true);
   });
 });

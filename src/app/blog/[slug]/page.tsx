@@ -110,7 +110,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const ogImage = post.image || site.defaultOgImage
   const postDisplayDate = getPostEffectiveDate(post)
   return {
-    title: post.title,
+    // Absolute: search titles are written to fit 60 characters on their own.
+    title: { absolute: post.title },
     description: post.description,
     alternates: {
       canonical: `/blog/${post.slug}`,

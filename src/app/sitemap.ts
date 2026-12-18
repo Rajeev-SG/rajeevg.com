@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 
 import { getPostEffectiveDate } from "@/lib/posts"
+import { redirectedBlogSlugs, redirectedSolutionSlugs } from "@/lib/legacy-redirects"
 import { portfolioProjects } from "@/lib/portfolio-projects"
 import { getVisiblePostsLive } from "@/lib/server-posts"
 import { site } from "@/lib/site"
@@ -21,7 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/developers",
   ]
 
-  const solutionRoutes = portfolioProjects.map((project) => ({
+  const solutionRoutes = portfolioProjects
+    .filter((project) => !redirectedSolutionSlugs.has(project.slug))
+    .map((project) => ({
     url: `${base}/solutions/${project.slug}`,
     lastModified: new Date(project.lastUpdated),
   }))
@@ -29,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes.map((route) => ({ url: `${base}${route}`, lastModified: new Date() })),
     ...solutionRoutes,
-    ...getVisiblePostsLive().map((post) => ({
+    ...getVisiblePostsLive().filter((post) => !redirectedBlogSlugs.has(post.slug)).map((post) => ({
       url: `${base}/blog/${post.slug}`,
       lastModified: new Date(getPostEffectiveDate(post)),
     })),
