@@ -4,8 +4,8 @@
 // instead of blocking hydration. Errors that happen before it is ready are queued by
 // two tiny listeners and replayed once it initialises.
 const queued: unknown[] = []
-const onError = (e: ErrorEvent) => queued.push(e.error ?? e.message)
-const onRejection = (e: PromiseRejectionEvent) => queued.push(e.reason)
+const onError = (e: ErrorEvent) => queued.length < 20 && queued.push(e.error ?? e.message)
+const onRejection = (e: PromiseRejectionEvent) => queued.length < 20 && queued.push(e.reason)
 window.addEventListener("error", onError)
 window.addEventListener("unhandledrejection", onRejection)
 
