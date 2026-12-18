@@ -76,8 +76,8 @@ export async function getDurableAaSnapshot(): Promise<AaFallbackSnapshot | null>
   try {
     const res = await fetch(PARETO_SNAPSHOT_URL, {
       headers: { Accept: "application/json" },
-      // Data-cache the upstream read; the publisher refreshes twice daily.
-      next: { revalidate: 86400, tags: ["pareto-snapshot"] },
+      // Data-cache the upstream read for an hour: the publisher refreshes twice daily, and a longer cache delayed fresh snapshots by up to a day.
+      next: { revalidate: 3600, tags: ["pareto-snapshot"] },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const parsed: unknown = await res.json();

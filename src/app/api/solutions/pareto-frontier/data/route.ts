@@ -12,7 +12,7 @@ export async function GET() {
     const { snapshot, errors } = await getParetoSnapshot();
     return NextResponse.json({ ...snapshot, errors: errors.length > 0 ? errors : undefined }, {
       headers: {
-        "Cache-Control": `public, max-age=0, s-maxage=${REVALIDATE.aa}, stale-while-revalidate=86400`,
+        "Cache-Control": `public, max-age=0, s-maxage=${REVALIDATE.aa}, stale-while-revalidate=3600`,
       },
     });
   } catch (err) {

@@ -7,7 +7,7 @@ import type { ParetoSnapshot } from "@/lib/pareto/types";
 import { computeAnswers, VALUE_QUALITY_FLOOR, type AnswerPick } from "@/lib/pareto/answers";
 import { site } from "@/lib/site";
 
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 const TITLE = "LLM Pareto Frontier: best AI model for the price (live)";
 const DESCRIPTION =
