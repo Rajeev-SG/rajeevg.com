@@ -10,28 +10,11 @@ window.addEventListener("error", onError)
 window.addEventListener("unhandledrejection", onRejection)
 
 async function initErrorReporting() {
-  const [Sentry, { errorMonitoringOptions }] = await Promise.all([
-    import("@sentry/nextjs"),
-    import("@/lib/error-monitoring"),
-  ])
-  Sentry.init({
-    ...errorMonitoringOptions,
-    integrations: (defaults) => defaults.filter((i) => !["BrowserTracing", "Replay", "BrowserSession"].includes(i.name)),
-    allowUrls: [/^https:\/\/(www\.)?rajeevg\.com\//, /^https:\/\/[a-z0-9-]+\.vercel\.app\//],
-    denyUrls: [/^chrome-extension:\/\//, /^moz-extension:\/\//, /^safari-(web-)?extension:\/\//],
-    ignoreErrors: [
-      "ResizeObserver loop limit exceeded",
-      "ResizeObserver loop completed with undelivered notifications",
-      "Non-Error promise rejection captured",
-      /^Script error\.?$/,
-    ],
-    beforeBreadcrumb: (b) => (b.category === "console" || b.category === "ui.input" ? null : b),
-  })
+  const { startErrorReporting } = await import("@/lib/error-reporting-client")
   window.removeEventListener("error", onError)
   window.removeEventListener("unhandledrejection", onRejection)
-  for (const err of queued.splice(0)) Sentry.captureException(err)
+  startErrorReporting(queued)
 }
-
 function start() {
   if ("requestIdleCallback" in window) window.requestIdleCallback(() => void initErrorReporting(), { timeout: 3000 })
   else setTimeout(() => void initErrorReporting(), 1500)
