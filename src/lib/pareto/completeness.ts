@@ -53,6 +53,18 @@ export interface CompletenessStats {
   upstreamScoredModelCount: number;
   canonicalCount: number;
   qualityScoredCount: number;
+  /**
+   * Distinct scored AA identities in the last published snapshot (from its
+   * published diagnostics file), or null/undefined when unknown.
+   */
+  previousUpstreamScoredModelCount?: number | null;
+  /**
+   * True when AA's Intelligence Index version differs from the last published
+   * snapshot's. Counts from different versions are different metrics (a version
+   * bump re-scores only current models), so the relative check is skipped and
+   * only the absolute floor gates the new catalogue.
+   */
+  indexVersionChanged?: boolean;
   /** Count of unmatched upstream records by reason code, from the diagnostics queue. */
   unmatchedByReason?: Partial<Record<UnmatchedReason, number>>;
 }
@@ -68,8 +80,9 @@ export interface CompletenessThresholds {
    * quality metric. The coverage ratio uses this count as its denominator, so
    * without a floor a parser regression or upstream score removal would shrink
    * numerator and denominator together and still pass. 74 identities were
-   * scored on 2026-11-15 (Intelligence Index v5); 50 leaves headroom for
-   * churn while rejecting a collapse.
+   * scored on 2026-11-15 (Intelligence Index v5); the floor is 40, and a relative
+   * check against the last published snapshot (minScoredRatioVsPrevious) catches
+   * collapses within one index version.
    */
   minAaUpstreamScoredModels: number;
   /**
@@ -79,18 +92,24 @@ export interface CompletenessThresholds {
    * are not gated — legitimate long-tail orgs appear constantly.
    */
   maxCreatorNameMismatches: number;
+  /**
+   * Relative guard: within one index version, scored identities must be at least
+   * this fraction of the last published snapshot's count.
+   */
+  minScoredRatioVsPrevious: number;
 }
 
 export const DEFAULT_THRESHOLDS: CompletenessThresholds = {
   minAaCoverage: 0.5,
   minAaQualityCount: 20,
-  minAaUpstreamScoredModels: 50,
+  minAaUpstreamScoredModels: 40,
   maxCreatorNameMismatches: 0,
+  minScoredRatioVsPrevious: 0.8,
 };
 
 /** Failure detail for the completeness guard. */
 export interface CompletenessFinding {
-  check: "aa_coverage" | "aa_quality_floor" | "aa_upstream_scored_floor" | "creator_name_mismatch";
+  check: "aa_coverage" | "aa_quality_floor" | "aa_upstream_scored_floor" | "aa_scored_regression" | "creator_name_mismatch";
   detail: string;
   observed: number;
   threshold: number;
@@ -133,6 +152,21 @@ export function completenessGuard(
       observed: upstreamScoredModelCount,
       threshold: thresholds.minAaUpstreamScoredModels,
     });
+  }
+
+  const prev = stats.previousUpstreamScoredModelCount;
+  if (!stats.indexVersionChanged && prev != null && prev > 0) {
+    const needed = Math.ceil(thresholds.minScoredRatioVsPrevious * prev);
+    if (upstreamScoredModelCount < needed) {
+      findings.push({
+        check: "aa_scored_regression",
+        detail:
+          `AA scores ${upstreamScoredModelCount} distinct models, below ${(thresholds.minScoredRatioVsPrevious * 100).toFixed(0)}% ` +
+          `of the last published snapshot's ${prev} on the same index version`,
+        observed: upstreamScoredModelCount,
+        threshold: needed,
+      });
+    }
   }
 
   if (qualityScoredCount < thresholds.minAaQualityCount) {

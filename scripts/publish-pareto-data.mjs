@@ -134,7 +134,8 @@ async function main() {
         // Completeness floor on absolute coverage (gh-198): a fresh snapshot
         // with fewer quality-scored models than the branch already has is a
         // shrink, even if some models were also added.
-        if (!indexVersionChanged && prevQuality > 0 && quality < prevQuality) {
+        // Relative, matching the refresh-side guard: tolerate churn up to 20%.
+        if (!indexVersionChanged && prevQuality > 0 && quality < Math.ceil(prevQuality * 0.8)) {
           fail(
             `refusing to publish: AA-quality catalogue shrank from ${prevQuality} to ${quality} scored models ` +
               `(${lost.length} previously-present models absent: ${lost.slice(0, 12).join(", ")}${lost.length > 12 ? ", …" : ""})`

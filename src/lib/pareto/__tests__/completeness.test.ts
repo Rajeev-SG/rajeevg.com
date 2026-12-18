@@ -425,3 +425,21 @@ describe("unmatched diagnostics classification (gh-172)", () => {
     expect(d.reasonCode).toBe("not_in_alias_map");
   });
 });
+
+describe("relative scored-count guard", () => {
+  const base = { upstreamModelCount: 800, canonicalCount: 160, qualityScoredCount: 40 };
+  it("accepts 40+ scored models at 80% or more of the last good count", () => {
+    expect(completenessGuard({ ...base, upstreamScoredModelCount: 45, previousUpstreamScoredModelCount: 50 }, DEFAULT_THRESHOLDS).ok).toBe(true);
+  });
+  it("rejects below 80% of the last good count on the same index version", () => {
+    const r = completenessGuard({ ...base, upstreamScoredModelCount: 45, previousUpstreamScoredModelCount: 113 }, DEFAULT_THRESHOLDS);
+    expect(r.ok).toBe(false);
+    expect(r.findings.map((f) => f.check)).toContain("aa_scored_regression");
+  });
+  it("skips the relative check on an index version change but keeps the 40 floor", () => {
+    const stats = { ...base, previousUpstreamScoredModelCount: 113, indexVersionChanged: true };
+    expect(completenessGuard({ ...stats, upstreamScoredModelCount: 45 }, DEFAULT_THRESHOLDS).ok).toBe(true);
+    const low = completenessGuard({ ...stats, upstreamScoredModelCount: 39 }, DEFAULT_THRESHOLDS);
+    expect(low.findings.map((f) => f.check)).toContain("aa_upstream_scored_floor");
+  });
+});
