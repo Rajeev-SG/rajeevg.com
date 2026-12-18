@@ -113,7 +113,11 @@ jobs:
               slugs = []
               for name in files:
                   path = pathlib.Path(name)
-                  text = path.read_text(encoding="utf-8") if path.exists() else ""
+                  # A removed or merged article has nothing left to prove; its URL
+                  # is covered by the redirect tests in `vitest`.
+                  if not path.exists():
+                      continue
+                  text = path.read_text(encoding="utf-8")
                   match = re.search(r"(?m)^slug:\s*[\"']?([^\"'\n]+)[\"']?\s*$", text)
                   slugs.append(match.group(1).strip() if match else path.stem)
           output.write_text("".join(f"{slug}\n" for slug in sorted(set(filter(None, slugs)))), encoding="utf-8")
