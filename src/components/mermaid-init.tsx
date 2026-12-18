@@ -93,6 +93,14 @@ export default function MermaidInit() {
     }
 
     async function init() {
+      // Diagrams are pre-rendered to SVG at build time (src/lib/mermaid-cache.ts). Only load the
+      // Mermaid runtime if a block was left unrendered (e.g. a new diagram not yet cached).
+      if (!document.querySelector(UNPROCESSED_MERMAID_SELECTOR)) {
+        resizeObserver = new ResizeObserver(() => bindScrollableContainers())
+        normalizeRenderedDiagrams()
+        window.dispatchEvent(new Event("mermaid:rendered"))
+        return
+      }
       const mod = await import("mermaid")
       const mermaid = mod.default
       if (cancelled) return
