@@ -1,6 +1,7 @@
+import { ClerkProvider } from "@clerk/nextjs"
 import { redirect } from "next/navigation"
 
-import { getDashboardAccess } from "@/lib/content-ops/auth"
+import { getDashboardAccess, isClerkConfigured } from "@/lib/content-ops/auth"
 
 export default async function DashboardLayout({
   children,
@@ -21,5 +22,6 @@ export default async function DashboardLayout({
     redirect("/dashboard-access-denied?reason=auth")
   }
 
-  return <>{children}</>
+  // ClerkProvider is scoped to the private dashboard; public pages ship no Clerk JS.
+  return isClerkConfigured() ? <ClerkProvider>{children}</ClerkProvider> : <>{children}</>
 }
