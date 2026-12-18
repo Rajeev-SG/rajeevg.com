@@ -12,12 +12,24 @@ export function TagManagerScript({ gtmId }: { gtmId: string }) {
           (function(w,d,s,l,i,u){
             w[l]=w[l]||[];
             w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
-            var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),
-              dl=l!='dataLayer'?'&l='+l:'';
-            j.async=true;
-            j.src=u + '/gtm.js?id=' + i + dl;
-            f.parentNode.insertBefore(j,f);
+            var loaded=false;
+            function load(){
+              if(loaded) return; loaded=true;
+              var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),
+                dl=l!='dataLayer'?'&l='+l:'';
+              j.async=true;
+              j.src=u + '/gtm.js?id=' + i + dl;
+              f.parentNode.insertBefore(j,f);
+            }
+            // Keep ~300 KB of Google tags off the critical path: load them once the
+            // page is idle after load, or on the first interaction, whichever is first.
+            // Events pushed to dataLayer in the meantime are queued and replayed.
+            ['pointerdown','keydown','scroll','touchstart'].forEach(function(t){
+              w.addEventListener(t, load, {once:true, passive:true});
+            });
+            function idle(){ ('requestIdleCallback' in w) ? w.requestIdleCallback(load,{timeout:2000}) : setTimeout(load,1500); }
+            if(d.readyState==='complete') idle(); else w.addEventListener('load', idle, {once:true});
           })(window,document,'script','dataLayer',${JSON.stringify(gtmId)},${JSON.stringify(GTM_SCRIPT_ORIGIN)});
         `}
       </Script>
