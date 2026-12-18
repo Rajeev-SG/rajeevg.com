@@ -335,8 +335,13 @@ let previousUpstreamScoredModelCount: number | null = null;
 try {
   const res = await fetch(PARETO_SNAPSHOT_URL.replace(/[^/]+$/, "pareto-diagnostics.json"));
   if (res.ok) {
-    const n = ((await res.json()) as { sources?: { aa?: { upstreamScoredModelCount?: number } } }).sources?.aa?.upstreamScoredModelCount;
-    if (typeof n === "number" && n > 0) previousUpstreamScoredModelCount = n;
+    const aa = ((await res.json()) as { sources?: { aa?: { upstreamScoredModelCount?: number; intelligenceIndexVersion?: string | null } } }).sources?.aa;
+    // The count is only a valid baseline for the same index version it was measured on;
+    // a diagnostics file from an older version (or one that records none) is ignored.
+    const sameVersion = aa?.intelligenceIndexVersion != null && String(aa.intelligenceIndexVersion) === String(aaResult.intelligenceIndexVersion);
+    if (sameVersion && typeof aa?.upstreamScoredModelCount === "number" && aa.upstreamScoredModelCount > 0) {
+      previousUpstreamScoredModelCount = aa.upstreamScoredModelCount;
+    }
   }
 } catch {
   // Unknown baseline: the absolute floor still gates the run.
@@ -413,6 +418,7 @@ const unmatchedQueue = {
       upstreamRecords: aaResult.models.length,
       upstreamModelCount: aaResult.models.length,
       upstreamScoredModelCount,
+      intelligenceIndexVersion: aaResult.intelligenceIndexVersion == null ? null : String(aaResult.intelligenceIndexVersion),
     },
     openrouter: {
       upstreamRecords: orResult.models.length,
