@@ -26,6 +26,9 @@ function gitSha() {
 }
 
 const nextConfig: NextConfig = {
+  // Inline the (small) critical CSS in the HTML so first paint does not wait on a
+  // render-blocking stylesheet request that shares bandwidth with JS and fonts.
+  experimental: { inlineCss: true },
   // Which build is live, captured at build time. The deploy-time proof for the
   // /interfaces route has to show that the production alias is serving the
   // commit that was just pushed, and the runtime environment does not carry
