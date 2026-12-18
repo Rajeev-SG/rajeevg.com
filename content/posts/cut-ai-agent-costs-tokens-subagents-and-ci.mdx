@@ -1,0 +1,608 @@
+---
+title: "Cut AI agent costs: tokens, subagents and CI"
+slug: cut-ai-agent-costs-tokens-subagents-and-ci
+date: 2026-08-11
+updated: 2026-12-18
+description: "Cut AI agent costs by routing work to cheaper models, bounding subagents, moving CI waits out of the model and measuring tokens. Works in Codex, Claude Code and OpenCode."
+tags: [ai, agents, cost, tokens, subagents, telemetry, codex, claude-code, opencode]
+draft: false
+---
+
+<div className="not-prose my-6 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5">
+  <p className="m-0 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">TL;DR</p>
+  <p className="mt-2 mb-0 text-base leading-7">AI agent costs fall when you stop paying a strong model to do routine work: route by importance, bound each subagent, take waiting and polling out of the model, and measure with an independent meter. The measurements here come mostly from Codex, but the same levers work in Claude Code and OpenCode.</p>
+</div>
+
+- Send the work that matters to a strong model and the routine work to a cheap one; the savings come from routing, not from prompting tricks.
+- Bound every subagent: one task packet in, one result out, a token budget and a stop condition.
+- Take the model out of loops that need no judgement: waiting for CI, polling inboxes, re-reading context.
+- Measure with a meter the agent cannot influence (OpenTelemetry plus a gateway), and be careful about attribution.
+- The levers exist in Codex, Claude Code and OpenCode alike.
+
+<p className="text-sm text-muted-foreground">Updated 18 December 2026. This guide replaces several earlier posts; each old address redirects to the matching section below.</p>
+
+## In this guide
+
+- [Spend tokens where they matter](#spend-tokens-where-they-matter)
+- [The same levers in Codex, Claude Code and OpenCode](#the-same-levers-in-codex-claude-code-and-opencode)
+- [What 551 agent sessions showed](#what-551-agent-sessions-showed)
+- [Subagents: when to delegate and how to bound them](#subagents-when-to-delegate-and-how-to-bound-them)
+- [Make subagent work measurable](#make-subagent-work-measurable)
+- [Stop paying agents to wait for CI](#stop-paying-agents-to-wait-for-ci)
+- [Idle agents should cost nothing](#idle-agents-should-cost-nothing)
+- [The telemetry stack behind the numbers](#the-telemetry-stack-behind-the-numbers)
+- [Publishing usage without publishing prompts](#publishing-usage-without-publishing-prompts)
+
+## Spend tokens where they matter
+
+The starting point is not a trick, it is a routing rule: the answer that matters gets the strong model, routine work gets a cheap one, and you automate the hand-offs gradually.
+
+### Tokens are the meter, not the goal
+
+A token is a small piece of text read or written by a model. Providers usually charge separately for input and output. Input includes your request, instructions, tool definitions and often the previous conversation. Output includes the answer and, depending on the service, reasoning generated along the way.
+
+“Maxxing” does not mean generating the most text possible. The useful measure is:
+
+> **Accepted work divided by total cost, including retries and checking.**
+
+A model with a tiny advertised price can still be expensive if it writes enormous answers, repeatedly misunderstands the job or needs a premium model to repair everything. Conversely, a more expensive model can be economical for a difficult decision it gets right quickly.
+
+Artificial Analysis makes this distinction visible. Its June 2026 assessment placed Z.ai’s GLM-5.2 on the **intelligence versus cost-per-task Pareto frontier**. It also found that GLM-5.2 used 43,000 output tokens per Intelligence Index task—more than MiniMax M3, Kimi K2.6 and DeepSeek V4 Pro in that comparison.
+
+<ArticleFigure src="/images/blog/token-maxxing/artificial-analysis-glm-5-2.png" alt="Artificial Analysis article showing GLM-5.2's June 2026 intelligence, cost-per-task and output-token findings" eyebrow="Price is only one measure" title="Cost per token and cost per completed task are not the same." caption="Artificial Analysis reports intelligence, task cost and token use separately. Evidence captured 30 August 2026." />
+
+[Open the current Artificial Analysis source](https://artificialanalysis.ai/articles/glm-5-2-is-the-new-leading-open-weights-model-on-the-artificial-analysis-intelligence-index/).
+
+### Route work according to how much the answer matters
+
+| Work | Default route | Why |
+| --- | --- | --- |
+| Search, summaries, first drafts, routine edits, repeated checks | Capable low-cost model | High volume; mistakes are cheap to notice and correct |
+| Architecture, difficult debugging, important editorial judgment, ambiguous planning | Frontier model | A weak decision can spoil all the work that follows |
+| Publishing, spending money, deleting data, legal or financial claims | Frontier review plus human approval | Consequences extend beyond the model session |
+
+The dividing line is not file count, prompt length or whether a task sounds impressive. It is whether weaker judgment at that point would materially change the result.
+
+The [FrugalGPT paper](https://arxiv.org/abs/2305.05176) explored model cascades: try an economical service first and escalate when its response is unlikely to meet the required standard. Its experiments reported savings of up to 98% while matching the strongest model on the tasks studied. That is evidence that cascades can work, not a promise that everybody will save 98%.
+
+<figure className="not-prose my-10">
+  <img src="/images/blog/one-agent-two-models/after.svg" alt="One agent routes everyday work to GLM-5.3-Flash and difficult judgment to GPT-5.6 Sol or Claude Opus 5 while telemetry records each call" className="relative left-1/2 block w-[min(96vw,92rem)] max-w-none -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm" />
+  <figcaption className="mx-auto mt-3 max-w-3xl text-center text-sm leading-6 text-slate-600 dark:text-slate-400">My current rule: one agent owns the job; ordinary execution goes to the workhorse; difficult judgment escalates once for a stated reason; telemetry stays out of the work path. <a className="font-medium underline underline-offset-4" href="/downloads/one-agent-two-models-after.excalidraw">Download the editable diagram</a>.</figcaption>
+</figure>
+
+### The rules that keep this honest
+
+- Cheap per token is not cheap per job. Include output length, retries and repair.
+- Benchmarks are evidence, not instructions. Test the jobs you actually run.
+- Model names are not providers. The same model can behave differently across hosts.
+- Two models agreeing is not proof. They may share the same blind spot.
+- Do not send sensitive work everywhere. Read privacy and retention terms.
+- Keep human approval for publishing, payments, deletion and high-stakes claims.
+- Record missing prices, model names or token counters as unknown, not zero.
+
+### The point
+
+Token maxxing is not a competition to burn the largest number of tokens. It is the decision to buy abundant routine intelligence cheaply and scarce judgment selectively.
+
+The first useful version needs two tiers and a written routing rule. The advanced version adds telemetry and automatic escalation after you understand where the simple version fails. Otherwise, the coordination machinery becomes the product and the actual work becomes an afterthought.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Token Maxxing: Getting More Useful AI Work for Less Money&rdquo; on 2026-08-30. That page now redirects here.</p>
+
+## The same levers in Codex, Claude Code and OpenCode
+
+Most of the posts below were measured in Codex, but the levers are not specific to it. Every harness lets you decide which model does which job, and every harness can report what it spent. This table is where each lever lives today.
+
+| Lever | Codex | Claude Code | OpenCode |
+| --- | --- | --- | --- |
+| Pick the model per job | Model and profile settings in `config.toml`; per-task model on worker threads | `model:` in a subagent definition, or `CLAUDE_CODE_SUBAGENT_MODEL` to force one model for all subagents | `model` on each entry under `agents` in `opencode.jsonc` (`provider/model`) |
+| Keep the cheap model for bounded work | Controller policies that hand bounded packets to a cheaper worker | Subagents on a smaller model, main thread on the strong one | Subagent-mode agents on a cheaper provider |
+| See what it spent | OpenTelemetry export, session logs | `claude_code.cost.usage` and `claude_code.token.usage` metrics via OpenTelemetry (`CLAUDE_CODE_ENABLE_TELEMETRY=1`) | `opencode stats --cost` |
+| Put everything behind one meter | Point the harness at a gateway such as OpenRouter or LiteLLM | `ANTHROPIC_BASE_URL` to an Anthropic-format gateway | OpenAI-compatible provider with a gateway `baseURL` |
+
+The pattern that holds across all three: a strong model plans and reviews, a cheaper model does bounded work, and a meter that you did not build into the agent tells you whether it worked. The next sections show each piece with real numbers.
+
+
+## What 551 agent sessions showed
+
+Before optimising anything I recorded how an AI assistant actually worked for weeks. The waste was not cleverness; it was repetition and unverified claims of being finished.
+
+### The problem: I kept babysitting
+
+If you use ChatGPT or another AI tool for ordinary work, you have probably met these five moments. They were everywhere in my sessions.
+
+**It forgets what you already told it.** You put effort into explaining the task once. A few steps later it acts like you never said it. So you repeat yourself, and it costs you both time and the goodwill you started with.
+
+**It says it is finished when it is not.** You ask for something, it announces completion, and the results are incomplete or wrong in a way you only catch by checking. Which means you are the real quality control.
+
+**It can look busy while going nowhere.** Lots of commands, lots of files touched, and yet the thing you asked for still does not exist. Motion without progress is its own kind of frustrating.
+
+**Interruptions can make you start over.** Your laptop goes to sleep, a connection drops, you close a tab. The work is lost or scrambled, and rebuilding feels worse than the original task.
+
+**More AI helpers can create more confusion.** The moment you bring in several assistants, you gain another problem: who owns what, and who is allowed to change which file.
+
+None of this is exotic. It is the ordinary frustration of working with AI. Once I could see the pattern, I stopped blaming myself and changed how I gave it work.
+
+### Where my time was actually going
+
+The diary pointed at one answer I did not expect: a lot of the wasted effort is repetition, not compute for its own sake.
+
+Every step of a task, the AI re-reads the description I gave it. That description gets carried along and re-read again and again. So every fuzzy, overlong instruction I wrote was being paid for many times over, not once. Shortening what I send is not just tidier. It literally means the assistant re-reads less, at every step, for the whole task.
+
+The output side matters too. Some of my sessions were clogged with machine chatter: logs, command dumps, raw output nobody was going to read. That clutter makes each re-read longer.
+
+I tested this idea in a separate audit of five heavy sessions. In the heaviest one, about 60.5 percent of the recorded text was machine output. I estimated that trimming it could have saved the main assistant from processing roughly 713,880 tokens. That is an estimate from a different audit, not a measured saving from the 551 sessions, but it shows how quickly the waste can build up.
+
+These two levers, less repetition and less clutter, are where the real savings live. They exist no matter how cheap the AI gets, because they are about how much text has to be carried and re-read, not about the price of a single request.
+
+### The plain fixes that cut the waste
+
+Each of my five frustrations got a fix, and they are all things an ordinary user can try this week.
+
+**For "it forgets what you told it":** write the task as if a stranger must finish it with no memory of our conversation. State what you want delivered, where it may and may not make changes, and what "done" looks like. When I deleted fuzzy instructions and repeated myself less, the assistant guessed less.
+
+**For "it says finished when it is not":** agree on what you will check before you call it done. Give a specific test. If you cannot say how you will recognize success, the AI cannot either, and you become the unpaid proofreader.
+
+**For "it looks busy going nowhere":** set a clear destination before you start. Ask it to stop and check in after a few attempts instead of letting it keep trying small variations forever.
+
+**For "interruptions make me start over":** make the work survive a restart. A short note recording the task, the current step, and what is already proven means a new start picks up from there instead of rebuilding from zero. Check twice before deciding it has stopped. One quiet moment is not a verdict.
+
+**For "more helpers create confusion":** give each helper one job and make sure the jobs do not overlap. Write down who is doing the next step.
+
+### Your move this week
+
+You do not need my setup to try this. Paste these four questions into your next task:
+
+1. **What do you think I am asking you to achieve?**
+2. **How will we know it has worked?**
+3. **What will you check before telling me it is finished?**
+4. **If the conversation stops, what note will you leave so we can continue?**
+
+If the assistant guesses less, finishes more, and needs less checking, you have built the thing I spent 551 sessions chasing. The downloadable checklist at the end turns these questions into a reusable template.
+
+Related reading:
+
+- [How I Made Codex Subagents Measurable and Recoverable](/blog/cut-ai-agent-costs-tokens-subagents-and-ci#make-subagent-work-measurable)
+- [I Gave My AI a Team. Here Is What Happened to the Expensive Work.](/blog/how-i-ran-qwen-locally-inside-codex#an-openrouter-backed-ai-team)
+- [From AI Pilots to Clear Business Value](/blog/ai-agents-for-agencies-and-businesses-what-to-automate#start-with-one-working-use-case)
+
+<div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Downloadable</p>
+  <p className="mt-2 text-lg font-semibold text-slate-950 dark:text-white">The practical checklist</p>
+  <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">A printable, copy-paste template for task packets, metadata indexing, recovery checkpoints, and honest token reporting.</p>
+  <p className="mt-4 text-sm font-medium text-sky-700 dark:text-sky-300">
+    <a className="underline underline-offset-4" href="/downloads/codex-work-checklist.md" download>Download <code className="rounded bg-slate-200 px-1 dark:bg-slate-800">codex-work-checklist.md</code></a>
+  </p>
+</div>
+
+<details className="mt-8">
+  <summary className="cursor-pointer font-medium">For readers who want the exact tool names</summary>
+  <p className="mt-4">Across 551 sessions: <code>exec_command</code> ran 61,215 times, <code>write_stdin</code> fed a running process 18,763 times, <code>exec</code> added 9,161 more command runs, <code>apply_patch</code> made 7,383 discrete file changes, <code>view_image</code> looked at a screen 2,537 times, <code>update_plan</code> re-planned 819 times, and native <code>spawn_agent</code> handed work to another assistant 58 times.</p>
+</details>
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;The AI Work System I Built After 551 Codex Sessions&rdquo; on 2026-08-11. That page now redirects here.</p>
+
+## Subagents: when to delegate and how to bound them
+
+A decision playbook for delegating to subagents without token surprises, built from three measured experiments. The examples use Codex; the matrix applies to any harness with subagents.
+
+### The decision matrix
+
+| Situation | My recommendation |
+| --- | --- |
+| Task is a single-file, single-concern edit | **Do not delegate.** A bounded main-agent turn is cheaper and easier to review. |
+| Task needs isolated context (long logs, big docs, unrelated repo areas) | **Delegate with a token budget and an exact deliverable.** |
+| Task requires browser/UI verification | **Delegate to a dedicated worker** with one persistent browser connection — not the main agent's session. |
+| Task is exploratory ("see what's in here") | **Cap the exploration time and output size before starting.** Unbounded exploration is the most common blowout I have seen. |
+| Several workers could run in parallel | Only parallelize **disjoint write scopes**. Shared-file fan-out costs more in coordination than it saves. |
+| A worker failed twice on the same step | **Stop and re-observe.** Do not let it retry a third time on an unchanged locator or assumption. |
+
+### What I measured
+
+These are the ground rules I now run with. Each one came from a real failure or a real fix, not from a pricing page.
+
+**1. One browser, one connection, one owner.** When my QA loop ran through a shared debugging endpoint, the connection dying mid-task took the whole verification chain with it. The fix that stuck: a single bounded controller owns the browser lease, workers get short transactions, and every transaction checkpoints before continuing. Details in [How I made Codex subagents measurable and recoverable](/blog/cut-ai-agent-costs-tokens-subagents-and-ci#make-subagent-work-measurable).
+
+**2. Bounded packets beat conversation dumps.** A worker that receives a budget and an exact next action costs a fraction of one that receives the whole conversation history. My current setup caps worker packets at roughly 8 items or 12k characters — small enough that a runaway worker is obvious before it is expensive.
+
+**3. Explicit queue states make recovery cheap.** Six states (planned → queued → in progress → review → done → failed) mean a failed worker can be resumed from a checkpoint instead of restarted from scratch. Restart-from-scratch is where the real token cost hides.
+
+**4. Model routing is a cost lever, but not a free one.** When I moved long GLM-5.3-Flash generations to a faster route, the generations got 63% faster — but the cost trade-off only made sense after I modelled it against a real day of agent traffic. The fast route was not automatically the cheap route. Numbers and reasoning in [I made GLM-5.3-Flash 63% faster](/blog/how-i-ran-qwen-locally-inside-codex#cheaper-hosted-models-glm-53-flash-routing).
+
+**5. Local models shift cost, they do not remove it.** Running Qwen locally inside Codex on an Apple Silicon Mac eliminated per-token API cost for that worker — and added setup complexity, a context-breaking image bug, and a slower throughput ceiling. Worth it for high-volume, low-stakes subtasks. Not worth it for the main reasoning loop. Full account in [How I ran Qwen locally inside Codex](/blog/how-i-ran-qwen-locally-inside-codex).
+
+### What I recommend
+
+1. **Give every worker a budget and an exact deliverable before it starts.** If you cannot state the deliverable in one sentence, the task is not ready to delegate.
+2. **Checkpoint before continuing, not after failing.** A checkpoint that exists only after an error is a restart, not a recovery.
+3. **Keep one browser/UI connection with a single owner.** Parallel browser automation across workers multiplies flakiness and cost.
+4. **Route by task, not by habit.** Fast cheap models for bounded mechanical work; the expensive reasoning loop for decisions. Measure the trade on your own traffic before committing.
+5. **Treat a subagent that cannot state its next action as finished.** End it, checkpoint, and re-plan. Silent wandering is the most expensive state a worker can be in.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;A Cost-Control Playbook for Codex Subagents&rdquo; on 2026-09-05. That page now redirects here.</p>
+
+## Make subagent work measurable
+
+Cost control needs honest measurement. This is how I bounded the work, kept handoffs recoverable, and avoided attributing tokens to the wrong agent.
+
+### The short version
+
+<div className="not-prose my-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <div className="border-t-4 border-rose-500 bg-slate-50 p-5 dark:bg-slate-900">
+    <div className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Browser captain</div>
+    <div className="mt-2 text-3xl font-semibold text-slate-950 dark:text-white">1 owner</div>
+    <div className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">One bounded controller, one lease, short transactions that checkpoint before continuing.</div>
+  </div>
+  <div className="border-t-4 border-sky-500 bg-slate-50 p-5 dark:bg-slate-900">
+    <div className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Bounded packets</div>
+    <div className="mt-2 text-3xl font-semibold text-slate-950 dark:text-white">8 / 12k</div>
+    <div className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">A worker gets a budget and an exact next action, not the whole conversation.</div>
+  </div>
+  <div className="border-t-4 border-emerald-500 bg-slate-50 p-5 dark:bg-slate-900">
+    <div className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Queue states</div>
+    <div className="mt-2 text-3xl font-semibold text-slate-950 dark:text-white">6</div>
+    <div className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">queued, leased, acknowledged, running, verifying, complete. Monotonic, with explicit blocked exits.</div>
+  </div>
+  <div className="border-t-4 border-amber-500 bg-slate-50 p-5 dark:bg-slate-900">
+    <div className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Telemetry</div>
+    <div className="mt-2 text-3xl font-semibold text-slate-950 dark:text-white">OTel &#8594; Langfuse</div>
+    <div className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Portable generative-AI traces, one per parent and child transcript, tagged by task.</div>
+  </div>
+</div>
+
+### Bounded packets and the durable queue
+
+Browser control was only one weak spot. The handoff itself also needed work. Each delegated worker now receives a self-contained packet: a task ID, the objective, exact paths and excerpts, boundaries, a tool budget, a deadline, a done condition, and an exact next action. Large source files are pre-extracted or streamed; credentials and unrelated private material stay out.
+
+The packet is housed in a durable coordination queue. Its states are monotonic: `queued -> leased -> acknowledged -> running -> verifying -> complete`, with explicit `blocked` and `retryable` exits. Two rules make this safe to rely on:
+
+- **Acknowledgement.** A worker must repeat the task ID and the SHA-256 digest of its packet before starting work. No acknowledgement, no work. This drives the queue rather than the parent re-reading the file.
+- **Checkpoints.** A checkpoint records completed work, evidence, current state, and one exact next action. A replacement worker receives only the task ID, the queue location, and the checkpoint path, not a replay of the earlier transcript.
+
+The first time I needed a replacement, it waited for the original lease to expire. I treated that delay as a failure of efficiency, not as acceptable behaviour. The queue now has an owner-checked `release` operation: it requires a durable checkpoint, verifies the owner, returns the task to `queued`, drops the file lease, and lets a replacement re-lease immediately. Three focused tests cover safe handoff, rejection when the checkpoint is missing, and rejection when the caller is not the owner.
+
+A stalled worker can now be replaced without the parent supervising every step. The packet runs to completion, a checkpoint, or a clear blocker. The parent does not need to re-read every message.
+
+### Attribution: whose tokens are these?
+
+The core question for measurement is attribution. When a DeepSeek child runs, are its tokens counted to the child, and can I still find them when I filter by task?
+
+Yes, now I can. After the change, the queue task and its linked parent and child transcripts are tagged `task:...` in Langfuse, and every generation observation carries the exact transcript, linked parent session, role, model, and provider. A fresh task created after the code change produced a tagged parent-and-child trace, which proves the behaviour works prospectively, not just on data I constructed after the fact.
+
+Concrete numbers from the task-attributed benchmark run:
+
+<div className="not-prose my-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div className="border border-slate-200 p-5 dark:border-slate-800">
+    <div className="text-3xl font-semibold text-slate-950 dark:text-white">2,392,457</div>
+    <div className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">Attributed benchmark tokens</div>
+    <div className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">Two DeepSeek children total across the tagged benchmark trace.</div>
+  </div>
+  <div className="border border-slate-200 p-5 dark:border-slate-800">
+    <div className="text-3xl font-semibold text-slate-950 dark:text-white">907,910</div>
+    <div className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">Child one</div>
+    <div className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">First tagged DeepSeek child transcript.</div>
+  </div>
+  <div className="border border-slate-200 p-5 dark:border-slate-800">
+    <div className="text-3xl font-semibold text-slate-950 dark:text-white">1,484,547</div>
+    <div className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">Child two</div>
+    <div className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">Second tagged DeepSeek child transcript.</div>
+  </div>
+  <div className="border border-slate-200 p-5 dark:border-slate-800">
+    <div className="text-3xl font-semibold text-slate-950 dark:text-white">346</div>
+    <div className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">Indexed transcripts</div>
+    <div className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">A 31-day backfill, including 229 linked children, represented by 85 unique root traces.</div>
+  </div>
+  <div className="border border-slate-200 p-5 dark:border-slate-800">
+    <div className="text-3xl font-semibold text-slate-950 dark:text-white">85</div>
+    <div className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">Unique root traces</div>
+    <div className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">A second identical upload skipped all 85 and created no duplicates.</div>
+  </div>
+  <div className="border border-slate-200 p-5 dark:border-slate-800">
+    <div className="text-3xl font-semibold text-slate-950 dark:text-white">702,973</div>
+    <div className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">Canary child tokens</div>
+    <div className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">A fresh DeepSeek worker created after the change, linked to its parent session.</div>
+  </div>
+</div>
+
+These are measured token totals from my telemetry, treated as workload evidence, not as billing figures from a provider.
+
+### Token, cost, and orchestrator efficiency are different claims
+
+One thing the measurement work made unambiguous is that "fewer tokens" and "costs less" and "less parent supervision" are three different claims, and they do not move together.
+
+DeepSeek can cost less even if it uses the same or more tokens, because its price per token is lower. So I report three dimensions separately:
+
+- **Token efficiency:** did the system process fewer total tokens?
+- **Cost efficiency:** did the accepted result cost less at the provider?
+- **Orchestrator efficiency:** did the lead use fewer parent tokens and fewer supervision calls?
+
+I now have strong proof of attribution and recovery, but only directional evidence for orchestrator efficiency. I still cannot prove token efficiency. The three DeepSeek children in the historical benchmark were small and bounded. Two recovery children dominated total volume. None of that adds up to a universal saving.
+
+### What this proves, and what it does not
+
+<div className="not-prose my-8 grid gap-5 md:grid-cols-2">
+  <div className="border-t-4 border-emerald-500 bg-slate-50 p-6 dark:bg-slate-900">
+    <div className="text-sm font-semibold text-slate-950 dark:text-white">What I can support</div>
+    <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+      <li>A browser captain with a single owner and short verified transactions passed a fixed acceptance task where the old persistent connection failed.</li>
+      <li>Interruption recovery works: a replacement worker resumed the same transaction with a deterministic pass.</li>
+      <li>A durable queue with bounded packets, acknowledgements, and checkpoints makes a stall recoverable without per-step parent steering.</li>
+      <li>Parent and child transcripts are separately attributed by task in Langfuse, and a fresh task proved the behaviour prospectively.</li>
+      <li>OpenTelemetry makes the telemetry portable beyond Langfuse, token totals are treated as workload evidence rather than invoices, and the latest analytics suite passed all 48 tests.</li>
+    </ul>
+  </div>
+  <div className="border-t-4 border-amber-500 bg-slate-50 p-6 dark:bg-slate-900">
+    <div className="text-sm font-semibold text-slate-950 dark:text-white">What I cannot support yet</div>
+    <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+      <li>A percentage reduction in total or parent token usage. A matched direct-versus-delegated experiment has not yet been completed.</li>
+      <li>A universal browser-reliability claim from a single run per arm.</li>
+      <li>Historical provider cost details; past sessions are metadata reconstruction, not retroactive full tracing.</li>
+      <li>The claim that worker tokens are free; OpenRouter usage is charged separately.</li>
+      <li>A broad before-and-after average from only a handful of paired sessions.</li>
+    </ul>
+  </div>
+</div>
+
+That distinction is the whole point of the article. "We changed the plumbing, therefore the bill fell" is a good headline and bad evidence. I built plumbing that can eventually produce real evidence, and I am not going to skip the step where I actually produce it.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;How I Made Codex Subagents Measurable and Recoverable&rdquo; on 2026-08-11. That page now redirects here.</p>
+
+## Stop paying agents to wait for CI
+
+Checking whether tests and deployment finished used to cost extra model turns. Moving that post-edit work into CI removed the model from the loop entirely.
+
+### How this site is set up
+
+`rajeevg.com` is a Next.js site deployed by Vercel. It has a workflow called Article local CI. The three parts do different jobs:
+
+- GitHub is the trigger and the status layer. It notices that a `content/posts/**` file changed, starts the workflow, and displays whether each job passed.
+- A self-hosted runner on my Mac does the compute. Installing dependencies, running the test suite, building the site and driving a browser all happen locally.
+- Vercel builds and serves the public site. CI does not deploy; it waits for Vercel and then checks the result.
+
+There are two acceptance paths. On a pull request, CI installs dependencies, runs the broad test suite, builds, and proves the article renders in a real browser against the local build. After merge to `main`, CI does the same work and then waits for Vercel's deployment of that commit, waits for the live URL to serve the page, and runs the browser proof against production.
+
+### What the authoring agent does now
+
+The agent that writes an article has a bounded job:
+
+1. Write or change the article file.
+2. Run only the targeted checks that inform the next edit, such as validating the MDX.
+3. Commit.
+4. Emit a marker in its final message: `CI_HANDOFF`.
+5. Stop.
+
+`CI_HANDOFF` is a convention, not a product feature. It tells my orchestration layer that the model's turn is finished and everything after this point belongs to CI. The agent does not ask GitHub whether the workflow started, and it does not check Vercel.
+
+### The exact work that moved out of the model
+
+After the handoff, all of this runs without a model call:
+
+- install locked dependencies with `pnpm install --frozen-lockfile`
+- run the broad Vitest regression suite
+- run the production build
+- poll GitHub every fifteen seconds until Vercel reports the deployment for that commit as successful, or fail after fifteen minutes
+- retry the live article URL until it serves the page
+- run the Playwright browser proof against the production URL
+- capture screenshots and upload them as a build artifact
+- record the job as green or red
+
+These steps are deterministic. A normal runner can execute them without invoking a language model.
+
+### What my session records show
+
+I checked 632 Codex sessions recorded since 1 August 2026. Across them, I found 612 model responses whose only purpose was to process a wait result. Those wait-only responses averaged about **127,000 raw processed tokens each**.
+
+The cost rises as the session gets longer. In one clean GitHub Actions example late in a long session, four status-check model turns processed about **1.184 million raw tokens in total**, or about **296,000 per check**. The new CI path removes those successful status-check turns entirely.
+
+For completeness, the underlying audit covered 20,632 tool calls, including 4,557 waits. The 612 wait-only responses processed about 77.75 million raw tokens in total. Most of that input was cached, so these figures describe context processing and quota use, not the equivalent number of freshly billed tokens.
+
+<ArticleFigure
+  src="/images/blog/local-ci-token-savings/wait-loop-context.svg"
+  alt="Diagram showing the accumulated coding-agent context being processed again for four separate CI status checks. Each check processes about 296,000 raw tokens in the observed long session, totalling about 1.184 million raw processed tokens."
+  eyebrow="Where the tokens went"
+  title="Why a small status check can process a large context"
+  caption="Four GitHub Actions status checks in one observed session processed about 1.184M raw tokens, mostly cached input. Source: AgentSessions audit of 632 Codex sessions since 1 Aug 2026; figure drawn 9 Sep 2026."
+/>
+
+[Download the editable diagram](/downloads/local-ci-token-savings-wait-loop-context.excalidraw)
+
+That gives a useful estimate for a publication task. If the old publish/deploy tail would have caused three to five model re-entries, moving it into CI avoids roughly **380,000 to 635,000 raw processed tokens** at the audit-wide average. In a long-context session like the observed four-check example, the same three to five avoided re-entries are roughly **890,000 to 1.48 million raw processed tokens**.
+
+### Which tasks stopped needing a model
+
+| Work after handoff | What CI does | Rough saving if it avoids model re-entry |
+| --- | --- | --- |
+| Broad tests and production build | Runs Vitest and `next build`, then reads the exit codes | One avoided result-check turn is about **127K raw tokens** at the audit average, or about **296K** in the observed long session |
+| Vercel deployment wait and live-URL readiness | Polls deployment status and the URL on fixed intervals | If this removes 1–3 status-check turns, about **127K–381K** at the audit average, or **296K–888K** in a long session like the observed example |
+| Production Playwright proof and artifact upload | Runs the browser proof and stores the evidence | One avoided result-check turn is again roughly **127K average / 296K long-context** |
+
+Those are estimates based on avoided model re-entries, not intrinsic token prices for Vitest, Vercel or Playwright. The important change is that successful post-handoff work now requires **zero** model turns.
+
+<ArticleFigure
+  src="/images/blog/local-ci-token-savings/before-after-handoff.svg"
+  alt="Diagram comparing the old and new publication flow. Before CI_HANDOFF, status results return to the coding model and cause more context processing. After CI_HANDOFF, GitHub Actions and the self-hosted Mac runner handle tests, build, Vercel status polling, live-URL checks, Playwright proof and artifact upload with zero successful post-handoff model turns."
+  eyebrow="Before and after"
+  title="Before and after CI_HANDOFF"
+  caption="Before CI_HANDOFF, status results can trigger more model calls. After CI_HANDOFF, the same deterministic work runs in GitHub Actions and on the self-hosted runner. Source: AgentSessions audit since 1 Aug 2026; figure drawn 9 Sep 2026."
+/>
+
+[Download the editable diagram](/downloads/local-ci-token-savings-before-after-handoff.excalidraw)
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;I moved the waiting out of my coding agent and into CI&rdquo; on 2026-09-09. That page now redirects here.</p>
+
+## Idle agents should cost nothing
+
+Always-on agents polled their inboxes and paid for it. Session analytics showed where, and the repair made the idle path use zero provider tokens.
+
+### What the first snapshot showed
+
+The initial collection found 41 OpenClaw sessions containing 347 tool calls and 51 detected failures. OpenClaw reported roughly 3.57 million tokens and $0.67 of provider cost across the stored history. Hermes had 36 sessions and 188 tool calls.
+
+Those totals were not a bill for one incident. They were historical workload evidence. The tool names were more useful than the headline number.
+
+Several poller sessions repeatedly fetched the whole Agent Mail inbox and tried to acknowledge old messages again. One OpenClaw run made 28 acknowledgement calls. Earlier Hermes runs made eight acknowledgements at a time. This happened every five minutes, so a small mistake could repeat 288 times per agent each day.
+
+The session skeletons also explained why the agents were not coordinating:
+
+- A new OpenClaw chat searched for a setup document that did not exist and guessed that the recipient was called `Hermes`. The registered identity was `SilverForge`.
+- Hermes called `fetch_inbox` with the wrong parameter name and supplied the literal string `$(AGENT_MAIL_REGISTRATION_TOKEN)` instead of a token value.
+- Three schema failures tripped Hermes's MCP circuit breaker. The resulting error said the service was unreachable, even though the network path and MCP health check both passed.
+- An older Hermes cron configuration had no model, producing repeated HTTP 400 responses with `No models provided`.
+
+None of those faults were obvious from “container healthy”. They were visible in the shape of the sessions.
+
+### Unread-only was better, but still wasteful
+
+Changing from the full mailbox to unread-only removed the worst repetition. There was still a design flaw: every five-minute tick could wake a model merely to read `{ unread_count: 0 }` and say `NO_ACTION`.
+
+Two agents polling every five minutes means up to 576 checks a day. An empty inbox should not require inference, a system prompt, tool schemas or a model response 576 times.
+
+I changed the idle path for each runtime:
+
+- OpenClaw now runs a normal command job. A Python poller checks Agent Mail directly. If the inbox is empty, it exits. If unread messages exist, it starts one lightweight agent turn with only those messages.
+- Hermes keeps its pre-run script, but the script returns `{"wakeAgent": false}` when there is no unread mail. Hermes records a silent tick without constructing an agent session.
+
+The empty-inbox acceptance checks were concrete. OpenClaw completed in about 0.4 seconds and the container logs contained zero provider requests. Hermes's session count stayed unchanged and its cron output said `agent skipped`. When a message does exist, OpenClaw wakes a dormant processor with only `exec`, minimal thinking and lightweight context. Hermes's processing turn is limited to its terminal helper rather than inheriting the full browser and delegation tool catalogue.
+
+So “token efficient” has a precise meaning here: empty polling consumes zero provider tokens. I am not claiming the whole system has reached some universal optimum. When mail exists, a model still has to interpret it, and complex engineering work can still be expensive. The improvement is that routine absence of work is no longer treated as an AI task.
+
+### What I learned
+
+The expensive mistake was not an exotic model failure. It was treating a periodic check as a reasoning problem.
+
+Agents benefit from the same operating split as ordinary software. Code should handle stable rules, authentication, filtering, deduplication and empty states. Models should handle interpretation, ambiguity and generation. When those responsibilities blur, the system becomes harder to debug and quietly more expensive.
+
+The analytics paid for themselves before I had a dashboard. They showed me the repeated mailbox work, the identity drift, the malformed authentication call and the misleading circuit-breaker error. More importantly, they gave me a way to prove the repair instead of relying on a Telegram conversation that happened to work once.
+
+My next step is to bake the helper and polling scripts into versioned deployment images. They currently live on persistent Coolify volumes, which survives normal redeploys but not a completely fresh-volume rebuild. That is an operational gap, and the analytics report now makes it visible rather than allowing it to become folklore.
+
+For the related Codex measurement work, see [How I Made Codex Subagents Measurable and Recoverable](/blog/cut-ai-agent-costs-tokens-subagents-and-ci#make-subagent-work-measurable).
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;How I Stopped My Cloud Agents Burning Tokens While Checking an Empty Inbox&rdquo; on 2026-08-13. That page now redirects here.</p>
+
+## The telemetry stack behind the numbers
+
+A plain-English tour of the open-source stack that produced the measurements above: what each piece is for, where one request travels, and where the dashboards can quietly mislead you.
+
+### Why you should care, even if you run nothing
+
+If you use AI tools at work, someone — you, a vendor, or an engineer down the hall — is making decisions about cost, speed, and reliability with almost no evidence. The telemetry stack is what turns "it feels slow and expensive" into a number you can argue with. Four practical questions depend on it:
+
+- **Cost control.** Which provider, model, and session burned the tokens, and was the work worth it? Without per-request traces the answer is a guess; with them it is a bill you can audit line by line.
+- **Latency and reliability.** Which provider is slow today, how often do calls fail, and does the retry policy hide the failure or report it?
+- **Provider and model selection.** The same prompt can cost ten times more on one model than another, and the difference is only visible once the usage is counted per call rather than per month.
+- **Agency governance and client proof.** When a client asks "what did this campaign actually cost us in AI time?", the honest answer comes from the same discipline that governs marketing measurement: named sources, reconciled totals, and gaps that stay visible instead of quietly becoming zero.
+
+The same discipline applies to martech data quality and to client work generally. If the numbers cannot be traced back to a raw record, they are marketing, not measurement.
+
+### The pieces, in plain English
+
+**Agents and apps emit signals.** Every coding agent, chat app, or scripted workflow produces events: a request went out, tokens were spent, a tool was called, something failed. In this rig that means Codex (the primary operator and delegator), Claude Code (review and web-facing tasks), Hermes (the work surface) and OMP (fast local execution), plus OpenClaw for broader personal automation. Each has a slightly different personality, but they share one property: alone, their output is noise.
+
+**Local gateways are the single door.** Provider traffic goes through a local gateway (CLIProxyAPI in the current setup, with OpenRouter as the explicit fallback path) rather than straight to each vendor. One door means one place to count what entered, which provider answered, and what it cost. It also means the provider attribution problem is a routing problem with a paper trail, not archaeology across five dashboards.
+
+**The OpenTelemetry Collector is the traffic controller.** Instrumented telemetry — the OTLP signals from agents and apps — flows through the Collector rather than straight to storage; raw session files remain a separate, direct-write path outside it. The collector receives signals in a standard format, batches them, retries on failure, and routes each type where it belongs. The choice that matters here is not "OpenTelemetry" as a brand; it is the decision to have one pipe. When a new agent appears, it plugs into the pipe; when a store is replaced, only the routing changes.
+
+**Prometheus stores metrics.** Metrics are counters and gauges: tokens per hour, requests per provider, cost per day, active workers. They are cheap to store, fast to query, and perfect for "how much, how often" questions. On this rig the coding-agent exporter lands its per-session, per-model, per-provider counters here — the source behind the public token page. Deduplication happens before publication: the exporter and query pipeline resolve provider and session duplicates so the same request counted through two paths does not inflate the total; Prometheus then stores and exposes the resulting labelled series. The live snapshot behind this article held roughly 1,150 distinct session IDs and a retained lifetime total of about 11.6 billion tokens across all providers, queried directly from Prometheus on 30 August 2026.
+
+**Langfuse stores traces.** A trace is one complete story: a single request, which model answered, how many tokens, what it cost, how long it took. Langfuse runs on ClickHouse, a columnar database built for exactly this kind of analytical querying. This is where cost-per-task answers come from, and where the difference between "the model was slow" and "my orchestration made three extra calls" becomes visible.
+
+**Session stores are the raw truth.** The original JSONL and SQLite files that agents write never get deleted or summarised before they are read. Codex sessions live as per-session JSONL rollouts; OpenCode and OMP have their own stores; a cross-provider index lets a question like "which session was that?" be answered without grepping everything. When two dashboards disagree, these files settle the argument. They are also the reason an honest stack can say "I do not know" — because the raw record exists to prove the gap.
+
+**Grafana is the room where it becomes visible.** Metrics from Prometheus and aggregates from Langfuse land as panels on dashboards. There are deliberately two views: a public, privacy-safe summary (totals, provider splits, no session content) and a private, full-detail room. The split is not cosmetic; it is the trust boundary that lets the numbers be public without exposing what was actually said inside a session.
+
+<figure className="not-prose my-10">
+  <img
+    src="/images/editorial/telemetry-reference-architecture.png"
+    alt="Four-band draw.io reference architecture: agent sources on the left flow through the OpenTelemetry Collector to Prometheus, Langfuse on ClickHouse, session stores, and VictoriaMetrics, with Grafana showing public and private views on the right and a supporting-stores strip for Postgres, Redis and MinIO"
+    className="relative left-1/2 block w-[min(94vw,92rem)] max-w-none -translate-x-1/2 rounded-2xl border border-slate-200 bg-white shadow-sm"
+  />
+  <figcaption className="mx-auto mt-3 max-w-3xl text-center text-sm leading-6 text-slate-600 dark:text-slate-400">
+    Four bands, one path: signals leave the agents, the collector routes everything, each store owns one job, and Grafana is where the result becomes visible. <a className="font-medium underline underline-offset-4" href="/downloads/telemetry-reference-architecture.drawio">Download the native draw.io source</a>.
+  </figcaption>
+</figure>
+
+### Where one request's telemetry actually travels
+
+Follow one real turn through the stack:
+
+1. **The agent sends the request.** A turn starts inside Codex, Hermes, or OMP. The request goes to a provider through the local gateway. Nothing has been measured yet beyond the agent's own knowledge that it is about to pay for something.
+2. **The provider answers, and usage arrives with the response.** Token counts, latency, and cost-per-call come back on the same response. The gateway has already recorded which door the request used, so attribution is a lookup, not a guess.
+3. **The collector receives the event.** The agent-side instrumentation sends usage, spans, and logs as OTLP to the OpenTelemetry Collector. It batches, retries, and fans the event out along three separate paths.
+4. **The metric path.** Prometheus counters increment: one more request for this model, so many input and output tokens for this session, one more tool call. This is the path the public token page reads. It is cheap, fast, and deliberately lossy — it knows *how much*, not *what*.
+5. **The trace path.** The same event lands in Langfuse as a trace with the full per-request story: model, tokens, cost, latency, which tools were involved. This is the path that answers "why did this one task cost what it cost".
+6. **The raw-session path.** Independently, the agent has been appending its own record to its session file. This path is not mediated by the collector at all. It is the ground truth: if the metric path dropped an event or the trace path lost a span, the raw file still knows what happened.
+7. **Reconciliation.** The three paths meet in two places. In Grafana, a disagreement between a metric total and a trace total is a query you can run, not a feeling. And when the dashboards disagree with each other, the raw session store is the referee: you open the file, read what actually happened, and fix the pipeline rather than the story.
+
+This sequence is why the stack is trustworthy. Any single path can lie — a dropped event, a mislabelled provider, a counter that was read before the retry landed. The design assumes that and buys safety through redundancy: three independent records of the same request, plus a rule for which one wins when they disagree.
+
+### When the stack quietly lies
+
+Running this stack produced a specific list of ways it can mislead, each one learned by being caught out at least once.
+
+**Cumulative counters look like per-task totals.** Providers expose lifetime counters that only make sense once you subtract the previous value. Reading them as "this task cost X" inflates every number until the subtraction rule is written down and enforced. The fix is boring and non-negotiable: the pipeline, not the reader, owns the subtraction.
+
+**Unknown renders as zero unless you stop it.** A missing metric, a provider that does not report usage, a session that never produced a trace — each of these can quietly appear as a zero on a dashboard, which looks like "free" rather than "unknown". The current pipeline carries an explicit `provider_value_known` flag per provider so the honest state — unknown — stays visible instead of collapsing into a confident zero.
+
+**Duplicate sessions and providers inflate totals.** The same session can arrive through two paths, and the same provider can be known by two names. Without dedup rules, the total grows without any new work happening. The pipeline deduplicates by provider and session before anything is published.
+
+**Retention gaps are silent.** Prometheus keeps weeks, not forever. If nobody exports the history, a question about last quarter becomes unanswerable, and the honest answer is "the record no longer exists", not "it was zero". This is the entire reason VictoriaMetrics exists in the stack.
+
+**Missing traces leave half a story.** A metric says how much; a trace says why. When the trace path drops, the bill still arrives with no explanation attached. Treating a trace gap as a first-class failure — rather than an inconvenience — is what keeps the system diagnosable.
+
+**Local versus production boundaries.** A pipeline that works locally can disagree with production for mundane reasons: a different provider name, a trailing newline in an environment variable, a different time window. The lesson from this site's own reporting stack applies directly: prove the production path, not just the local one.
+
+**Stores disagree with each other.** Prometheus, Langfuse, and the raw sessions are three independent witnesses. When two of them disagree, the instinct is to average them. The correct move is to pick the referee — the raw session — measure the gap, and fix whichever pipeline dropped the event.
+
+### A practical adoption path
+
+If you are starting from nothing, resist the urge to install everything at once. Each step is independently useful:
+
+1. **Start with raw sessions only.** Turn on whatever JSONL or SQLite logging your agent already supports. You can answer a surprising number of questions with `grep` and patience.
+2. **Add one metric store.** Prometheus with a small exporter is enough to see cost shape per day. You do not need Grafana yet to get value; a single query a week is already a discipline upgrade.
+3. **Add the collector.** Once more than one agent exists, OTLP through one collector is what stops the pipeline from becoming spaghetti. This is the step people skip and regret.
+4. **Add traces for the expensive path.** Langfuse (or any trace store) earns its keep the moment you need to explain one expensive request, not all of them.
+5. **Add long-term storage when retention starts hurting.** VictoriaMetrics or an equivalent only becomes necessary when a question about last month matters. It usually does, eventually.
+6. **Add dashboards and a public view last.** Visibility is the reward, not the starting point, and the public/private split is a decision to make deliberately, not by accident.
+
+A beginner can stop after step 2 and already be ahead of most teams. A team should not skip step 3.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;The agent telemetry stack, explained from first principles&rdquo; on 2026-08-30. That page now redirects here.</p>
+
+## Publishing usage without publishing prompts
+
+If you share usage, share the meter and not the conversations.
+
+### The small public version
+
+The public page does not connect to Grafana, Prometheus, Langfuse, Codex, OpenCode, or my Mac.
+
+Instead, a local publisher periodically creates a tiny summary containing only:
+
+- the measurement window and last update time;
+- broad provider token totals and shares;
+- aggregate counts for active, completed, and attention-needed work;
+- one hourly history point, retained for up to 90 days.
+
+Before upload, a strict allowlist discards everything else. The resulting JSON file is stored in Vercel Blob and the public page downloads that file.
+
+### What never leaves the machine
+
+Prompts, responses, reasoning, code, tool contents, credentials, costs, task names, model names, local paths, and task, session, or trace identifiers are not part of the public format.
+
+That is safer than trying to redact a complete private telemetry record after uploading it. The publisher constructs a new, deliberately small object from approved aggregate fields. A privacy test also feeds it fake prompt and identifier data and checks that none survives.
+
+### Why the page says “unknown”
+
+An absent measurement is not the same as zero usage. A desktop client may close before sending its last event. Provider attribution may be unavailable. A session may overlap the requested time range.
+
+The dashboard therefore totals only the providers it measured and labels that figure the **known total**. Missing providers remain “unknown.” This makes the page slightly less tidy and considerably more honest.
+
+### What “live” means here
+
+The local publisher refreshes the public summary every five minutes while the Mac is running. The dashboard marks old readings as delayed or stale, so a sleeping machine does not masquerade as zero activity.
+
+This design keeps the public site cheap and simple. Vercel serves one static page and one small aggregate file. The private observability stack remains private, and the public page remains useful even though it deliberately knows very little.
+
+[See the live numbers](https://tokenmaxxing.rajeevg.com) or [read about the wider Codex and OpenCode architecture](/blog/how-i-ran-qwen-locally-inside-codex#plan-with-one-model-execute-with-another).
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Why I Made My Coding-Agent Token Usage Public&rdquo; on 2026-08-26. That page now redirects here.</p>

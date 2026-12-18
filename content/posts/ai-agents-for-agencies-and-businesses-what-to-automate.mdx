@@ -1,0 +1,414 @@
+---
+title: "AI agents for agencies and businesses: what to automate"
+slug: ai-agents-for-agencies-and-businesses-what-to-automate
+date: 2026-03-22
+updated: 2026-12-18
+description: "What to automate with AI agents in an agency or business: pick one use case, apply a five-question test, keep human gates and ship evidence, with real workflows."
+tags: [ai, agents, agency, operations, automation, business]
+draft: false
+---
+
+<div className="not-prose my-6 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5">
+  <p className="m-0 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">TL;DR</p>
+  <p className="mt-2 mb-0 text-base leading-7">The best things to automate in an agency or business are repetitive, checkable tasks with a cheap failure mode. Start with one use case, apply the five-question test for what deserves an agent, put human gates where mistakes reach a client, and keep proof for every deliverable.</p>
+</div>
+
+- Start with one working use case, not an AI programme.
+- Use the five questions to decide between an agent, a workflow, plain code or a person.
+- Agency work automates well where it is repetitive, checkable and low in failure cost: briefing, taxonomy, QA, evidence packs, reporting, retrieval, handoffs.
+- Keep a human gate wherever a mistake reaches a client, and ship evidence rather than prompts.
+
+<p className="text-sm text-muted-foreground">Updated 18 December 2026. This guide replaces several earlier posts; each old address redirects to the matching section below.</p>
+
+## In this guide
+
+- [Start with one working use case](#start-with-one-working-use-case)
+- [What should be an agent](#what-should-be-an-agent)
+- [Seven workflows for agency operations](#seven-workflows-for-agency-operations)
+- [Proof, not prompts](#proof-not-prompts)
+- [From idea to a live site with an agent](#from-idea-to-a-live-site-with-an-agent)
+- [Is your site ready for agents](#is-your-site-ready-for-agents)
+
+## Start with one working use case
+
+Before workflows and agents: how a traditional business picks the first AI use case worth doing and what clear value looks like.
+
+### The shift that matters
+
+McKinsey has a useful distinction between off-the-shelf adoption and what it calls `Shaper` use cases.
+
+- Off-the-shelf adoption is when a company buys a general tool and uses it as-is.
+- `Shaper` work is when a company connects prompts, data, and systems into a workflow that matters to the business.
+
+I think that distinction explains why so many AI pilots stall.
+
+Buying a tool is easy. Getting it to behave inside quoting, reporting, approvals, client communication, research, or operations is the real job. That is where the value is. It is also where the headaches start.
+
+### What businesses are actually struggling with
+
+The survey data is pretty consistent on this.
+
+RSM's 2025 middle-market survey says `70%` of respondents need outside help to get the most out of their AI solutions. The detailed business and professional services breakdown shows why:
+
+| Challenge | Share |
+| --- | ---: |
+| Data privacy and security concerns | 40% |
+| Data quality concerns | 40% |
+| Difficulty integrating AI into existing workflows | 34% |
+| Intellectual property concerns | 29% |
+| Insufficient internal skills and expertise | 26% |
+| Regulatory or compliance concerns | 26% |
+
+And among firms that felt underprepared, the top reasons were:
+
+| Reason they felt underprepared | Share |
+| --- | ---: |
+| Lack of in-house expertise | 47% |
+| Difficulty identifying the right AI use cases | 42% |
+| Lack of clear AI strategy | 33% |
+| Data quality challenges | 33% |
+| Difficulty selecting the right AI technology | 33% |
+
+That pattern matters.
+
+Businesses are not mainly asking for help with model hype. They are asking for help with:
+
+- choosing the right first use case
+- connecting AI into real workflows
+- improving trust in the underlying data
+- reducing privacy and compliance risk
+- proving that the investment is worth continuing
+
+### A better ladder for traditional businesses
+
+<div className="grid gap-4 md:grid-cols-2">
+  <div className="rounded-xl border p-5">
+    <h3 className="mt-0 text-lg font-semibold">1. AI Workflow Review</h3>
+    <p className="mt-2 text-sm text-muted-foreground">Find the best first use case and the main blockers.</p>
+    <p className="mt-4">Review the current tools, the messy handoffs, the obvious risks, and the fastest route to one useful result.</p>
+  </div>
+  <div className="rounded-xl border p-5">
+    <h3 className="mt-0 text-lg font-semibold">2. First Working AI Use Case</h3>
+    <p className="mt-2 text-sm text-muted-foreground">Make one important workflow actually work.</p>
+    <p className="mt-4">Build one real AI-assisted workflow in quoting, reporting, client follow-up, knowledge lookup, or admin.</p>
+  </div>
+  <div className="rounded-xl border p-5">
+    <h3 className="mt-0 text-lg font-semibold">3. Make AI Part of the Business</h3>
+    <p className="mt-2 text-sm text-muted-foreground">Turn the first win into a normal way of working.</p>
+    <p className="mt-4">Add documentation, ownership, safeguards, and rollout steps so the pilot stops feeling fragile.</p>
+  </div>
+  <div className="rounded-xl border p-5">
+    <h3 className="mt-0 text-lg font-semibold">4. Ongoing AI Support</h3>
+    <p className="mt-2 text-sm text-muted-foreground">Keep improving what works.</p>
+    <p className="mt-4">Refine the workflow, review how it is being used, tighten the guardrails, and add the next worthwhile use case.</p>
+  </div>
+</div>
+
+### What "one working use case" looks like in practice
+
+I hold myself to the same standard I describe here. The proof pages on this site are the working results of the approach above, not slideware:
+
+- [The multi-agent journey](/blog/run-a-team-of-ai-agents-from-your-mac-and-phone#what-survived-contact-with-reality) — what survived when I ran a delegated multi-agent workflow on real work for months
+- [The projects behind this portfolio](/blog/the-projects-behind-this-portfolio) — the shipped systems and the decisions behind them
+- [Solutions](/solutions) — the hubs this site is organised around, each anchored to a real workflow result
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;'From AI Pilots to Clear Business Value: Where to Start'&rdquo; on 2026-03-22. That page now redirects here.</p>
+
+## What should be an agent
+
+A five-question rule that decides whether a task deserves an agent, a workflow, plain code or a human decision.
+
+### The five questions
+
+**1. Is the input ambiguous?** Ambiguity is the property that justifies a language model at all. If the input varies in ways rules cannot enumerate — a messy client brief, a half-finished repo state, a call transcript that meanders — judgment is required, and judgment is the agent's home turf. If the input is a fixed schema, skip to question two, because no amount of model cleverness will beat a function that validates and transforms it. The subtlety worth naming: ambiguity is a property of the *task*, not the tool. A brief that arrives "roughly like the last one" with two fields changing is not ambiguous — it is templated, and templated work wants a workflow.
+
+**2. Does the work repeat?** Same input, same output, every time. Repetition is where agents actively hurt: the same prompt produces slightly different results on each run, so a deterministic job handed to an agent buys variance you did not want and pays for it in tokens. **Directional.** On this rig, routine canary work — an edit, a test run, a report — resolved correctly through the cheap workhorse path without a single frontier-model call, while the deliberately architectural canary earned its escalation. The lesson is not that cheap models should do everything; it is that the *shape* of the task, not the label on the ticket, decides the route.
+
+**3. What does failure cost?** A draft nobody ships is cheap failure. A payment processed twice is expensive failure. Cheap failure tolerates nondeterminism, because the worst case is a wasted run. Expensive failure needs deterministic paths, retries with backoff, and a human gate before anything touches money, publishing, or anything client-facing. The cost asymmetry is the useful part: the agent that saves twenty minutes on a draft cannot justify itself if a single bad publish costs a client relationship.
+
+**4. Is it real work?** Some "agent projects" are actually one exploration that would have been answered faster by a person opening the file and thinking for ten minutes. This question is the cheapest and the most often skipped. If a task has no repetition, no ambiguity that survives a conversation, and no failure cost that matters, the correct tool is a human doing it once by hand — not a build. **Directional.** The multi-agent journey on this rig deleted several bookkeeping lanes precisely because they automated work nobody needed done twice.
+
+**5. Who must audit it?** If a decision needs to be traceable after the fact — compliance, billing, anything a client disputes — the answer is either normal code or a fully logged agent with provenance attached. An unlogged agent is a person operating from memory, and memory does not survive a dispute. This rig's own rule is stricter than the industry default: the escalation that promotes a task to a frontier model must state its reason, so the trail shows *why* the expensive path fired, not just that it did.
+
+### The hybrid pattern that usually wins
+
+Most real work is not "agent or code" but a script with an agent at the edges: the deterministic 90% that repeats, the agent handling the 10% that needs judgment, with the handoff explicit and logged. The rig's own routing layer is a working instance: cheap workhorse for routine work, frontier escalation only when the questions above say the judgment is real, every call carrying a trace in Langfuse and a reason recorded alongside it.
+
+The hybrid fails in a specific and reproducible way when the handoff is implicit. **Directional.** On this rig, the multi-agent experiment that added oversight layers between request and work spent more on coordination than on the work itself — the per-call traces showed oversight layers re-reading context, re-billing the same tokens, and adding latency without catching errors that were actually happening. The current system removed those lanes on evidence, not opinion, and the removal is the transferable lesson: a hybrid without an explicit, logged handoff is just an agent with extra steps.
+
+### Failure modes and where an agent is the wrong answer
+
+The rule catches the common mistakes before they are built, but the failures worth naming are the ones that survive past the decision:
+
+- **Agent for templated work.** The same prompt, the same fields, every run. The variance buys nothing, the tokens cost real money, and the output is no better than the function you did not write. The failure is silent: the run completes, the output looks plausible, and nobody notices the agent was the wrong tool.
+- **Workflow for exploratory work.** The workflow hard-codes last month's shape of a problem that has already changed. The failure is visible but misread as "the workflow is broken", when the honest answer is that the work was never repetitive.
+- **Agent where failure is expensive.** The publish path, the payment path, anything client-facing. One bad run can cost more than every saved minute, and the audit trail cannot reconstruct *why* the agent chose what it chose.
+- **Agent where nobody audits.** The agent writes to a system with no trace, so a dispute three weeks later has nothing to point at. The fix is provenance or plain code, not better prompts.
+
+Each failure mode maps to a question the rule asks, which is the useful property: the questions are not abstract, they are the specific things that go wrong when the decision is made by enthusiasm instead.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;What should be an agent — and what should be normal code?&rdquo; on 2026-08-29. That page now redirects here.</p>
+
+## Seven workflows for agency operations
+
+Seven workflows I have run inside real agency operations, with the human gates and the failures.
+
+### Why the thesis holds
+
+Agency operations has a specific shape of work: many small, repeated judgments across parallel clients, each individually too small to warrant a process and collectively large enough to eat a week. Traditional automation struggles here because the inputs are messy — a recorded call, a stale deck, a Slack thread that contains the real requirement. Classical automation needs enumerated inputs; agencies mostly have unenumerated ones.
+
+That is exactly where agentic systems change the economics. They turn ambiguous input into structured output with a checkable trail: a brief becomes a scoped document, a taxonomy change becomes a diff, a QA run becomes a recorded journey. The value is not "AI did the work." The value is that the output is now reviewable at the speed a person can read it, rather than produced at the speed a person can type it. Deterministic automation then takes over on the structured side — it checks, records, and formats without needing judgment at all.
+
+What does not follow is that judgment automates. A client-facing number, a discrepancy between two measurement systems, a scope decision that commits a team for a quarter: these stay human not because machines fail at them but because accountability is the product. An agency sells, in part, a person who will stand behind a recommendation. The workflows below are designed around that fact rather than in spite of it.
+
+### The seven workflows
+
+**1. Briefing and scoping.** Messy calls and decks become structured briefs with explicit open questions. An agent reads the transcript, extracts the requirement, and produces a document a human can approve or challenge in minutes. What it replaced: the "we'll figure it out during the build" meeting, and the week of silence after it.
+
+**2. Taxonomy and tagging governance.** One event contract — names, properties, owners, consent model — maintained across markets. AI drafts changes as diffs against the contract; humans approve the diff. What it replaced: spreadsheet archaeology and Slack archaeology as the maintenance mechanism.
+
+**3. QA of tags and pixels.** Automated browser journeys exercise real consent flows and record what actually fires, compared against the contract rather than against the tag manager's UI. What it replaced: spot checks that missed consent-blocked tags for weeks at a time.
+
+**4. Evidence packs.** Every QA run produces the same auditable artifact set — journey, diff, screenshots — per release, generated rather than hand-assembled. What it replaced: per-market improvisation and screenshots-as-truth.
+
+**5. Reporting reconciliation.** Platform-reported conversions versus backend truth, with the gap measured, explained, and filed rather than argued about. What it replaced: trusting the platform number by default and discovering the gap in a client meeting.
+
+**6. Knowledge retrieval.** Answers to "how did we do this before?" arrive with citations to the repo of past work rather than with confident guesses. What it replaced: the tribal memory of whoever happened to be in the room two years ago.
+
+**7. Status and handoffs.** A project's state — what shipped, what is open, who owes what — is a generated artifact, not a memory. What it replaced: the Friday status update that quietly omitted the risky item.
+
+A worked sequence, anonymised: a mid-size martech agency inherited three client accounts with three inconsistent GA4 conventions and no shared contract. Week one, the existing property vocabulary was extracted into a single contract document — events, parameters, consent posture, named owner per property. Week two, an agent was pointed at the contract and produced proposed tag changes per property as reviewable diffs; a human approved each one. Week three, browser-real QA ran each consent path and produced evidence packs; two consent-blocked tags that had been silently under-counting surfaced in the process. Week four, reporting was rebuilt on reconciled platform-plus-backend numbers, with the measured gap documented per client. The total elapsed time was roughly six weeks for what had been quoted as a quarter of consultant time — and, more importantly, the estate was left in a state where the next change takes hours rather than weeks.
+
+### Where the machine must stop
+
+The three gates in the figure are not decorative:
+
+**Scope approval.** The gate between a brief and real work. An agent can draft a scope; it cannot decide that a client's request is the wrong request, or that a two-week build is worth a quarter of a relationship. This is a commercial judgment with an internal consistency check at best.
+
+**Discrepancy judgement.** When platform and backend disagree, the machine can measure the gap precisely. Which gap matters, which explanation the client needs, and whether the honest answer is "we do not know yet" — these are judgment calls, and automating them produces confident reports from uncertain foundations.
+
+**Client sign-off.** Anything client-facing keeps a human name on it. This is not sentiment; it is the design. A pipeline that "signs off" removes exactly the accountability an agency is paid to provide.
+
+Inside the gates, the machine path is real: tags built and versioned, journeys run and recorded, evidence packaged, statuses compiled. The loop's dashed return matters as much as the forward path — QA failures and reconciliation gaps route back to the contract, not to a workaround. That single routing decision is what separates a governed operation from an accumulating one.
+
+### Failures observed
+
+Three failure modes recur, and the figure marks each:
+
+- **The tidy answer.** An agent produces a clean, structured output for input that was never actually coherent. It reads as competence and is actually plausible fiction. The gate is not paranoia — it is the only reliable filter.
+- **The skipped QA.** Because the tag "looked fine" in the tag manager, the browser journey gets deferred. The under-counting then surfaces in a client meeting months later. QA is the stage that pays for itself precisely when it is least convenient to run.
+- **The screenshot ritual.** Evidence packs degrade into screenshots collected after the fact, proving what the pipeline was supposed to prove automatically. The artifact survives; the verification does not.
+
+Each failure has the same shape: the machine is asked to perform a stage that was actually a judgment in disguise. The fix is not better prompting. It is moving the judgment back into a gate and letting the machine do only what is checkable.
+
+### Governance that is honest instead of ceremonial
+
+Governance in agency operations usually means a PDF nobody opens twice. The workflows here make governance a byproduct rather than a document: the contract is versioned, the diffs are reviewable, the QA journeys are recorded, the evidence packs are generated, and the reconciliation gap is measured rather than asserted. Review becomes a diff review, same as code. Nobody has to trust an unverifiable claim that "the tags are set up right" — they can read the run.
+
+The human gates are part of the governance, not an exception to it. Scope approval, discrepancy judgement, and client sign-off are recorded decisions with a name attached, not vibes. When something goes wrong later, the question "who decided this?" has an answer.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;AI for agency operations: seven workflows that are already useful&rdquo; on 2026-08-29. That page now redirects here.</p>
+
+## Proof, not prompts
+
+A delivery standard for AI-assisted work: raw evidence, provenance and review gates, walked through one build.
+
+### What an evidence pack contains
+
+Every substantial deliverable I ship now carries five layers. None of them is exotic, and each one answers a question that "the agent said it worked" cannot.
+
+**Raw evidence.** The unedited capture of the run: a full-page screenshot at each breakpoint, the browser console log, the network request list, the exact command output. The point is that raw evidence is never summarised. A summary can be wrong in ways the underlying capture cannot hide. When a previous release claimed the dashboard was correct, the console log was the artefact that could prove or disprove it — the narrative could not be argued with the log.
+
+**Provenance.** Every claim gets a source, a timestamp, and a runner. "According to the GA4 export from Tuesday, queried with the service-account key from environment X" is checkable. "The analytics look fine" is rhetoric. Provenance is what makes the difference between an opinion and an audit trail.
+
+**Editable deliverable.** The artefact itself — a page, a spreadsheet, a document — stays in a format a reviewer can change without breaking the trail. For diagrams that means an editable source file; for text, a tracked change; for a dashboard, a query someone else can re-run. If the only way to review the work is to redo the work, the work was not reviewable.
+
+**Uncertainty statement.** What is not proven, what was not tested, and what would change the answer. "I verified this against the local build, not the production deployment" is a useful sentence. It tells the reader where the trust boundary is.
+
+**Review gate.** Someone or something else reads the pack and the deliverable and either accepts, rejects, or asks a question. The gate is the moment the work stops being the author's private belief and becomes something the team can rely on.
+
+<figure className="not-prose my-10">
+  <div className="relative left-1/2 w-[min(96vw,86rem)] -translate-x-1/2 overflow-x-auto rounded-2xl border border-stone-200 bg-[#fbfaf5] shadow-sm dark:border-stone-700">
+    <img
+      src="/images/blog/proof-not-prompts/reporting-walkthrough.svg"
+      alt="Flow diagram of the worked example: a claim branches into live GA4 evidence and empty BigQuery evidence, both feeding a reconciliation policy that discloses its fallback; a dashed path shows the production newline failure that only the raw capture layer caught, closing at an independent review gate that re-proved the fix on the production URL"
+      className="block min-w-[820px] w-full max-w-none sm:min-w-0"
+    />
+  </div>
+  <figcaption className="mx-auto mt-3 max-w-3xl text-center text-sm leading-6 text-slate-600 dark:text-slate-400">
+    How the claim actually moved from belief to proof, including the failure the reconciliation policy alone could not prevent. <a className="font-medium underline underline-offset-4" href="/downloads/proof-not-prompts-reporting-walkthrough.excalidraw">Download the editable Excalidraw source</a>.
+  </figcaption>
+</figure>
+
+The five layers are cheap to produce when they are collected during the run, and nearly impossible to reconstruct afterwards. That asymmetry — minutes now, or a lost afternoon later — is the main argument for making evidence collection part of the work, not a step after it.
+
+### From claim to verified deliverable: a real walk-through
+
+This site publishes its own acceptance records under an `output/acceptance` directory in the repository. They are the raw-evidence layer for most articles on the site, including this one. One of them — a reporting reconciliation run from March 2026 — is the clearest worked example of the standard in action, because it ends with a disagreement the pack had to resolve rather than hide.
+
+The task looked simple: a public analytics dashboard for a hackathon voting project should show real traffic. GA4 — the measurement platform — had live events. A BigQuery warehouse, fed by the same property, was supposed to mirror them into a modeled dataset the dashboard could read cheaply. The claim on the table was "the dashboard shows correct data."
+
+The first pass of the dashboard read the modeled BigQuery dataset. The build passed. The page rendered. If someone had stopped at "it works", it would have shipped looking exactly like the evidence the workflow was supposed to prevent.
+
+Then the pack disagreed with itself. Reading the raw evidence layer by layer:
+
+- **Raw GA4 capture.** The direct GA4 query, run on the real production property with the exact host filter the site uses, returned real events — page views, vote submissions, judge activity, hundreds of events across the live window. The traffic existed.
+- **Raw BigQuery capture.** The same pack queried the modeled dataset directly: every table returned zero rows. The raw GA4 export table in the warehouse had also not landed.
+- **The gap.** Both sources were supposed to be describing the same traffic. One had data; the other did not. The claim "the dashboard shows correct data" was unfalsifiable until this gap was named.
+
+That gap is where the pack stops being paperwork. Two plausible endings existed: pick a winner (GA4 is obviously right, BigQuery must be wrong), or reconcile — measure the gap, explain it, and make the deliverable state which source is driving the numbers. The second ending is the one that survives a client's question.
+
+The reconciliation chose to make the split *visible* rather than resolving it silently. The dashboard now reads modeled BigQuery rows when they exist, and falls back to a GA4-derived dataset when the warehouse is empty — and says so on the page. The reconciliation note in the acceptance record names all three runtime states: warehouse live, warehouse empty with GA4 fallback, warehouse unreachable. No state is silent.
+
+And there was a second, sharper catch. The first production deployment still showed zeroes on the GA4 route despite the local evidence passing. The root cause lived in the environment: the production values for the GA4 hostname and stream ID carried trailing newlines — `"vote.rajeevg.com\n"` — and the exact-match hostname filter therefore missed every row. Locally correct, production wrong, and only the production-layer raw capture exposed it. The fix was normalising environment values in code, then re-proving on the deployed URL, not assuming the local pass carried over.
+
+The final pack recorded lint and build results, six passing end-to-end tests locally, the same six against the production URL, the named root cause, and the deployment URLs where each fix landed. A reviewer reading that pack can re-run any line. That is the deliverable — not the dashboard, but the pack plus the dashboard.
+
+### Honest limitations
+
+This standard costs time, and it does not solve everything it touches.
+
+**Evidence collection is still manual discipline.** Nothing in my current stack forces a pack to exist. If I am rushed, the temptation is to capture fewer layers, and a thinner pack degrades exactly where the next failure will land. Automating the capture would help; I have not done it yet.
+
+**Reconciliation needs domain context.** Knowing that an empty BigQuery table means "export has not run" and not "GA4 is broken" required understanding how the pipeline works. The pack structures the disagreement; it does not interpret it for you. An AI agent can produce the raw captures, but the interpretation gate is still a human judgment.
+
+**Evidence can be complete and still miss the question.** The pack proved the dashboard's data pipeline. It did not prove users found the dashboard useful, or that the reconciliation note itself was readable at mobile width. Different claim, different pack.
+
+**Cost scales with surface area.** A one-page static site is cheap to prove end to end. A multi-tenant product with auth flows, third-party integrations, and stateful backends is not. The standard stays the same; the effort budget does not. Pick the surfaces where a wrong claim costs the most, and prove those hardest.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;Proof, not prompts&rdquo; on 2026-08-29. That page now redirects here.</p>
+
+## From idea to a live site with an agent
+
+If you have an idea and a coding agent but no infrastructure experience, this is the plain-English route to a live website.
+
+### The jargon, in the order you meet it
+
+- A **domain** is the human-readable name people type into a browser (`yourname.com`). A **registrar** is where you buy and renew it — Cloudflare, Namecheap, Hover and many others sell domains.
+- **DNS** is the internet's address book. **Nameservers** identify the service that is authoritative for your domain's DNS. **DNS records** are the entries held by that service — for example, an `A` record pointing to an IP address or a `CNAME` record pointing one hostname at another.
+- **Hosting** is the service that makes your site available on the internet. It might run your code on managed infrastructure such as Vercel, on a server such as Hetzner managed through Coolify, or on a runtime such as Cloudflare Workers.
+- **Deployment** is the act of sending your built site to that hosting. A **build** is the step that turns your source files into what a browser reads. A **production environment** is what the public sees; a **preview environment** is a temporary copy the agent can deploy to first so you can check it looks right before it goes live.
+- **SSL/TLS** is the technology behind the padlock in the browser. It encrypts traffic between the visitor and your hosting. Many managed hosts provision the certificate automatically after the custom domain is configured correctly.
+- A **custom domain** is your domain pointed at the hosting you chose, instead of at a generic `yoursite.vercel.app` or `yoursite.pages.dev` URL.
+
+That is the mental model. The rest of this article is the setup sequence, the security cautions, and the checklist that makes it repeatable.
+
+### Why "agent-friendly" matters more than which vendor you pick
+
+The choice of hosting matters less than whether you (or your agent) can actually use it. The test is concrete:
+
+1. Can you create a scoped authentication token from the vendor's dashboard or CLI?
+2. Does the vendor document a CLI, an MCP server, or an API that the agent can call?
+3. Can the agent inspect deployment status, logs and a rollback path afterwards?
+
+If the answer to all three is yes, your agent can deploy, update, check logs and roll back. If the answer is no, you will end up doing the work by hand no matter how good the agent is.
+
+Three examples from my own stack illustrate the range:
+
+- **Vercel** is where this site is deployed. It has a CLI (`vercel`), a documented REST API, and a hosted MCP server at `mcp.vercel.com`. The agent can deploy a preview, inspect logs and promote to production from a terminal.
+- **Cloudflare** is another deployment and DNS surface I use. Its `wrangler` CLI deploys Workers and Pages, its API is documented, and it runs managed MCP servers for its own products. Its DNS service can hold the records that point a domain at Cloudflare or at another host.
+- **Hetzner** provides the server; **Coolify** provides the deployment layer on top of it. Coolify has a documented API, a CLI, and community MCP servers built on top of that API, so the agent can restart a container or check health without SSH-ing in manually.
+
+None of these is a recommendation over the others. Netlify, Railway, Render, Fly.io, DigitalOcean and many other providers expose some combination of CLI, API, Git integration and deployment logs. They are different shapes of the same answer: give the agent a safe control surface and the work becomes automatable.
+
+### Security cautions you should not skip
+
+#### Never commit tokens
+
+The most common mistake is putting a token in a file the agent edits and then committing it. Git history is forever. Even if you delete the token from the current file, it remains in the commit history.
+
+Prevention: store tokens in environment variables or a secret manager. The agent should never see the raw token value in a file it can edit.
+
+#### Scope tokens narrowly
+
+A token that can do everything is a bigger problem than a token limited to one project and the actions the agent needs. If the token leaks, the damage is limited to what the token can reach. Prefer project-scoped deployment access over full account administration whenever the vendor offers it.
+
+#### Rotate if in doubt
+
+If a token was accidentally committed, logged in plain text, or shared in a screenshot, rotate it immediately. Most vendors make this a one-click action.
+
+#### Preview before production
+
+The preview environment is your safety net. The agent should never deploy straight to production on a first run of a new change. Deploy to preview, check it, then promote.
+
+### A checklist the reader can follow
+
+Before your first deployment:
+
+- [ ] Domain purchased from a registrar
+- [ ] Hosting provider chosen and account created
+- [ ] Authentication token created with the narrowest useful scope
+- [ ] Credential stored in a secret store or environment variable, not in code
+- [ ] Agent connected to the vendor via CLI, MCP or API
+- [ ] DNS record added pointing the domain at the hosting
+- [ ] Local build tested and passing
+
+For each deployment after that:
+
+- [ ] Change built and tested locally first
+- [ ] Deployed to preview, not straight to production
+- [ ] Preview URL opened and checked in a browser
+- [ ] Deployment logs read for errors
+- [ ] Promoted to production only after preview passes
+- [ ] Previous deployment noted as the rollback target
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;From idea to live website: the agent-friendly shipping guide&rdquo; on 2026-09-02. That page now redirects here.</p>
+
+## Is your site ready for agents
+
+An agent-readiness audit of this site, what the score means and a checklist for marketers and content teams.
+
+### What I changed
+
+The production work focused on making the site easier to read, identify, and recover from when an agent fetches it.
+
+The site now selects Markdown responses through the HTTP `Accept` header. In plain English, a client can ask for a machine-friendly representation rather than receiving only the normal webpage response. I also added a real 404 status and a short Markdown recovery response, so a requesting agent gets a truthful failure and useful guidance instead of an ambiguous success page.
+
+The homepage now includes meaningful server-rendered content and heading markup in its raw HTML. That means the important copy is present in the document returned by the server, rather than depending entirely on JavaScript running in a browser. I added Person JSON-LD, a structured data format that identifies the person represented by the site, and added or improved [`/llms.txt`](/llms.txt), [`/developers`](/developers), [`/contact`](/contact), and sitemap coverage.
+
+I wrote tests for content negotiation, status codes, raw HTML, machine-readable files, and structured data. Tests do not make a site agent-ready on their own, but they make these promises easier to keep while the site changes.
+
+The refreshed report no longer lists the earlier Markdown negotiation, 404, JSON-LD, contact, and agent-instruction problems. That is a concrete improvement. It is also the limit of what the audit proves.
+
+### Visibility and operability are different jobs
+
+#### Visibility is the current job
+
+For a content site, agent readiness starts with visibility. Visibility means an agent can fetch the page, extract its content, identify who published it, find related pages, recover from a missing URL, and cite a stable source.
+
+Server-rendered copy, headings, metadata, structured identity, sitemaps, Markdown, internal links, and consistent naming all support that job. They help an agent answer basic questions: What is this page? Who wrote it? Which page should I read next? Is this URL real?
+
+The machine-readable entry point at [`/llms.txt`](/llms.txt) is part of that visibility layer. It gives an agent a concise route into the site's content without pretending to be a product API.
+
+#### Operability is optional
+
+Operability is a different job. It means an agent can call a product through a defined interface. OpenAPI describes an HTTP API in a machine-readable format. Structured errors explain failures. A command-line tool lets an agent run product actions. Function calling gives those actions a model-compatible contract.
+
+<figure className="not-prose my-10">
+  <a href="/images/blog/agent-readiness-75/visibility-vs-operability.svg" target="_blank" rel="noreferrer">
+    <img src="/images/blog/agent-readiness-75/visibility-vs-operability.svg" alt="Diagram showing visibility as the path for every content site and operability as a separate path only when a real public callable product exists" className="w-full rounded-[24px] border border-slate-200 bg-white shadow-[0_24px_60px_-38px_rgba(15,23,42,0.5)] dark:border-slate-700" />
+  </a>
+  <figcaption className="mt-3 text-sm leading-6 text-muted-foreground">
+    Every content site needs the visibility path. The operability path only makes sense when there is a real product for an agent to call. <a href="/images/blog/agent-readiness-75/visibility-vs-operability.drawio" download>Download the editable draw.io source</a>.
+  </figcaption>
+</figure>
+
+### A practical checklist for marketers and content teams
+
+If you run a marketing site, portfolio, or editorial publication, I would check these items before adding an API just for an audit:
+
+- Request the important pages as raw HTML and confirm the primary copy and heading hierarchy are present without JavaScript.
+- Return real HTTP status codes, especially for missing pages, and keep the recovery response short enough for a machine to use.
+- Publish stable metadata and structured identity so the site, author, organization, and content type are clear.
+- Provide a sitemap, useful internal links, contact information, and a plain-language machine-readable entry point such as `/llms.txt` where it fits the site.
+- Use one public name across page titles, author metadata, About copy, LinkedIn, GitHub, and other profiles.
+- Check how the brand appears in external search results. Code changes cannot guarantee a ranking change; indexing and profile consistency take time.
+- Add a visible homepage link labelled “Developer resources” if technical collaborators need it. Do not call it API documentation when no API exists.
+
+The list is deliberately less exciting than launching a new interface. It is also more likely to help the people and systems that actually visit a content site.
+
+<p className="text-sm text-muted-foreground">Originally published as &ldquo;What a 75/100 Agent-Readiness Score Means for rajeevg.com&rdquo; on 2026-08-24. That page now redirects here.</p>
+
+## Where to go next
+
+If your work is paid media and measurement, the practical lessons continue at [Paid Media Decoded](https://paidmediadecoded.com/): short lessons on how ad platforms and measurement actually work. If you want to talk through what to automate in your own team, [get in touch](/contact).
