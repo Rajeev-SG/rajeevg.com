@@ -63,7 +63,7 @@ async function main(): Promise<void> {
   } catch (err) {
     console.error(`arena: fetch failed (${err instanceof Error ? err.message : String(err)}); carrying forward last published scores`);
     const previous = useDurable ? base : await getDurableAaSnapshot();
-    if (previous && previous.freshness.arenaStatus !== "pending") {
+    if (previous && (previous.freshness.arenaStatus === "ok" || previous.freshness.arenaStatus === "stale")) {
       const prevById = new Map(previous.models.map((m) => [m.canonicalId, m.arena]));
       models = base.models.map((m) => ({ ...m, arena: prevById.get(m.canonicalId) ?? m.arena }));
       freshness = {

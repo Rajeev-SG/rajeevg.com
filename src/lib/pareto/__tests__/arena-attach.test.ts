@@ -55,7 +55,19 @@ describe("attachArenaToModels", () => {
     expect(out.matchedModels).toBe(0);
   });
 
-  it("leaves models without Arena rows untouched", () => {
+  it("drops stale Arena scores for models absent from this run", () => {
+    const stale = models.map((m) => (m.canonicalId === "o-gpt-6-astra" ? { ...m, arena: { ...m.arena, webdev: { rating: 1, ratingLower: 1, ratingUpper: 1, voteCount: 1, rank: 1, category: "overall", publishedAt: "2026-01-01" } } } : m));
+    const out = attachArenaToModels(stale, snap([bt("Claude Opus 5.5", 1800)]));
+    expect(out.models.find((m) => m.canonicalId === "o-gpt-6-astra")?.arena.webdev).toBeNull();
+    expect(out.matchedModels).toBe(1);
+  });
+
+  it("does not conflate names that differ only by a plus sign", () => {
+    const out = attachArenaToModels([model("c-a", "Command A")], snap([bt("Command A+", 1500)]));
+    expect(out.matchedModels).toBe(0);
+  });
+
+  it("leaves models without Arena rows empty", () => {
     const out = attachArenaToModels(models, snap([bt("Claude Opus 5.5", 1800)]));
     expect(out.models.find((m) => m.canonicalId === "o-gpt-6-astra")?.arena).toEqual({ overall: null, webdev: null, agent: null });
   });

@@ -213,7 +213,7 @@ const EFFORT_TOKENS = new Set(["low", "medium", "high", "xhigh", "max", "thinkin
 
 /** Lowercase alphanumerics only, so "GPT-6 Astra" and "gpt 6 astra" compare equal. */
 function squash(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+  return value.toLowerCase().replace(/\+/g, "plus").replace(/[^a-z0-9]+/g, "");
 }
 
 /**
@@ -237,7 +237,9 @@ export interface ArenaAttachResult {
 }
 
 /**
- * Attach Arena scores to canonical models that already exist (Arena never adds
+ * Attach Arena scores to canonical models that already exist. Any Arena score
+ * already on the input models is discarded, so the result reflects only the
+ * snapshot passed in. (Arena never adds
  * models: an Arena-only record would have no quality or price on the chart).
  * Matching is exact and deterministic: the checked-in alias list first, then the
  * effort-stripped Arena name against the canonical display name. If a display
@@ -277,13 +279,15 @@ export function attachArenaToModels(models: CanonicalModel[], snapshot: ArenaSna
   const out = models.map((m) => {
     const w = webdev.get(m.canonicalId);
     const a = agent.get(m.canonicalId);
-    if (!w && !a) return m;
+    // Scores come only from this run's Arena rows: a model with no row today ends
+    // up with no Arena score, never an older one labelled as fresh.
+    if (!w && !a) return { ...m, arena: { overall: null, webdev: null, agent: null } };
     if (w?.leaderboard_publish_date) dates.push(w.leaderboard_publish_date);
     if (a?.leaderboard_publish_date) dates.push(a.leaderboard_publish_date);
     return {
       ...m,
       arena: {
-        ...m.arena,
+        overall: null,
         webdev: w
           ? {
               rating: w.rating,
@@ -294,7 +298,7 @@ export function attachArenaToModels(models: CanonicalModel[], snapshot: ArenaSna
               category: w.category,
               publishedAt: w.leaderboard_publish_date,
             }
-          : m.arena.webdev,
+          : null,
         agent: a
           ? {
               score: a.score,
@@ -306,7 +310,7 @@ export function attachArenaToModels(models: CanonicalModel[], snapshot: ArenaSna
               category: a.category,
               publishedAt: a.leaderboard_publish_date,
             }
-          : m.arena.agent,
+          : null,
       },
     };
   });
