@@ -23,12 +23,12 @@ export function TagManagerScript({ gtmId }: { gtmId: string }) {
               f.parentNode.insertBefore(j,f);
             }
             // Keep ~300 KB of Google tags off the critical path: load them once the
-            // page is idle after load, or on the first interaction, whichever is first.
+            // page has loaded (500 ms idle cap), or on the first interaction, whichever is first.
             // Events pushed to dataLayer in the meantime are queued and replayed.
             ['pointerdown','keydown','scroll','touchstart'].forEach(function(t){
               w.addEventListener(t, load, {once:true, passive:true});
             });
-            function idle(){ ('requestIdleCallback' in w) ? w.requestIdleCallback(load,{timeout:2000}) : setTimeout(load,1500); }
+            function idle(){ ('requestIdleCallback' in w) ? w.requestIdleCallback(load,{timeout:500}) : setTimeout(load,500); }
             if(d.readyState==='complete') idle(); else w.addEventListener('load', idle, {once:true});
           })(window,document,'script','dataLayer',${JSON.stringify(gtmId)},${JSON.stringify(GTM_SCRIPT_ORIGIN)});
         `}
