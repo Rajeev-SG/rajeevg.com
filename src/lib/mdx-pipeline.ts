@@ -4,7 +4,10 @@ import rehypePrettyCode from "rehype-pretty-code"
 import rehypeSlug from "rehype-slug"
 import remarkGfm from "remark-gfm"
 
+import { rehypeMermaidCached } from "./mermaid-cache"
+
 export const sharedMarkdownRehypePlugins = [
+  rehypeMermaidCached as never,
   [
     rehypeMermaid as never,
     {
@@ -27,6 +30,7 @@ export const sharedMdxRehypePlugins = [
     rehypeAutolinkHeadings as never,
     { behavior: "wrap", properties: { className: ["heading-anchor"] } },
   ],
+  rehypeMermaidCached as never,
   [
     rehypeMermaid as never,
     {
