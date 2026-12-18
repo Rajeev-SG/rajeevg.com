@@ -27,6 +27,11 @@ export const metadata: Metadata = {
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
+/** Model names come from third-party feeds: stop them closing the script tag. */
+function safeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+}
+
 function money(n: number | null): string {
   if (n === null) return "";
   return n >= 10 ? `$${n.toFixed(0)}` : `$${n.toFixed(2)}`;
@@ -134,8 +139,8 @@ export default async function ParetoFrontierPage() {
       <ParetoDashboard snapshot={effectiveSnapshot} />
 
       <section id="faq" aria-labelledby="faq-heading" className="max-w-3xl space-y-4">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(pageJsonLd) }} />
         <h2 id="faq-heading" className="text-2xl font-semibold tracking-tight">Questions</h2>
         {faq.map((f) => (
           <div key={f.q} className="space-y-1">
