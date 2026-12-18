@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-18T11:25:02.424Z",
+    "fetchedAt": "2026-12-18T19:46:28.696Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-18T11:25:03.779Z",
+  "generatedAt": "2026-12-18T19:46:30.143Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-18T11:25:02.424Z",
+    "aaFetchedAt": "2026-12-18T19:46:28.696Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-18T11:25:03.531Z",
+    "openrouterFetchedAt": "2026-12-18T19:46:29.817Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-18T19:21:42.326Z",
+    "arenaFetchedAt": "2026-12-18T19:46:41.993Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-17"
   },
@@ -57,7 +57,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-fable-5",
@@ -96,13 +96,13 @@
       "releaseDate": "2026-09-01",
       "aa": {
         "slug": "claude-fable-5-1",
-        "intelligenceIndex": 49,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 12.99,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-fable-5.1",
@@ -141,13 +141,13 @@
       "releaseDate": "2026-11-09",
       "aa": {
         "slug": "claude-fable-5-2",
-        "intelligenceIndex": 65,
+        "intelligenceIndex": 62,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 26.54,
+        "costPerTaskUsd": 32.63,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-fable-5.2",
@@ -192,7 +192,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-haiku-4.5",
@@ -214,13 +214,13 @@
       "releaseDate": "2026-10-07",
       "aa": {
         "slug": "claude-haiku-5-5",
-        "intelligenceIndex": 37,
+        "intelligenceIndex": 34,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 1.87,
+        "costPerTaskUsd": 2.28,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-haiku-5.5",
@@ -265,7 +265,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-opus-4.1",
@@ -293,7 +293,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-opus-4.5",
@@ -321,7 +321,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-opus-4.6",
@@ -357,7 +357,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-opus-4.7",
@@ -393,7 +393,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-opus-4.8",
@@ -423,13 +423,13 @@
       "releaseDate": "2026-07-24",
       "aa": {
         "slug": "claude-opus-5",
-        "intelligenceIndex": 44,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 11.82,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-opus-5",
@@ -468,13 +468,13 @@
       "releaseDate": "2026-09-22",
       "aa": {
         "slug": "claude-opus-5-5",
-        "intelligenceIndex": 59,
+        "intelligenceIndex": 55,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 10.04,
+        "costPerTaskUsd": 12.22,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-opus-5.5",
@@ -519,7 +519,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-sonnet-4.5",
@@ -547,7 +547,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-sonnet-4.6",
@@ -583,7 +583,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-sonnet-5",
@@ -622,13 +622,13 @@
       "releaseDate": "2026-09-28",
       "aa": {
         "slug": "claude-sonnet-5-5",
-        "intelligenceIndex": 55,
+        "intelligenceIndex": 52,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 10.02,
+        "costPerTaskUsd": 12.25,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "anthropic/claude-sonnet-5.5",
@@ -701,7 +701,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "cohere/command-a",
@@ -729,7 +729,7 @@
         "costPerTaskUsd": 0,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "cohere/command-a-plus",
@@ -757,7 +757,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v3.1-terminus",
@@ -779,17 +779,17 @@
       "releaseDate": "2026-08-13",
       "aa": {
         "slug": "deepseek-v4-pro-high",
-        "intelligenceIndex": 21,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.85,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro",
-        "inputPricePerMillion": 0.888188,
+        "inputPricePerMillion": 0.8812279999999999,
         "outputPricePerMillion": 1.5082,
         "contextLength": 1048576,
         "createdAtUnix": 1777000679
@@ -807,13 +807,13 @@
       "releaseDate": "2026-12-14",
       "aa": {
         "slug": "deepseek-v4-1-flash",
-        "intelligenceIndex": 41,
+        "intelligenceIndex": 38,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.86,
+        "costPerTaskUsd": 0.97,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4.1-flash",
@@ -835,13 +835,13 @@
       "releaseDate": "2026-10-17",
       "aa": {
         "slug": "deepseek-v4-1-flash-1017",
-        "intelligenceIndex": 32,
+        "intelligenceIndex": 31,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.6,
+        "costPerTaskUsd": 0.69,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4.1-flash-1017",
@@ -863,18 +863,18 @@
       "releaseDate": "2026-12-14",
       "aa": {
         "slug": "deepseek-v4-1-flash-1214-high",
-        "intelligenceIndex": 39,
+        "intelligenceIndex": 36,
         "codingIndex": null,
         "agenticIndex": null,
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4.1-flash-1214",
         "inputPricePerMillion": 0.034,
-        "outputPricePerMillion": 0.5,
+        "outputPricePerMillion": 0.6,
         "contextLength": 1048576,
         "createdAtUnix": 1797250980
       },
@@ -897,7 +897,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v3.2",
@@ -933,7 +933,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-flash-0731",
@@ -963,13 +963,13 @@
       "releaseDate": "2026-08-13",
       "aa": {
         "slug": "deepseek-v4-pro",
-        "intelligenceIndex": 23,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 1.77,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro-0813",
@@ -1005,7 +1005,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-2.5-flash-lite",
@@ -1055,13 +1055,13 @@
       "releaseDate": "2026-03-03",
       "aa": {
         "slug": "gemini-3-1-flash-lite-preview",
-        "intelligenceIndex": 6,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.21,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-3.1-flash-lite-preview",
@@ -1097,7 +1097,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-3.1-pro-preview",
@@ -1142,7 +1142,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-3.5-flash",
@@ -1172,13 +1172,13 @@
       "releaseDate": "2026-07-21",
       "aa": {
         "slug": "gemini-3-5-flash-lite",
-        "intelligenceIndex": 12,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.69,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-3.5-flash-lite",
@@ -1214,7 +1214,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-3.6-flash",
@@ -1250,7 +1250,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-3.7-flash",
@@ -1289,13 +1289,13 @@
       "releaseDate": "2026-09-02",
       "aa": {
         "slug": "gemini-3-8-flash",
-        "intelligenceIndex": 31,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 3.02,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-3.8-flash",
@@ -1334,13 +1334,13 @@
       "releaseDate": "2026-09-30",
       "aa": {
         "slug": "gemini-4-argon",
-        "intelligenceIndex": 51,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 7.06,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-4-argon",
@@ -1379,13 +1379,13 @@
       "releaseDate": "2026-10-28",
       "aa": {
         "slug": "gemini-4-carbon",
-        "intelligenceIndex": 60,
+        "intelligenceIndex": 55,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 7.76,
+        "costPerTaskUsd": 8.8,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-4-carbon",
@@ -1424,13 +1424,13 @@
       "releaseDate": "2026-11-12",
       "aa": {
         "slug": "gemini-4-hydrogen",
-        "intelligenceIndex": 54,
+        "intelligenceIndex": 50,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 3.16,
+        "costPerTaskUsd": 3.61,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-4-hydrogen",
@@ -1469,13 +1469,13 @@
       "releaseDate": "2026-11-18",
       "aa": {
         "slug": "gemini-4-neon",
-        "intelligenceIndex": 62,
+        "intelligenceIndex": 59,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 6.44,
+        "costPerTaskUsd": 7.52,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "google/gemini-4-neon",
@@ -1508,6 +1508,34 @@
       }
     },
     {
+      "canonicalId": "google-gemini-helium",
+      "displayName": "Gemini Helium",
+      "organisation": "Google",
+      "releaseDate": "2026-12-18",
+      "aa": {
+        "slug": "gemini-helium",
+        "intelligenceIndex": 55,
+        "codingIndex": null,
+        "agenticIndex": null,
+        "costPerTaskUsd": 3.8,
+        "throughputTokensPerSecond": null,
+        "latencyTtfbSeconds": null,
+        "intelligenceIndexVersion": 5.1
+      },
+      "openrouter": {
+        "modelId": "google/gemini-helium",
+        "inputPricePerMillion": 1.5,
+        "outputPricePerMillion": 7.5,
+        "contextLength": 1048576,
+        "createdAtUnix": 1797612338
+      },
+      "arena": {
+        "overall": null,
+        "webdev": null,
+        "agent": null
+      }
+    },
+    {
       "canonicalId": "meta-llama-4-maverick",
       "displayName": "Llama 4 Maverick",
       "organisation": "Meta",
@@ -1520,7 +1548,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "meta-llama/llama-4-maverick",
@@ -1548,7 +1576,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "meta-llama/llama-4-scout",
@@ -1570,13 +1598,13 @@
       "releaseDate": "2026-11-09",
       "aa": {
         "slug": "muse-ember",
-        "intelligenceIndex": 36,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.18,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "meta/muse-ember",
@@ -1606,13 +1634,13 @@
       "releaseDate": "2026-12-08",
       "aa": {
         "slug": "muse-ember-1-1",
-        "intelligenceIndex": 41,
+        "intelligenceIndex": 37,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.0773,
+        "costPerTaskUsd": 0.0882,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "meta/muse-ember-1.1",
@@ -1651,18 +1679,18 @@
       "releaseDate": "2026-08-10",
       "aa": {
         "slug": "muse-glimmer",
-        "intelligenceIndex": 6,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.15,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "meta/muse-glimmer-30b",
-        "inputPricePerMillion": 0.13,
-        "outputPricePerMillion": 0.8999999999999999,
+        "inputPricePerMillion": 0.3,
+        "outputPricePerMillion": 1.2,
         "contextLength": 131072,
         "createdAtUnix": 1786302394
       },
@@ -1693,7 +1721,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "meta/muse-spark-1.1",
@@ -1729,7 +1757,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "meta/muse-spark-1.2",
@@ -1768,13 +1796,13 @@
       "releaseDate": "2026-09-02",
       "aa": {
         "slug": "muse-spark-1-3",
-        "intelligenceIndex": 37,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 2.39,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "meta/muse-spark-1.3",
@@ -1813,13 +1841,13 @@
       "releaseDate": "2026-10-15",
       "aa": {
         "slug": "muse-spark-open",
-        "intelligenceIndex": 25,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 1.77,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "meta/muse-spark-open",
@@ -1849,13 +1877,13 @@
       "releaseDate": "2026-10-12",
       "aa": {
         "slug": "muse-wonder",
-        "intelligenceIndex": 44,
+        "intelligenceIndex": 40,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 6.95,
+        "costPerTaskUsd": 7.83,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "meta/muse-wonder",
@@ -1900,7 +1928,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "microsoft/phi-4",
@@ -1922,13 +1950,13 @@
       "releaseDate": "2026-06-01",
       "aa": {
         "slug": "minimax-m3",
-        "intelligenceIndex": 19,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 1.29,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3",
@@ -1973,7 +2001,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "minimax/minimax-m2.5",
@@ -2009,7 +2037,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "minimax/minimax-m2.7",
@@ -2039,18 +2067,18 @@
       "releaseDate": "2026-10-19",
       "aa": {
         "slug": "minimax-m3-1-flash",
-        "intelligenceIndex": 29,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.49,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.075,
+        "outputPricePerMillion": 0.3,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -2084,13 +2112,13 @@
       "releaseDate": "2026-12-03",
       "aa": {
         "slug": "minimax-m4",
-        "intelligenceIndex": 47,
+        "intelligenceIndex": 43,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 1.74,
+        "costPerTaskUsd": 1.91,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "minimax/minimax-m4",
@@ -2202,13 +2230,13 @@
       "releaseDate": "2026-04-29",
       "aa": {
         "slug": "mistral-medium-3-5",
-        "intelligenceIndex": 5,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 1.04,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "mistralai/mistral-medium-3-5",
@@ -2236,7 +2264,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "moonshotai/kimi-k2.5",
@@ -2272,7 +2300,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "moonshotai/kimi-k2.6",
@@ -2308,7 +2336,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "moonshotai/kimi-k2.7-code",
@@ -2344,7 +2372,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "moonshotai/kimi-k3",
@@ -2383,13 +2411,13 @@
       "releaseDate": "2026-10-23",
       "aa": {
         "slug": "kimi-k3-1-pro",
-        "intelligenceIndex": 47,
+        "intelligenceIndex": 43,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 3.68,
+        "costPerTaskUsd": 4.59,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "moonshotai/kimi-k3.1-pro",
@@ -2465,19 +2493,19 @@
       "releaseDate": "2026-08-11",
       "aa": {
         "slug": "nemotron-3-5-lightning",
-        "intelligenceIndex": 6,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.24,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "nvidia/nemotron-3.5-lightning",
-        "inputPricePerMillion": 0.03,
-        "outputPricePerMillion": 0.15,
-        "contextLength": 1048576,
+        "inputPricePerMillion": 0.02,
+        "outputPricePerMillion": 0.096,
+        "contextLength": 262144,
         "createdAtUnix": 1786452751
       },
       "arena": {
@@ -2493,13 +2521,13 @@
       "releaseDate": "2026-10-15",
       "aa": {
         "slug": "nemotron-3-5-super-vl",
-        "intelligenceIndex": 14,
+        "intelligenceIndex": 13,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.51,
+        "costPerTaskUsd": 0.87,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "nvidia/nemotron-3.5-super-vl",
@@ -2527,7 +2555,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-4.1",
@@ -2555,7 +2583,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-4.1-mini",
@@ -2583,7 +2611,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-4.1-nano",
@@ -2611,7 +2639,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-4o",
@@ -2639,7 +2667,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-4o-2024-05-13",
@@ -2667,7 +2695,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-4o-2024-08-06",
@@ -2695,7 +2723,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-4o-mini",
@@ -2723,7 +2751,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5",
@@ -2759,7 +2787,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5-mini",
@@ -2787,7 +2815,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5-nano",
@@ -2815,7 +2843,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.1",
@@ -2851,7 +2879,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.1-codex",
@@ -2887,7 +2915,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.1-codex-mini",
@@ -2923,7 +2951,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.2",
@@ -2959,7 +2987,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.2-codex",
@@ -2995,7 +3023,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.3-codex",
@@ -3023,7 +3051,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.4",
@@ -3059,7 +3087,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.4-mini",
@@ -3095,7 +3123,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.4-nano",
@@ -3123,7 +3151,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.4-pro",
@@ -3151,7 +3179,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.5",
@@ -3179,7 +3207,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.5-pro",
@@ -3201,13 +3229,13 @@
       "releaseDate": "2026-07-09",
       "aa": {
         "slug": "gpt-5-6-luna",
-        "intelligenceIndex": 24,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.34,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.6-luna",
@@ -3263,7 +3291,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.6-sol",
@@ -3322,13 +3350,13 @@
       "releaseDate": "2026-07-09",
       "aa": {
         "slug": "gpt-5-6-terra",
-        "intelligenceIndex": 32,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 3.87,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-5.6-terra",
@@ -3387,13 +3415,13 @@
       "releaseDate": "2026-09-03",
       "aa": {
         "slug": "gpt-6-astra",
-        "intelligenceIndex": 57,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 7.09,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-6-astra",
@@ -3432,13 +3460,13 @@
       "releaseDate": "2026-09-22",
       "aa": {
         "slug": "gpt-6-luna",
-        "intelligenceIndex": 28,
+        "intelligenceIndex": 24,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.2,
+        "costPerTaskUsd": 0.27,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-6-luna",
@@ -3477,13 +3505,13 @@
       "releaseDate": "2026-09-22",
       "aa": {
         "slug": "gpt-6-sol",
-        "intelligenceIndex": 44,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 3.28,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-6-sol",
@@ -3522,13 +3550,13 @@
       "releaseDate": "2026-09-29",
       "aa": {
         "slug": "gpt-6-1-sol",
-        "intelligenceIndex": 55,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 1.46,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-6.1-sol",
@@ -3567,13 +3595,13 @@
       "releaseDate": "2026-10-26",
       "aa": {
         "slug": "gpt-6-1-terra",
-        "intelligenceIndex": 51,
+        "intelligenceIndex": 47,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.96,
+        "costPerTaskUsd": 1.08,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-6.1-terra",
@@ -3612,13 +3640,13 @@
       "releaseDate": "2026-11-17",
       "aa": {
         "slug": "gpt-6-2-astra",
-        "intelligenceIndex": 62,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 4,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-6.2-astra",
@@ -3657,13 +3685,13 @@
       "releaseDate": "2026-11-17",
       "aa": {
         "slug": "gpt-6-2-sol",
-        "intelligenceIndex": 57,
+        "intelligenceIndex": 54,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 1.01,
+        "costPerTaskUsd": 1.14,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-6.2-sol",
@@ -3702,13 +3730,13 @@
       "releaseDate": "2026-12-11",
       "aa": {
         "slug": "gpt-6-3-astra",
-        "intelligenceIndex": 64,
+        "intelligenceIndex": 61,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 6.13,
+        "costPerTaskUsd": 8.06,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-6.3-astra",
@@ -3747,13 +3775,13 @@
       "releaseDate": "2025-08-05",
       "aa": {
         "slug": "gpt-oss-120b",
-        "intelligenceIndex": 4,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.35,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-oss-120b",
@@ -3781,7 +3809,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "openai/gpt-oss-20b",
@@ -3809,7 +3837,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "perplexity/sonar",
@@ -3837,7 +3865,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "perplexity/sonar-pro",
@@ -3865,7 +3893,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "perplexity/sonar-reasoning-pro",
@@ -3893,7 +3921,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3-coder-30b-a3b-instruct",
@@ -3921,7 +3949,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3-coder-next",
@@ -3949,7 +3977,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3-next-80b-a3b-instruct",
@@ -3977,7 +4005,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3-vl-235b-a22b-instruct",
@@ -4005,7 +4033,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3-vl-30b-a3b-instruct",
@@ -4033,7 +4061,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3-vl-8b-instruct",
@@ -4061,7 +4089,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.5-122b-a10b",
@@ -4097,7 +4125,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.5-27b",
@@ -4133,7 +4161,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.5-35b-a3b",
@@ -4169,7 +4197,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.5-397b-a17b",
@@ -4205,12 +4233,12 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.5-9b",
-        "inputPricePerMillion": 0.08499999999999999,
-        "outputPricePerMillion": 0.125,
+        "inputPricePerMillion": 0.043000000000000003,
+        "outputPricePerMillion": 0.063,
         "contextLength": 262144,
         "createdAtUnix": 1773152396
       },
@@ -4233,7 +4261,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.6-27b",
@@ -4261,12 +4289,12 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.6-35b-a3b",
-        "inputPricePerMillion": 0.117,
-        "outputPricePerMillion": 0.878,
+        "inputPricePerMillion": 0.12,
+        "outputPricePerMillion": 0.8999999999999999,
         "contextLength": 262144,
         "createdAtUnix": 1777260255
       },
@@ -4289,7 +4317,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.6-plus",
@@ -4325,7 +4353,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.7-plus",
@@ -4353,7 +4381,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.8-2.4t-a95b",
@@ -4375,13 +4403,13 @@
       "releaseDate": "2026-08-14",
       "aa": {
         "slug": "qwen3-8-27b-medium",
-        "intelligenceIndex": 18,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 2.51,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.8-27b",
@@ -4403,13 +4431,13 @@
       "releaseDate": "2026-12-04",
       "aa": {
         "slug": "qwen4-35b-a3b",
-        "intelligenceIndex": 25,
+        "intelligenceIndex": 24,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.55,
+        "costPerTaskUsd": 0.71,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen4-35b-a3b",
@@ -4448,13 +4476,13 @@
       "releaseDate": "2026-11-16",
       "aa": {
         "slug": "qwen4-max",
-        "intelligenceIndex": 43,
+        "intelligenceIndex": 39,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 3.27,
+        "costPerTaskUsd": 3.72,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen4-max",
@@ -4527,7 +4555,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.7-max",
@@ -4595,13 +4623,13 @@
       "releaseDate": "2026-08-14",
       "aa": {
         "slug": "qwen3-8-27b",
-        "intelligenceIndex": 20,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 3.53,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.8-27b",
@@ -4640,13 +4668,13 @@
       "releaseDate": "2026-08-26",
       "aa": {
         "slug": "qwen3-8-flash-next",
-        "intelligenceIndex": 28,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.57,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "qwen/qwen3.8-flash",
@@ -4679,58 +4707,19 @@
       }
     },
     {
-      "canonicalId": "qwen3.8-max",
-      "displayName": "Qwen3.8 Max",
-      "organisation": "Alibaba",
-      "releaseDate": "2026-09-02",
-      "aa": {
-        "slug": "qwen3-8-max",
-        "intelligenceIndex": 34,
-        "codingIndex": null,
-        "agenticIndex": null,
-        "costPerTaskUsd": 10.03,
-        "throughputTokensPerSecond": null,
-        "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
-      },
-      "openrouter": null,
-      "arena": {
-        "overall": null,
-        "webdev": {
-          "rating": 1670.9026661398018,
-          "ratingLower": 1658.7427901590377,
-          "ratingUpper": 1683.0625421205657,
-          "voteCount": 3311,
-          "rank": 25,
-          "category": "overall",
-          "publishedAt": "2026-12-15"
-        },
-        "agent": {
-          "score": -0.00420061419886297,
-          "scoreLower": -0.014453205181431672,
-          "scoreUpper": 0.006051976783705733,
-          "observationCount": 669178,
-          "sessionCount": 62912,
-          "rank": 39,
-          "category": "overall",
-          "publishedAt": "2026-12-17"
-        }
-      }
-    },
-    {
       "canonicalId": "thinkingmachines-inkling",
       "displayName": "Inkling",
       "organisation": "Thinking Machines",
       "releaseDate": "2026-07-15",
       "aa": {
         "slug": "inkling",
-        "intelligenceIndex": 13,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 1.35,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "thinkingmachines/inkling",
@@ -4814,13 +4803,13 @@
       "releaseDate": "2026-08-06",
       "aa": {
         "slug": "solar-pro4",
-        "intelligenceIndex": 14,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 1.33,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "upstage/solar-pro4",
@@ -4865,7 +4854,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "x-ai/grok-4.20",
@@ -4893,7 +4882,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "x-ai/grok-4.3",
@@ -4914,14 +4903,14 @@
       "organisation": "xAI",
       "releaseDate": "2026-08-12",
       "aa": {
-        "slug": "grok-4-6-xhigh",
-        "intelligenceIndex": 31,
+        "slug": "grok-4-6-medium",
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 6.26,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "x-ai/grok-4.6",
@@ -4943,13 +4932,13 @@
       "releaseDate": "2026-09-21",
       "aa": {
         "slug": "grok-4-7",
-        "intelligenceIndex": 35,
+        "intelligenceIndex": 34,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 12.43,
+        "costPerTaskUsd": 14.89,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "x-ai/grok-4.7",
@@ -4994,7 +4983,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "x-ai/grok-4.3",
@@ -5030,7 +5019,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "x-ai/grok-4.5",
@@ -5066,7 +5055,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "x-ai/grok-4.6",
@@ -5097,13 +5086,13 @@
       "releaseDate": "2026-09-21",
       "aa": {
         "slug": "mimo-v2-6-flash",
-        "intelligenceIndex": 27,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.13,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "xiaomi/mimo-v2.6-flash",
@@ -5142,13 +5131,13 @@
       "releaseDate": "2026-09-21",
       "aa": {
         "slug": "mimo-v2-6-pro",
-        "intelligenceIndex": 30,
+        "intelligenceIndex": 27,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.26,
+        "costPerTaskUsd": 0.32,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "xiaomi/mimo-v2.6-pro",
@@ -5193,7 +5182,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-4.5",
@@ -5221,7 +5210,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-4.5-air",
@@ -5249,7 +5238,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-4.5v",
@@ -5277,7 +5266,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-4.6",
@@ -5313,7 +5302,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-4.6v",
@@ -5341,7 +5330,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-4.7",
@@ -5377,7 +5366,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-4.7-flash",
@@ -5405,7 +5394,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-5",
@@ -5441,7 +5430,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-5-turbo",
@@ -5469,7 +5458,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.1",
@@ -5505,7 +5494,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.2",
@@ -5544,13 +5533,13 @@
       "releaseDate": "2026-08-18",
       "aa": {
         "slug": "glm-5-3",
-        "intelligenceIndex": 32,
+        "intelligenceIndex": null,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 5.01,
+        "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.3",
@@ -5589,13 +5578,13 @@
       "releaseDate": "2026-08-26",
       "aa": {
         "slug": "glm-5-3-flash",
-        "intelligenceIndex": 28,
+        "intelligenceIndex": 26,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.58,
+        "costPerTaskUsd": 0.81,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.3-flash",
@@ -5634,13 +5623,13 @@
       "releaseDate": "2026-12-02",
       "aa": {
         "slug": "glm-5-4",
-        "intelligenceIndex": 42,
+        "intelligenceIndex": 37,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 5.08,
+        "costPerTaskUsd": 6.62,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.4",
@@ -5685,7 +5674,7 @@
         "costPerTaskUsd": null,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5
+        "intelligenceIndexVersion": 5.1
       },
       "openrouter": {
         "modelId": "z-ai/glm-5v-turbo",
