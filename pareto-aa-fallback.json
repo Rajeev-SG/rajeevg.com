@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-18T19:46:28.696Z",
+    "fetchedAt": "2026-12-18T21:11:43.623Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-18T19:46:30.143Z",
+  "generatedAt": "2026-12-18T21:11:45.163Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-18T19:46:28.696Z",
+    "aaFetchedAt": "2026-12-18T21:11:43.623Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-18T19:46:29.817Z",
+    "openrouterFetchedAt": "2026-12-18T21:11:44.899Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-18T19:46:41.993Z",
+    "arenaFetchedAt": "2026-12-18T21:11:56.768Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-17"
   },
@@ -866,7 +866,7 @@
         "intelligenceIndex": 36,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": null,
+        "costPerTaskUsd": 0.96,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -1679,10 +1679,10 @@
       "releaseDate": "2026-08-10",
       "aa": {
         "slug": "muse-glimmer",
-        "intelligenceIndex": null,
+        "intelligenceIndex": 6,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": null,
+        "costPerTaskUsd": 0.17,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -4237,8 +4237,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.5-9b",
-        "inputPricePerMillion": 0.043000000000000003,
-        "outputPricePerMillion": 0.063,
+        "inputPricePerMillion": 0.08499999999999999,
+        "outputPricePerMillion": 0.125,
         "contextLength": 262144,
         "createdAtUnix": 1773152396
       },
