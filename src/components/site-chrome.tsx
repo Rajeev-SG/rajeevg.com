@@ -10,6 +10,8 @@ import { ConsentPreferencesButton } from "@/components/consent-preferences-butto
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 
+const FULL_BLEED_PATHS = new Set(["/solutions/gog-marketing", "/solutions/agent-team"])
+
 // The dashboard shell (sidebar, radix tooltip/dialog) is private-only: keep it out of the public bundle.
 const DashboardChrome = dynamic(() => import("@/components/dashboard-chrome").then((m) => m.DashboardChrome))
 
@@ -95,7 +97,7 @@ function PublicChrome({ children }: { children: React.ReactNode }) {
       </header>
 
       <main className="min-w-0">
-        <div className={pathname === "/solutions/gog-marketing" ? "w-full" : "mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16"}>
+        <div className={FULL_BLEED_PATHS.has(pathname) ? "w-full" : "mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16"}>
           {children}
         </div>
       </main>
