@@ -1,18 +1,25 @@
 {
-  "generatedAt": "2026-12-18T21:11:45.163Z",
+  "generatedAt": "2026-12-19T10:50:08.228Z",
   "note": "Upstream records the canonical join layer could not place. Reason codes: not_in_alias_map (needs a curated alias; also the regression signal when identity fully verifies), org_unknown (new org), creator_name_mismatch (upstream renamed a creator), no_aa_counterpart (OpenRouter-only, no AA quality source), variant_excluded (effort-variant or batch/contributor record excluded by design).",
   "sources": {
     "aa": {
-      "upstreamRecords": 811,
-      "upstreamModelCount": 811,
-      "upstreamScoredModelCount": 46,
+      "upstreamRecords": 812,
+      "upstreamModelCount": 812,
+      "upstreamScoredModelCount": 48,
       "intelligenceIndexVersion": "5.1"
     },
     "openrouter": {
-      "upstreamRecords": 475
+      "upstreamRecords": 479
     }
   },
   "diagnostics": [
+    {
+      "source": "aa",
+      "sourceId": "glm-4-5v",
+      "displayName": "GLM-4.5V (Non-reasoning) (Z.ai)",
+      "reasonCode": "not_in_alias_map",
+      "org": "Z.ai"
+    },
     {
       "source": "aa",
       "sourceId": "mimo-v2-5-pro",
@@ -421,6 +428,13 @@
     },
     {
       "source": "aa",
+      "sourceId": "glm-5-turbo",
+      "displayName": "GLM-5-Turbo (Z.ai)",
+      "reasonCode": "not_in_alias_map",
+      "org": "Z.ai"
+    },
+    {
+      "source": "aa",
       "sourceId": "ling-1t",
       "displayName": "Ling-1T (InclusionAI)",
       "reasonCode": "not_in_alias_map",
@@ -523,6 +537,13 @@
       "displayName": "DBRX Instruct (Databricks)",
       "reasonCode": "not_in_alias_map",
       "org": "Databricks"
+    },
+    {
+      "source": "aa",
+      "sourceId": "glm-4.5",
+      "displayName": "GLM-4.5 (Reasoning) (Z.ai)",
+      "reasonCode": "not_in_alias_map",
+      "org": "Z.ai"
     },
     {
       "source": "aa",
@@ -1041,30 +1062,9 @@
       "displayName": "GPT-5.4 mini (Medium) (OpenAI)",
       "reasonCode": "variant_excluded",
       "org": "OpenAI"
-    },
-    {
-      "source": "aa",
-      "sourceId": "olmo-3-1-32b-think",
-      "displayName": "Olmo 3.1 32B Think (Allen Institute for AI)",
-      "reasonCode": "not_in_alias_map",
-      "org": "Allen Institute for AI"
-    },
-    {
-      "source": "aa",
-      "sourceId": "qwen3-6-27b-non-reasoning",
-      "displayName": "Qwen3.6 27B (Non-reasoning) (Alibaba)",
-      "reasonCode": "not_in_alias_map",
-      "org": "Alibaba"
-    },
-    {
-      "source": "aa",
-      "sourceId": "nex-n2-pro",
-      "displayName": "Nex-N2-Pro (Based on Qwen3.5-397B-A17B) (Shanghai Innovation Institute)",
-      "reasonCode": "not_in_alias_map",
-      "org": "Shanghai Innovation Institute"
     }
   ],
-  "diagnosticCount": 974,
+  "diagnosticCount": 983,
   "truncated": true,
   "excludedUnscored": [
     {
