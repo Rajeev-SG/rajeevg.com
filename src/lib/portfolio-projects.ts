@@ -20,6 +20,23 @@ export type PortfolioProject = {
 
 export const currentSolutions: PortfolioProject[] = [
   {
+    slug: "agent-team",
+    title: "Agent Team",
+    category: "AI & Agent Systems",
+    tagline: "Talk to a team of AI agents from the ChatGPT or Claude voice chat you already use.",
+    summary: "A starter team of AI agents for a small business (assistant, ops, research, marketing) that you run by voice, with approvals before anything goes out.",
+    howItWorks: "Paste one link into your AI agent and it sets up the connector; a managed, hosted version is in early access.",
+    imagePath: "/images/solutions/agent-team.png",
+    imageAlt: "Agent Team landing page: a voice chat sends tasks to Ops and Marketing agents.",
+    liveUrl: "/solutions/agent-team",
+    liveLabel: "Explore Agent Team",
+    githubUrl: "https://github.com/Rajeev-SG/orca-connect",
+    lastUpdated: "2026-12-19",
+    tech: ["MCP", "Voice", "Agent orchestration"],
+    repoVisibility: "PUBLIC",
+    inclusionReason: "Early-access managed service built on the open-source orca-connect connector.",
+  },
+  {
     slug: "signal-room",
     title: "Signal Room",
     category: "Martech & Measurement",
@@ -620,6 +637,7 @@ export function getPortfolioProject(slug: string) {
 }
 
 const publicProjectOrder = [
+  "agent-team",
   "signal-room",
   "gog-marketing",
   "ai-discovery",
