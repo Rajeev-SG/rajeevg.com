@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-20T10:54:06.615Z",
+    "fetchedAt": "2026-12-20T20:35:41.886Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-20T10:54:07.965Z",
+  "generatedAt": "2026-12-20T20:35:43.475Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-20T10:54:06.615Z",
+    "aaFetchedAt": "2026-12-20T20:35:41.886Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-20T10:54:07.438Z",
+    "openrouterFetchedAt": "2026-12-20T20:35:43.045Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-20T10:54:19.927Z",
+    "arenaFetchedAt": "2026-12-20T20:35:55.029Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-18"
   },
@@ -2114,8 +2114,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.075,
+        "outputPricePerMillion": 0.3,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -2305,8 +2305,8 @@
       },
       "openrouter": {
         "modelId": "moonshotai/kimi-k2.5",
-        "inputPricePerMillion": 0.6,
-        "outputPricePerMillion": 3,
+        "inputPricePerMillion": 0.5,
+        "outputPricePerMillion": 2.5,
         "contextLength": 262144,
         "createdAtUnix": 1769487076
       },
@@ -4274,8 +4274,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.5-9b",
-        "inputPricePerMillion": 0.06,
-        "outputPricePerMillion": 0.088,
+        "inputPricePerMillion": 0.08499999999999999,
+        "outputPricePerMillion": 0.125,
         "contextLength": 262144,
         "createdAtUnix": 1773152396
       },
@@ -4330,8 +4330,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.6-35b-a3b",
-        "inputPricePerMillion": 0.12,
-        "outputPricePerMillion": 0.8999999999999999,
+        "inputPricePerMillion": 0.117,
+        "outputPricePerMillion": 0.878,
         "contextLength": 262144,
         "createdAtUnix": 1777260255
       },
@@ -5415,8 +5415,8 @@
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.1",
-        "inputPricePerMillion": 0.94,
-        "outputPricePerMillion": 2.95,
+        "inputPricePerMillion": 0.966,
+        "outputPricePerMillion": 3.036,
         "contextLength": 204800,
         "createdAtUnix": 1775578025
       },
