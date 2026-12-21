@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-21T13:06:04.311Z",
+    "fetchedAt": "2026-12-21T23:37:48.052Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-21T13:06:06.361Z",
+  "generatedAt": "2026-12-21T23:37:56.063Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-21T13:06:04.311Z",
+    "aaFetchedAt": "2026-12-21T23:37:48.052Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-21T13:06:05.902Z",
+    "openrouterFetchedAt": "2026-12-21T23:37:55.539Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-21T13:06:18.371Z",
+    "arenaFetchedAt": "2026-12-21T23:38:08.550Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-18"
   },
@@ -507,6 +507,34 @@
       }
     },
     {
+      "canonicalId": "anthropic-claude-opus-5.6",
+      "displayName": "Claude Opus 5.6",
+      "organisation": "Anthropic",
+      "releaseDate": "2026-12-21",
+      "aa": {
+        "slug": "claude-opus-5-6",
+        "intelligenceIndex": 65,
+        "codingIndex": null,
+        "agenticIndex": null,
+        "costPerTaskUsd": 11.56,
+        "throughputTokensPerSecond": null,
+        "latencyTtfbSeconds": null,
+        "intelligenceIndexVersion": 5.1
+      },
+      "openrouter": {
+        "modelId": "anthropic/claude-opus-5.6",
+        "inputPricePerMillion": 4,
+        "outputPricePerMillion": 20,
+        "contextLength": 1000000,
+        "createdAtUnix": 1797877359
+      },
+      "arena": {
+        "overall": null,
+        "webdev": null,
+        "agent": null
+      }
+    },
+    {
       "canonicalId": "anthropic-claude-sonnet-4.5",
       "displayName": "Claude Sonnet 4.5",
       "organisation": "Anthropic",
@@ -661,6 +689,34 @@
       }
     },
     {
+      "canonicalId": "anthropic-claude-sonnet-5.6",
+      "displayName": "Claude Sonnet 5.6",
+      "organisation": "Anthropic",
+      "releaseDate": "2026-12-21",
+      "aa": {
+        "slug": "claude-sonnet-5-6",
+        "intelligenceIndex": 59,
+        "codingIndex": null,
+        "agenticIndex": null,
+        "costPerTaskUsd": 7.89,
+        "throughputTokensPerSecond": null,
+        "latencyTtfbSeconds": null,
+        "intelligenceIndexVersion": 5.1
+      },
+      "openrouter": {
+        "modelId": "anthropic/claude-sonnet-5.6",
+        "inputPricePerMillion": 2,
+        "outputPricePerMillion": 10,
+        "contextLength": 1000000,
+        "createdAtUnix": 1797877358
+      },
+      "arena": {
+        "overall": null,
+        "webdev": null,
+        "agent": null
+      }
+    },
+    {
       "canonicalId": "bytedance-seed-2.1-turbo",
       "displayName": "Seed 2.1 Turbo",
       "organisation": "ByteDance Seed",
@@ -789,8 +845,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro",
-        "inputPricePerMillion": 0.888188,
-        "outputPricePerMillion": 1.5082,
+        "inputPricePerMillion": 0.69473,
+        "outputPricePerMillion": 1.5310000000000001,
         "contextLength": 1048576,
         "createdAtUnix": 1777000679
       },
@@ -2114,8 +2170,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.075,
+        "outputPricePerMillion": 0.3,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -4274,8 +4330,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.5-9b",
-        "inputPricePerMillion": 0.08499999999999999,
-        "outputPricePerMillion": 0.125,
+        "inputPricePerMillion": 0.079,
+        "outputPricePerMillion": 0.116,
         "contextLength": 262144,
         "createdAtUnix": 1773152396
       },
@@ -4330,8 +4386,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.6-35b-a3b",
-        "inputPricePerMillion": 0.12,
-        "outputPricePerMillion": 0.8999999999999999,
+        "inputPricePerMillion": 0.117,
+        "outputPricePerMillion": 0.878,
         "contextLength": 262144,
         "createdAtUnix": 1777260255
       },
