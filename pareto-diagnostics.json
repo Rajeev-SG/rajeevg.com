@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-22T22:03:56.953Z",
+  "generatedAt": "2026-12-23T12:24:11.849Z",
   "note": "Upstream records the canonical join layer could not place. Reason codes: not_in_alias_map (needs a curated alias; also the regression signal when identity fully verifies), org_unknown (new org), creator_name_mismatch (upstream renamed a creator), no_aa_counterpart (OpenRouter-only, no AA quality source), variant_excluded (effort-variant or batch/contributor record excluded by design).",
   "sources": {
     "aa": {
-      "upstreamRecords": 827,
-      "upstreamModelCount": 827,
+      "upstreamRecords": 826,
+      "upstreamModelCount": 826,
       "upstreamScoredModelCount": 52,
       "intelligenceIndexVersion": "5.1"
     },
@@ -1064,7 +1064,7 @@
       "org": "Prime Intellect"
     }
   ],
-  "diagnosticCount": 1003,
+  "diagnosticCount": 1002,
   "truncated": true,
   "excludedUnscored": [
     {
