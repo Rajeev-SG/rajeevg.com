@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-23T12:24:10.048Z",
+    "fetchedAt": "2026-12-23T21:58:02.230Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-23T12:24:11.849Z",
+  "generatedAt": "2026-12-23T21:58:04.085Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-23T12:24:10.048Z",
+    "aaFetchedAt": "2026-12-23T21:58:02.230Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-23T12:24:11.417Z",
+    "openrouterFetchedAt": "2026-12-23T21:58:03.718Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-23T12:24:27.819Z",
+    "arenaFetchedAt": "2026-12-23T21:58:15.734Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-22"
   },
@@ -854,8 +854,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro",
-        "inputPricePerMillion": 0.888188,
-        "outputPricePerMillion": 1.5082,
+        "inputPricePerMillion": 0.68459,
+        "outputPricePerMillion": 1.5510000000000002,
         "contextLength": 1048576,
         "createdAtUnix": 1777000679
       },
@@ -938,8 +938,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4.1-flash-1214",
-        "inputPricePerMillion": 0.019000000000000003,
-        "outputPricePerMillion": 0.13,
+        "inputPricePerMillion": 0.01,
+        "outputPricePerMillion": 0.12,
         "contextLength": 1048576,
         "createdAtUnix": 1797250980
       },
@@ -2179,8 +2179,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.075,
+        "outputPricePerMillion": 0.3,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -5480,8 +5480,8 @@
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.1",
-        "inputPricePerMillion": 0.966,
-        "outputPricePerMillion": 3.036,
+        "inputPricePerMillion": 1.25,
+        "outputPricePerMillion": 4,
         "contextLength": 204800,
         "createdAtUnix": 1775578025
       },
