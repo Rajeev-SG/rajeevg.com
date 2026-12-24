@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-24T12:33:35.181Z",
+    "fetchedAt": "2026-12-24T22:00:34.256Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-24T12:33:37.008Z",
+  "generatedAt": "2026-12-24T22:00:36.366Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-24T12:33:35.181Z",
+    "aaFetchedAt": "2026-12-24T22:00:34.256Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-24T12:33:36.627Z",
+    "openrouterFetchedAt": "2026-12-24T22:00:35.754Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-24T12:33:48.662Z",
+    "arenaFetchedAt": "2026-12-24T22:00:48.292Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-23"
   },
@@ -871,8 +871,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro",
-        "inputPricePerMillion": 0.8899999999999999,
-        "outputPricePerMillion": 1.5016,
+        "inputPricePerMillion": 0.87894,
+        "outputPricePerMillion": 1.5146000000000002,
         "contextLength": 1048576,
         "createdAtUnix": 1777000679
       },
@@ -2196,8 +2196,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.075,
+        "outputPricePerMillion": 0.3,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -4871,51 +4871,6 @@
       }
     },
     {
-      "canonicalId": "thinkingmachines-inkling-small",
-      "displayName": "Inkling Small",
-      "organisation": "Thinking Machines",
-      "releaseDate": null,
-      "aa": {
-        "slug": null,
-        "intelligenceIndex": null,
-        "codingIndex": null,
-        "agenticIndex": null,
-        "costPerTaskUsd": null,
-        "throughputTokensPerSecond": null,
-        "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": null
-      },
-      "openrouter": {
-        "modelId": "thinkingmachines/inkling-small",
-        "inputPricePerMillion": 0.44999999999999996,
-        "outputPricePerMillion": 1.2,
-        "contextLength": 524288,
-        "createdAtUnix": 1785443117
-      },
-      "arena": {
-        "overall": null,
-        "webdev": {
-          "rating": 1407.4168435646366,
-          "ratingLower": 1398.2150912037025,
-          "ratingUpper": 1416.6185959255704,
-          "voteCount": 5161,
-          "rank": 121,
-          "category": "overall",
-          "publishedAt": "2026-12-23"
-        },
-        "agent": {
-          "score": -0.3108456569056612,
-          "scoreLower": -0.34569038187358936,
-          "scoreUpper": -0.276000931937733,
-          "observationCount": 63724,
-          "sessionCount": 10606,
-          "rank": 81,
-          "category": "overall",
-          "publishedAt": "2026-12-23"
-        }
-      }
-    },
-    {
       "canonicalId": "upstage-solar-pro4",
       "displayName": "Solar Pro 4",
       "organisation": "Upstage",
@@ -5578,8 +5533,8 @@
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.3",
-        "inputPricePerMillion": 0.07740000000000001,
-        "outputPricePerMillion": 1.554,
+        "inputPricePerMillion": 0.44999999999999996,
+        "outputPricePerMillion": 2,
         "contextLength": 1048576,
         "createdAtUnix": 1787086655
       },
