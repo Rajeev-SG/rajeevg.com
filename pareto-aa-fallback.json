@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-24T22:00:34.256Z",
+    "fetchedAt": "2026-12-25T12:19:12.204Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-24T22:00:36.366Z",
+  "generatedAt": "2026-12-25T12:19:13.722Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-24T22:00:34.256Z",
+    "aaFetchedAt": "2026-12-25T12:19:12.204Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-24T22:00:35.754Z",
+    "openrouterFetchedAt": "2026-12-25T12:19:13.297Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-24T22:00:48.292Z",
+    "arenaFetchedAt": "2026-12-25T12:19:28.230Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-23"
   },
@@ -871,8 +871,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro",
-        "inputPricePerMillion": 0.87894,
-        "outputPricePerMillion": 1.5146000000000002,
+        "inputPricePerMillion": 0.8899999999999999,
+        "outputPricePerMillion": 1.5069,
         "contextLength": 1048576,
         "createdAtUnix": 1777000679
       },
@@ -955,8 +955,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4.1-flash-1214",
-        "inputPricePerMillion": 0.02,
-        "outputPricePerMillion": 0.09999999999999999,
+        "inputPricePerMillion": 0.013000000000000001,
+        "outputPricePerMillion": 0.21,
         "contextLength": 1048576,
         "createdAtUnix": 1797250980
       },
@@ -1055,8 +1055,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro-0813",
-        "inputPricePerMillion": 0.66,
-        "outputPricePerMillion": 1.9800000000000002,
+        "inputPricePerMillion": 1.32,
+        "outputPricePerMillion": 3.9600000000000004,
         "contextLength": 1048576,
         "createdAtUnix": 1786549364
       },
@@ -2196,8 +2196,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.075,
-        "outputPricePerMillion": 0.3,
+        "inputPricePerMillion": 0.15,
+        "outputPricePerMillion": 0.6,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
