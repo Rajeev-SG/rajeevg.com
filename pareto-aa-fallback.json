@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-26T11:44:27.381Z",
+    "fetchedAt": "2026-12-26T20:56:54.377Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-26T11:44:28.951Z",
+  "generatedAt": "2026-12-26T20:56:55.702Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-26T11:44:27.381Z",
+    "aaFetchedAt": "2026-12-26T20:56:54.377Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-26T11:44:28.615Z",
+    "openrouterFetchedAt": "2026-12-26T20:56:55.241Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-26T11:44:40.975Z",
+    "arenaFetchedAt": "2026-12-26T20:57:07.643Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-23"
   },
@@ -1554,7 +1554,7 @@
         "intelligenceIndex": 59,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 7.54,
+        "costPerTaskUsd": 10.81,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -2196,8 +2196,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.075,
+        "outputPricePerMillion": 0.3,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -2688,7 +2688,7 @@
         "intelligenceIndex": 13,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.88,
+        "costPerTaskUsd": 0.7,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -4598,7 +4598,7 @@
         "intelligenceIndex": 24,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.69,
+        "costPerTaskUsd": 0.24,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -4643,7 +4643,7 @@
         "intelligenceIndex": 39,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 3.65,
+        "costPerTaskUsd": 2.38,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -5616,7 +5616,7 @@
         "intelligenceIndex": 26,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 0.81,
+        "costPerTaskUsd": 1.26,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -5661,7 +5661,7 @@
         "intelligenceIndex": 37,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 6.57,
+        "costPerTaskUsd": 9.25,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
