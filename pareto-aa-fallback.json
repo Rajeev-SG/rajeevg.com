@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-27T11:51:36.538Z",
+    "fetchedAt": "2026-12-27T21:28:25.938Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-27T11:51:38.177Z",
+  "generatedAt": "2026-12-27T21:28:27.714Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-27T11:51:36.538Z",
+    "aaFetchedAt": "2026-12-27T21:28:25.938Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-27T11:51:37.812Z",
+    "openrouterFetchedAt": "2026-12-27T21:28:27.185Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-27T11:51:49.781Z",
+    "arenaFetchedAt": "2026-12-27T21:28:39.738Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-23"
   },
@@ -2196,8 +2196,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.075,
+        "outputPricePerMillion": 0.3,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
