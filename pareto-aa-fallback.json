@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-27T21:28:25.938Z",
+    "fetchedAt": "2026-12-28T14:26:19.817Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-27T21:28:27.714Z",
+  "generatedAt": "2026-12-28T14:26:21.435Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-27T21:28:25.938Z",
+    "aaFetchedAt": "2026-12-28T14:26:19.817Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-27T21:28:27.185Z",
+    "openrouterFetchedAt": "2026-12-28T14:26:21.019Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-27T21:28:39.738Z",
+    "arenaFetchedAt": "2026-12-28T14:26:33.436Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-23"
   },
@@ -1131,42 +1131,6 @@
       }
     },
     {
-      "canonicalId": "google-gemini-3.1-flash-lite-preview",
-      "displayName": "Gemini 3.1 Flash Lite Preview",
-      "organisation": "Google",
-      "releaseDate": "2026-03-03",
-      "aa": {
-        "slug": "gemini-3-1-flash-lite-preview",
-        "intelligenceIndex": null,
-        "codingIndex": null,
-        "agenticIndex": null,
-        "costPerTaskUsd": null,
-        "throughputTokensPerSecond": null,
-        "latencyTtfbSeconds": null,
-        "intelligenceIndexVersion": 5.1
-      },
-      "openrouter": {
-        "modelId": "google/gemini-3.1-flash-lite-preview",
-        "inputPricePerMillion": 0.25,
-        "outputPricePerMillion": 1.5,
-        "contextLength": 1048576,
-        "createdAtUnix": 1772512673
-      },
-      "arena": {
-        "overall": null,
-        "webdev": {
-          "rating": 1256.3521584919804,
-          "ratingLower": 1249.4258844731617,
-          "ratingUpper": 1263.2784325107993,
-          "voteCount": 14174,
-          "rank": 163,
-          "category": "overall",
-          "publishedAt": "2026-12-23"
-        },
-        "agent": null
-      }
-    },
-    {
       "canonicalId": "google-gemini-3.1-pro-preview",
       "displayName": "Gemini 3.1 Pro Preview",
       "organisation": "Google",
@@ -1780,7 +1744,7 @@
       },
       "openrouter": {
         "modelId": "meta/muse-glimmer-1.5",
-        "inputPricePerMillion": 0.29,
+        "inputPricePerMillion": 0.3,
         "outputPricePerMillion": 1.2,
         "contextLength": 1048576,
         "createdAtUnix": 1797630757
@@ -2196,8 +2160,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.075,
-        "outputPricePerMillion": 0.3,
+        "inputPricePerMillion": 0.15,
+        "outputPricePerMillion": 0.6,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -2667,8 +2631,8 @@
       },
       "openrouter": {
         "modelId": "nvidia/nemotron-3.5-lightning",
-        "inputPricePerMillion": 0.024999999999999998,
-        "outputPricePerMillion": 0.09999999999999999,
+        "inputPricePerMillion": 0.049999999999999996,
+        "outputPricePerMillion": 0.16,
         "contextLength": 262144,
         "createdAtUnix": 1786452751
       },
@@ -4577,8 +4541,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.8-27b",
-        "inputPricePerMillion": 0.04,
-        "outputPricePerMillion": 2.3,
+        "inputPricePerMillion": 0.06,
+        "outputPricePerMillion": 1.96,
         "contextLength": 1024000,
         "createdAtUnix": 1786722910
       },
@@ -4797,8 +4761,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3.8-27b",
-        "inputPricePerMillion": 0.04,
-        "outputPricePerMillion": 2.3,
+        "inputPricePerMillion": 0.06,
+        "outputPricePerMillion": 1.96,
         "contextLength": 1024000,
         "createdAtUnix": 1786722910
       },
