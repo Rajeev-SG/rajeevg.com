@@ -1,19 +1,19 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-29T01:08:02.718Z",
+    "fetchedAt": "2026-12-29T13:37:11.091Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-29T01:08:04.397Z",
+  "generatedAt": "2026-12-29T13:37:12.577Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-29T01:08:02.718Z",
+    "aaFetchedAt": "2026-12-29T13:37:11.091Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-29T01:08:03.469Z",
+    "openrouterFetchedAt": "2026-12-29T13:37:12.057Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-29T01:08:16.576Z",
+    "arenaFetchedAt": "2026-12-29T13:37:24.777Z",
     "arenaStatus": "ok",
-    "arenaPublishedAt": "2026-12-23"
+    "arenaPublishedAt": "2026-12-28"
   },
   "models": [
     {
@@ -69,23 +69,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1625.3973979148864,
-          "ratingLower": 1619.4158150630801,
-          "ratingUpper": 1631.3789807666926,
-          "voteCount": 16693,
-          "rank": 44,
+          "rating": 1625.349461340897,
+          "ratingLower": 1619.3633067840692,
+          "ratingUpper": 1631.3356158977244,
+          "voteCount": 16652,
+          "rank": 46,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.0850236287378746,
-          "scoreLower": 0.06610492998373037,
-          "scoreUpper": 0.10394232749201883,
-          "observationCount": 227142,
-          "sessionCount": 32047,
+          "score": 0.08295769520897792,
+          "scoreLower": 0.06263624699382549,
+          "scoreUpper": 0.10327914342413035,
+          "observationCount": 230915,
+          "sessionCount": 32086,
           "rank": 25,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -114,23 +114,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1742.2673895971302,
-          "ratingLower": 1735.2577970197572,
-          "ratingUpper": 1749.2769821745032,
-          "voteCount": 12397,
+          "rating": 1740.8550039259935,
+          "ratingLower": 1733.9515757372583,
+          "ratingUpper": 1747.7584321147283,
+          "voteCount": 12741,
           "rank": 14,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.15313267330863856,
-          "scoreLower": 0.12438860252036421,
-          "scoreUpper": 0.1818767440969129,
-          "observationCount": 130440,
-          "sessionCount": 12186,
+          "score": 0.1513946159058749,
+          "scoreLower": 0.12093632234255111,
+          "scoreUpper": 0.18185290946919871,
+          "observationCount": 135405,
+          "sessionCount": 12230,
           "rank": 14,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -159,23 +159,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1815.0885113887398,
-          "ratingLower": 1803.2704513103035,
-          "ratingUpper": 1826.906571467176,
-          "voteCount": 3696,
+          "rating": 1815.8565476850426,
+          "ratingLower": 1804.480907725731,
+          "ratingUpper": 1827.2321876443539,
+          "voteCount": 4026,
           "rank": 4,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.34932256583873494,
-          "scoreLower": 0.3253047370097398,
-          "scoreUpper": 0.3733403946677301,
-          "observationCount": 812518,
-          "sessionCount": 15570,
+          "score": 0.3416044447509554,
+          "scoreLower": 0.31652096029848903,
+          "scoreUpper": 0.3666879292034218,
+          "observationCount": 809092,
+          "sessionCount": 15327,
           "rank": 1,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -232,23 +232,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1594.8427034348688,
-          "ratingLower": 1588.3441154336801,
-          "ratingUpper": 1601.341291436057,
-          "voteCount": 13828,
-          "rank": 56,
+          "rating": 1593.303898828185,
+          "ratingLower": 1587.0540474011113,
+          "ratingUpper": 1599.5537502552584,
+          "voteCount": 15478,
+          "rank": 57,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.010991784399547677,
-          "scoreLower": -0.0011250811051666133,
-          "scoreUpper": 0.023108649904261966,
-          "observationCount": 446978,
-          "sessionCount": 32005,
-          "rank": 37,
+          "score": 0.012484872854331582,
+          "scoreLower": -0.00016576277097075064,
+          "scoreUpper": 0.025135508479633917,
+          "observationCount": 511041,
+          "sessionCount": 34067,
+          "rank": 36,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -333,13 +333,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1546.4666323576798,
-          "ratingLower": 1540.9227894954101,
-          "ratingUpper": 1552.0104752199495,
-          "voteCount": 18897,
-          "rank": 74,
+          "rating": 1546.6689144658567,
+          "ratingLower": 1541.1170156797173,
+          "ratingUpper": 1552.2208132519959,
+          "voteCount": 18838,
+          "rank": 76,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -369,13 +369,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1557.4649902845213,
-          "ratingLower": 1551.6568083291445,
-          "ratingUpper": 1563.273172239898,
-          "voteCount": 17439,
-          "rank": 70,
+          "rating": 1557.6684056307454,
+          "ratingLower": 1551.851800179445,
+          "ratingUpper": 1563.4850110820453,
+          "voteCount": 17375,
+          "rank": 72,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -405,13 +405,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1555.6233510422517,
-          "ratingLower": 1549.815996859068,
-          "ratingUpper": 1561.4307052254353,
-          "voteCount": 17806,
-          "rank": 72,
+          "rating": 1555.877395336247,
+          "ratingLower": 1550.0667887751615,
+          "ratingUpper": 1561.6880018973325,
+          "voteCount": 17743,
+          "rank": 73,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -441,23 +441,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1691.8795329630584,
-          "ratingLower": 1685.7837271615008,
-          "ratingUpper": 1697.9753387646156,
-          "voteCount": 19297,
-          "rank": 23,
-          "category": "overall",
-          "publishedAt": "2026-12-23"
-        },
-        "agent": {
-          "score": 0.08844473661580278,
-          "scoreLower": 0.06580233217627646,
-          "scoreUpper": 0.1110871410553291,
-          "observationCount": 188398,
-          "sessionCount": 19893,
+          "rating": 1691.948042258798,
+          "ratingLower": 1685.8458713378436,
+          "ratingUpper": 1698.050213179753,
+          "voteCount": 19221,
           "rank": 24,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
+        },
+        "agent": {
+          "score": 0.09558923391417463,
+          "scoreLower": 0.07206617508360458,
+          "scoreUpper": 0.11911229274474469,
+          "observationCount": 192945,
+          "sessionCount": 19959,
+          "rank": 24,
+          "category": "overall",
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -486,23 +486,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1819.5076558514338,
-          "ratingLower": 1810.095349491257,
-          "ratingUpper": 1828.9199622116107,
-          "voteCount": 6724,
+          "rating": 1820.5007790962727,
+          "ratingLower": 1811.3153577024736,
+          "ratingUpper": 1829.6862004900718,
+          "voteCount": 7073,
           "rank": 3,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.2879290285109878,
-          "scoreLower": 0.2599618385686087,
-          "scoreUpper": 0.31589621845336685,
-          "observationCount": 165030,
-          "sessionCount": 11183,
+          "score": 0.2840826250001371,
+          "scoreLower": 0.2550883355654185,
+          "scoreUpper": 0.3130769144348557,
+          "observationCount": 164907,
+          "sessionCount": 10969,
           "rank": 3,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -531,23 +531,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1852.9085448678647,
-          "ratingLower": 1832.2345583077054,
-          "ratingUpper": 1873.5825314280246,
-          "voteCount": 1374,
+          "rating": 1861.2233781260047,
+          "ratingLower": 1843.8409414434159,
+          "ratingUpper": 1878.605814808594,
+          "voteCount": 2070,
           "rank": 2,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.2650045395997397,
-          "scoreLower": 0.24242498699664775,
-          "scoreUpper": 0.28758409220283165,
-          "observationCount": 368642,
-          "sessionCount": 13904,
+          "score": 0.2804587971516029,
+          "scoreLower": 0.26335235274295776,
+          "scoreUpper": 0.297565241560248,
+          "observationCount": 819527,
+          "sessionCount": 17658,
           "rank": 4,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -604,13 +604,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1522.1395321157197,
-          "ratingLower": 1516.9143818770588,
-          "ratingUpper": 1527.3646823543804,
-          "voteCount": 22398,
-          "rank": 81,
+          "rating": 1522.3303197816408,
+          "ratingLower": 1517.0994428062572,
+          "ratingUpper": 1527.5611967570248,
+          "voteCount": 22336,
+          "rank": 83,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -640,23 +640,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1540.1277105266727,
-          "ratingLower": 1534.3185100261094,
-          "ratingUpper": 1545.936911027236,
-          "voteCount": 16529,
-          "rank": 76,
+          "rating": 1540.233377563913,
+          "ratingLower": 1534.4186893171734,
+          "ratingUpper": 1546.048065810653,
+          "voteCount": 16467,
+          "rank": 78,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.001429896955040976,
-          "scoreLower": -0.022335691905417385,
-          "scoreUpper": 0.01947589799533543,
-          "observationCount": 182358,
-          "sessionCount": 25727,
-          "rank": 47,
+          "score": 0.003507152808840122,
+          "scoreLower": -0.018668614757175454,
+          "scoreUpper": 0.0256829203748557,
+          "observationCount": 185422,
+          "sessionCount": 25775,
+          "rank": 42,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -685,23 +685,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1770.910618718725,
-          "ratingLower": 1762.7599980548807,
-          "ratingUpper": 1779.0612393825695,
-          "voteCount": 8872,
+          "rating": 1769.566002229919,
+          "ratingLower": 1761.555639685782,
+          "ratingUpper": 1777.576364774056,
+          "voteCount": 9210,
           "rank": 7,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.1903549086469223,
-          "scoreLower": 0.15050582310929528,
-          "scoreUpper": 0.23020399418454934,
-          "observationCount": 89480,
-          "sessionCount": 6952,
+          "score": 0.20864036991452506,
+          "scoreLower": 0.16567073557049192,
+          "scoreUpper": 0.2516100042585582,
+          "observationCount": 91260,
+          "sessionCount": 6872,
           "rank": 9,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -731,14 +731,14 @@
         "overall": null,
         "webdev": null,
         "agent": {
-          "score": 0.241207999975608,
-          "scoreLower": 0.21779312925063443,
-          "scoreUpper": 0.26462287070058155,
-          "observationCount": 455376,
-          "sessionCount": 12087,
+          "score": 0.25008429949507893,
+          "scoreLower": 0.22701893783534083,
+          "scoreUpper": 0.27314966115481704,
+          "observationCount": 500285,
+          "sessionCount": 11431,
           "rank": 5,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -955,8 +955,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4.1-flash-1214",
-        "inputPricePerMillion": 0.02,
-        "outputPricePerMillion": 0.09999999999999999,
+        "inputPricePerMillion": 0.015,
+        "outputPricePerMillion": 0.06,
         "contextLength": 1048576,
         "createdAtUnix": 1797250980
       },
@@ -991,13 +991,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1362.3358045819155,
-          "ratingLower": 1353.1475461418354,
-          "ratingUpper": 1371.5240630219955,
-          "voteCount": 6843,
-          "rank": 140,
+          "rating": 1362.7908255899733,
+          "ratingLower": 1353.596368408378,
+          "ratingUpper": 1371.985282771569,
+          "voteCount": 6838,
+          "rank": 142,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -1027,13 +1027,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1582.0077262855411,
-          "ratingLower": 1572.5760586052556,
-          "ratingUpper": 1591.4393939658266,
-          "voteCount": 4775,
-          "rank": 61,
+          "rating": 1581.9333437742066,
+          "ratingLower": 1572.4984955418595,
+          "ratingUpper": 1591.3681920065537,
+          "voteCount": 4769,
+          "rank": 64,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -1063,13 +1063,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1448.605251037167,
-          "ratingLower": 1442.2168708919417,
-          "ratingUpper": 1454.993631182392,
-          "voteCount": 13675,
-          "rank": 105,
+          "rating": 1448.802060861,
+          "ratingLower": 1442.4080962527264,
+          "ratingUpper": 1455.196025469274,
+          "voteCount": 13657,
+          "rank": 107,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -1155,23 +1155,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1446.6084283115565,
-          "ratingLower": 1441.471894376361,
-          "ratingUpper": 1451.744962246752,
-          "voteCount": 23682,
-          "rank": 106,
+          "rating": 1446.6944803299652,
+          "ratingLower": 1441.554799982719,
+          "ratingUpper": 1451.8341606772115,
+          "voteCount": 23632,
+          "rank": 108,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.10302090494825897,
-          "scoreLower": -0.13082371594246875,
-          "scoreUpper": -0.07521809395404917,
-          "observationCount": 169818,
-          "sessionCount": 46378,
-          "rank": 69,
+          "score": -0.109101029603963,
+          "scoreLower": -0.1411991899608243,
+          "scoreUpper": -0.0770028692471017,
+          "observationCount": 173516,
+          "sessionCount": 46447,
+          "rank": 70,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -1200,13 +1200,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1499.491123540505,
-          "ratingLower": 1492.1548987591345,
-          "ratingUpper": 1506.8273483218754,
-          "voteCount": 9063,
-          "rank": 91,
+          "rating": 1499.6159062063089,
+          "ratingLower": 1492.2706852542042,
+          "ratingUpper": 1506.9611271584135,
+          "voteCount": 9034,
+          "rank": 93,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -1236,13 +1236,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1435.2723395180092,
-          "ratingLower": 1394.016527039831,
-          "ratingUpper": 1476.5281519961875,
+          "rating": 1435.2870538816096,
+          "ratingLower": 1394.0300183471434,
+          "ratingUpper": 1476.5440894160756,
           "voteCount": 230,
-          "rank": 114,
+          "rank": 116,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -1272,13 +1272,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1538.1705947104915,
-          "ratingLower": 1530.5672677549844,
-          "ratingUpper": 1545.7739216659988,
-          "voteCount": 8401,
-          "rank": 77,
+          "rating": 1537.8283769485975,
+          "ratingLower": 1530.213299745912,
+          "ratingUpper": 1545.4434541512824,
+          "voteCount": 8378,
+          "rank": 79,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -1308,23 +1308,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1589.454310931208,
-          "ratingLower": 1582.9965223878216,
-          "ratingUpper": 1595.9120994745945,
-          "voteCount": 14328,
-          "rank": 58,
-          "category": "overall",
-          "publishedAt": "2026-12-23"
-        },
-        "agent": {
-          "score": -0.04803737385081919,
-          "scoreLower": -0.0625937773875917,
-          "scoreUpper": -0.03348097031404667,
-          "observationCount": 316146,
-          "sessionCount": 45323,
+          "rating": 1589.4105596874847,
+          "ratingLower": 1582.9494748001166,
+          "ratingUpper": 1595.8716445748528,
+          "voteCount": 14272,
           "rank": 60,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
+        },
+        "agent": {
+          "score": -0.04966660865670569,
+          "scoreLower": -0.06563200461208134,
+          "scoreUpper": -0.033701212701330044,
+          "observationCount": 320135,
+          "sessionCount": 45382,
+          "rank": 60,
+          "category": "overall",
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -1353,23 +1353,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1585.2057832810465,
-          "ratingLower": 1579.218850688489,
-          "ratingUpper": 1591.192715873604,
-          "voteCount": 17487,
-          "rank": 59,
+          "rating": 1585.056715944514,
+          "ratingLower": 1579.1273805271298,
+          "ratingUpper": 1590.9860513618983,
+          "voteCount": 17884,
+          "rank": 61,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.006003961070221591,
-          "scoreLower": -0.006024891743432277,
-          "scoreUpper": 0.01803281388387546,
-          "observationCount": 409581,
-          "sessionCount": 39821,
+          "score": 0.005636487731710846,
+          "scoreLower": -0.007008610379901363,
+          "scoreUpper": 0.018281585843323057,
+          "observationCount": 413736,
+          "sessionCount": 39873,
           "rank": 39,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -1398,23 +1398,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1684.1341682673205,
-          "ratingLower": 1676.169563483813,
-          "ratingUpper": 1692.0987730508282,
-          "voteCount": 7960,
+          "rating": 1684.0909655875766,
+          "ratingLower": 1676.1153616415031,
+          "ratingUpper": 1692.0665695336497,
+          "voteCount": 7923,
           "rank": 25,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.12701644853238744,
-          "scoreLower": 0.11599381315465414,
-          "scoreUpper": 0.13803908391012074,
-          "observationCount": 421764,
-          "sessionCount": 43790,
-          "rank": 19,
+          "score": 0.1261319153506476,
+          "scoreLower": 0.11481719611941364,
+          "scoreUpper": 0.13744663458188158,
+          "observationCount": 421324,
+          "sessionCount": 43679,
+          "rank": 18,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -1443,23 +1443,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1758.405655629294,
-          "ratingLower": 1748.8373078270333,
-          "ratingUpper": 1767.9740034315546,
-          "voteCount": 5538,
+          "rating": 1758.660512790514,
+          "ratingLower": 1749.3494265568693,
+          "ratingUpper": 1767.9715990241593,
+          "voteCount": 5910,
           "rank": 10,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.21453300110944645,
-          "scoreLower": 0.20662462493064973,
-          "scoreUpper": 0.22244137728824318,
-          "observationCount": 798582,
-          "sessionCount": 65234,
+          "score": 0.2138788201509097,
+          "scoreLower": 0.20587296118997817,
+          "scoreUpper": 0.22188467911184123,
+          "observationCount": 792885,
+          "sessionCount": 64846,
           "rank": 7,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -1488,23 +1488,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1696.668113918533,
-          "ratingLower": 1686.9677437084997,
-          "ratingUpper": 1706.3684841285663,
-          "voteCount": 4712,
-          "rank": 21,
+          "rating": 1697.154551590092,
+          "ratingLower": 1687.7404089575625,
+          "ratingUpper": 1706.5686942226216,
+          "voteCount": 5102,
+          "rank": 20,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.16505015223423253,
-          "scoreLower": 0.1501675972538955,
-          "scoreUpper": 0.17993270721456955,
-          "observationCount": 596532,
-          "sessionCount": 18086,
+          "score": 0.1659574278165836,
+          "scoreLower": 0.15093675236340195,
+          "scoreUpper": 0.18097810326976524,
+          "observationCount": 589575,
+          "sessionCount": 17989,
           "rank": 12,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -1533,23 +1533,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1761.6882551848307,
-          "ratingLower": 1752.1986951174613,
-          "ratingUpper": 1771.1778152522002,
-          "voteCount": 5166,
+          "rating": 1760.7527998521623,
+          "ratingLower": 1751.5472699682446,
+          "ratingUpper": 1769.95832973608,
+          "voteCount": 5562,
           "rank": 9,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.2363217736430856,
-          "scoreLower": 0.21977815998645217,
-          "scoreUpper": 0.252865387299719,
-          "observationCount": 561680,
-          "sessionCount": 15799,
+          "score": 0.2370297495599778,
+          "scoreLower": 0.22036853301543588,
+          "scoreUpper": 0.25369096610451974,
+          "observationCount": 564388,
+          "sessionCount": 15807,
           "rank": 6,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -1578,23 +1578,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1755.9255360968668,
-          "ratingLower": 1742.131861276794,
-          "ratingUpper": 1769.7192109169391,
-          "voteCount": 3114,
-          "rank": 11,
+          "rating": 1754.5150265416637,
+          "ratingLower": 1740.7024461743226,
+          "ratingUpper": 1768.3276069090048,
+          "voteCount": 3092,
+          "rank": 12,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.18341513560834272,
-          "scoreLower": 0.160847086356685,
-          "scoreUpper": 0.20598318486000045,
-          "observationCount": 258537,
-          "sessionCount": 8069,
-          "rank": 11,
+          "score": 0.1843829457627998,
+          "scoreLower": 0.16167960147593835,
+          "scoreUpper": 0.20708629004966123,
+          "observationCount": 257488,
+          "sessionCount": 8044,
+          "rank": 10,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -1707,23 +1707,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1652.4586125612145,
-          "ratingLower": 1641.3452582334726,
-          "ratingUpper": 1663.571966888956,
-          "voteCount": 3378,
+          "rating": 1655.211985232786,
+          "ratingLower": 1644.6885581959987,
+          "ratingUpper": 1665.7354122695729,
+          "voteCount": 3850,
           "rank": 35,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.010290098152787568,
-          "scoreLower": -0.019408891520114234,
-          "scoreUpper": -0.0011713047854609027,
-          "observationCount": 1072302,
-          "sessionCount": 41186,
-          "rank": 51,
+          "score": -0.008274600221336385,
+          "scoreLower": -0.013428387231175327,
+          "scoreUpper": -0.003120813211497443,
+          "observationCount": 3669095,
+          "sessionCount": 114203,
+          "rank": 49,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -1751,8 +1751,25 @@
       },
       "arena": {
         "overall": null,
-        "webdev": null,
-        "agent": null
+        "webdev": {
+          "rating": 1589.6425239133714,
+          "ratingLower": 1573.810409215077,
+          "ratingUpper": 1605.4746386116658,
+          "voteCount": 1847,
+          "rank": 59,
+          "category": "overall",
+          "publishedAt": "2026-12-28"
+        },
+        "agent": {
+          "score": -0.07460878576564428,
+          "scoreLower": -0.09391100221907932,
+          "scoreUpper": -0.055306569312209244,
+          "observationCount": 174910,
+          "sessionCount": 8264,
+          "rank": 66,
+          "category": "overall",
+          "publishedAt": "2026-12-28"
+        }
       }
     },
     {
@@ -1780,13 +1797,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1351.9106940727488,
-          "ratingLower": 1336.150918214274,
-          "ratingUpper": 1367.670469931224,
-          "voteCount": 1615,
-          "rank": 146,
+          "rating": 1351.9970194483303,
+          "ratingLower": 1336.2214329289168,
+          "ratingUpper": 1367.7726059677436,
+          "voteCount": 1612,
+          "rank": 148,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -1816,13 +1833,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1541.1930682057127,
-          "ratingLower": 1533.4905004741909,
-          "ratingUpper": 1548.8956359372341,
-          "voteCount": 7734,
-          "rank": 75,
+          "rating": 1541.3688094677937,
+          "ratingLower": 1533.6537089641088,
+          "ratingUpper": 1549.0839099714785,
+          "voteCount": 7710,
+          "rank": 77,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -1852,23 +1869,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1533.4538888069603,
-          "ratingLower": 1519.6115376037512,
-          "ratingUpper": 1547.2962400101696,
-          "voteCount": 2097,
-          "rank": 80,
+          "rating": 1533.7101385236306,
+          "ratingLower": 1519.8524870469364,
+          "ratingUpper": 1547.5677900003252,
+          "voteCount": 2094,
+          "rank": 82,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.11601026377495083,
-          "scoreLower": -0.13040483334790817,
-          "scoreUpper": -0.1016156942019935,
-          "observationCount": 321003,
-          "sessionCount": 40735,
-          "rank": 70,
+          "score": -0.11240942102530255,
+          "scoreLower": -0.1282200968237552,
+          "scoreUpper": -0.09659874522684987,
+          "observationCount": 325965,
+          "sessionCount": 40805,
+          "rank": 71,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -1897,23 +1914,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1650.9101978080516,
-          "ratingLower": 1644.7189612679795,
-          "ratingUpper": 1657.1014343481233,
-          "voteCount": 15806,
-          "rank": 37,
-          "category": "overall",
-          "publishedAt": "2026-12-23"
-        },
-        "agent": {
-          "score": 0.015286794010032481,
-          "scoreLower": 0.004729698078695794,
-          "scoreUpper": 0.02584388994136917,
-          "observationCount": 563763,
-          "sessionCount": 63050,
+          "rating": 1652.20832370689,
+          "ratingLower": 1646.054974405426,
+          "ratingUpper": 1658.361673008354,
+          "voteCount": 16173,
           "rank": 36,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
+        },
+        "agent": {
+          "score": 0.010413111257792514,
+          "scoreLower": -0.000853386425390271,
+          "scoreUpper": 0.0216796089409753,
+          "observationCount": 566746,
+          "sessionCount": 63069,
+          "rank": 37,
+          "category": "overall",
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -1942,13 +1959,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1520.9172583953641,
-          "ratingLower": 1507.8620237329485,
-          "ratingUpper": 1533.9724930577795,
-          "voteCount": 2399,
-          "rank": 83,
+          "rating": 1521.8948103510586,
+          "ratingLower": 1509.256040229551,
+          "ratingUpper": 1534.533580472566,
+          "voteCount": 2566,
+          "rank": 84,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -1978,23 +1995,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1644.1325390523207,
-          "ratingLower": 1636.599989991601,
-          "ratingUpper": 1651.6650881130404,
-          "voteCount": 9007,
+          "rating": 1642.2925921711494,
+          "ratingLower": 1634.894508464885,
+          "ratingUpper": 1649.690675877414,
+          "voteCount": 9452,
           "rank": 38,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.0214757298844568,
-          "scoreLower": 0.005603929401598123,
-          "scoreUpper": 0.037347530367315473,
-          "observationCount": 255185,
-          "sessionCount": 15168,
+          "score": 0.01771800292472878,
+          "scoreLower": 0.0012892806372959316,
+          "scoreUpper": 0.034146725212161624,
+          "observationCount": 258363,
+          "sessionCount": 15239,
           "rank": 35,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -2051,23 +2068,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1484.1641429988617,
-          "ratingLower": 1478.7473330960993,
-          "ratingUpper": 1489.5809529016246,
-          "voteCount": 20736,
-          "rank": 96,
+          "rating": 1484.3712248220604,
+          "ratingLower": 1478.953093219273,
+          "ratingUpper": 1489.789356424848,
+          "voteCount": 20702,
+          "rank": 98,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.1472588187689667,
-          "scoreLower": -0.16733217624850671,
-          "scoreUpper": -0.1271854612894267,
-          "observationCount": 209667,
-          "sessionCount": 27992,
-          "rank": 74,
+          "score": -0.12909544485671604,
+          "scoreLower": -0.15212692156519175,
+          "scoreUpper": -0.1060639681482403,
+          "observationCount": 219637,
+          "sessionCount": 28090,
+          "rank": 73,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -2096,13 +2113,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1386.215232761696,
-          "ratingLower": 1377.7886332397643,
-          "ratingUpper": 1394.6418322836275,
-          "voteCount": 7540,
-          "rank": 132,
+          "rating": 1386.2099165559507,
+          "ratingLower": 1377.7794083427048,
+          "ratingUpper": 1394.6404247691964,
+          "voteCount": 7546,
+          "rank": 134,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -2132,13 +2149,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1398.335497651458,
-          "ratingLower": 1392.4679488478748,
-          "ratingUpper": 1404.2030464550407,
-          "voteCount": 15586,
-          "rank": 126,
+          "rating": 1398.5608330001965,
+          "ratingLower": 1392.6908938395072,
+          "ratingUpper": 1404.4307721608857,
+          "voteCount": 15566,
+          "rank": 129,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -2168,23 +2185,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1581.6099189318934,
-          "ratingLower": 1573.8320143991436,
-          "ratingUpper": 1589.3878234646431,
-          "voteCount": 8233,
-          "rank": 63,
+          "rating": 1581.833178706906,
+          "ratingLower": 1574.1865193722397,
+          "ratingUpper": 1589.4798380415718,
+          "voteCount": 8612,
+          "rank": 65,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.054619081261261145,
-          "scoreLower": -0.07002314623882397,
-          "scoreUpper": -0.03921501628369832,
-          "observationCount": 374670,
-          "sessionCount": 15104,
+          "score": -0.05264744043386378,
+          "scoreLower": -0.06854444288667534,
+          "scoreUpper": -0.03675043798105222,
+          "observationCount": 416200,
+          "sessionCount": 15755,
           "rank": 63,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -2213,23 +2230,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1731.67595454217,
-          "ratingLower": 1719.8426414833293,
-          "ratingUpper": 1743.5092676010113,
-          "voteCount": 3070,
+          "rating": 1734.7575018172497,
+          "ratingLower": 1723.4700125827649,
+          "ratingUpper": 1746.044991051734,
+          "voteCount": 3445,
           "rank": 17,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.11403164602864994,
-          "scoreLower": 0.09736654396059097,
-          "scoreUpper": 0.13069674809670892,
-          "observationCount": 866615,
-          "sessionCount": 21504,
-          "rank": 22,
+          "score": 0.12121187485707413,
+          "scoreLower": 0.10412269631800646,
+          "scoreUpper": 0.1383010533961418,
+          "observationCount": 859736,
+          "sessionCount": 21308,
+          "rank": 20,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -2286,23 +2303,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1263.4728660936175,
-          "ratingLower": 1248.513138236361,
-          "ratingUpper": 1278.432593950874,
-          "voteCount": 2253,
-          "rank": 161,
+          "rating": 1263.0062484933956,
+          "ratingLower": 1247.9813093671241,
+          "ratingUpper": 1278.031187619667,
+          "voteCount": 2244,
+          "rank": 163,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.1802706039225805,
-          "scoreLower": -0.21214507927072052,
-          "scoreUpper": -0.1483961285744405,
-          "observationCount": 51191,
-          "sessionCount": 9727,
-          "rank": 76,
+          "score": -0.1873646146327132,
+          "scoreLower": -0.22207321514541165,
+          "scoreUpper": -0.15265601412001475,
+          "observationCount": 53063,
+          "sessionCount": 9840,
+          "rank": 77,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -2359,13 +2376,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1436.3970067318958,
-          "ratingLower": 1431.0968320869497,
-          "ratingUpper": 1441.6971813768419,
-          "voteCount": 19664,
-          "rank": 112,
+          "rating": 1436.4173848501687,
+          "ratingLower": 1431.1130314273892,
+          "ratingUpper": 1441.7217382729484,
+          "voteCount": 19645,
+          "rank": 114,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -2395,13 +2412,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1508.5989319762941,
-          "ratingLower": 1501.3021524579249,
-          "ratingUpper": 1515.8957114946634,
-          "voteCount": 9948,
-          "rank": 89,
+          "rating": 1508.7386630529118,
+          "ratingLower": 1501.4360193358866,
+          "ratingUpper": 1516.041306769937,
+          "voteCount": 9932,
+          "rank": 91,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -2431,13 +2448,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1474.8526281952709,
-          "ratingLower": 1465.3671365379678,
-          "ratingUpper": 1484.338119852574,
-          "voteCount": 4843,
-          "rank": 99,
+          "rating": 1474.787226092462,
+          "ratingLower": 1465.2951741776499,
+          "ratingUpper": 1484.2792780072743,
+          "voteCount": 4832,
+          "rank": 101,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -2467,23 +2484,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1659.4490599630126,
-          "ratingLower": 1654.0776678638035,
-          "ratingUpper": 1664.820452062222,
-          "voteCount": 25287,
+          "rating": 1658.4515271694604,
+          "ratingLower": 1653.1423838096944,
+          "ratingUpper": 1663.760670529226,
+          "voteCount": 25669,
           "rank": 31,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.00010523449665574317,
-          "scoreLower": -0.01014678435771298,
-          "scoreUpper": 0.009936315364401493,
-          "observationCount": 752061,
-          "sessionCount": 106946,
+          "score": -0.001069659227922877,
+          "scoreLower": -0.011341145344841022,
+          "scoreUpper": 0.009201826888995268,
+          "observationCount": 743873,
+          "sessionCount": 106476,
           "rank": 46,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -2512,23 +2529,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1681.5639331654734,
-          "ratingLower": 1673.6422080969323,
-          "ratingUpper": 1689.4856582340144,
-          "voteCount": 8149,
+          "rating": 1682.674685926113,
+          "ratingLower": 1674.8929241908722,
+          "ratingUpper": 1690.4564476613536,
+          "voteCount": 8486,
           "rank": 26,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.05622792511901477,
-          "scoreLower": 0.044093456878461786,
-          "scoreUpper": 0.06836239335956774,
-          "observationCount": 258768,
-          "sessionCount": 22678,
+          "score": 0.05623136814677853,
+          "scoreLower": 0.04400579000847579,
+          "scoreUpper": 0.06845694628508127,
+          "observationCount": 257220,
+          "sessionCount": 22582,
           "rank": 29,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -2557,23 +2574,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1779.7868481728156,
-          "ratingLower": 1761.0693365462162,
-          "ratingUpper": 1798.504359799415,
-          "voteCount": 1421,
-          "rank": 5,
+          "rating": 1773.373959762584,
+          "ratingLower": 1760.239649359904,
+          "ratingUpper": 1786.508270165264,
+          "voteCount": 3204,
+          "rank": 6,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.12104151394011133,
-          "scoreLower": 0.09357993998032152,
-          "scoreUpper": 0.14850308789990113,
-          "observationCount": 258611,
-          "sessionCount": 6325,
-          "rank": 21,
+          "score": 0.12515282308359896,
+          "scoreLower": 0.09792173079206737,
+          "scoreUpper": 0.15238391537513055,
+          "observationCount": 258928,
+          "sessionCount": 6205,
+          "rank": 19,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -2603,14 +2620,14 @@
         "overall": null,
         "webdev": null,
         "agent": {
-          "score": -0.2398049886393965,
-          "scoreLower": -0.2843282365073944,
-          "scoreUpper": -0.1952817407713986,
-          "observationCount": 27260,
-          "sessionCount": 5848,
-          "rank": 78,
+          "score": -0.2265202407559055,
+          "scoreLower": -0.27189292993115044,
+          "scoreUpper": -0.18114755158066054,
+          "observationCount": 26566,
+          "sessionCount": 5834,
+          "rank": 79,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -2891,13 +2908,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1417.5665438606848,
-          "ratingLower": 1401.9679242789646,
-          "ratingUpper": 1433.1651634424052,
+          "rating": 1417.6717509115524,
+          "ratingLower": 1402.0694633763574,
+          "ratingUpper": 1433.2740384467477,
           "voteCount": 3073,
-          "rank": 119,
+          "rank": 121,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -2983,13 +3000,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1397.4375284575526,
-          "ratingLower": 1385.8061637531368,
-          "ratingUpper": 1409.0688931619686,
-          "voteCount": 4874,
-          "rank": 129,
+          "rating": 1397.6438621632437,
+          "ratingLower": 1385.994014478224,
+          "ratingUpper": 1409.293709848263,
+          "voteCount": 4868,
+          "rank": 131,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -3019,13 +3036,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1338.1683207063788,
-          "ratingLower": 1326.4686599161305,
-          "ratingUpper": 1349.8679814966272,
-          "voteCount": 4955,
-          "rank": 151,
+          "rating": 1338.58542444084,
+          "ratingLower": 1326.8771931453846,
+          "ratingUpper": 1350.2936557362955,
+          "voteCount": 4948,
+          "rank": 153,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -3055,13 +3072,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1243.8906742131367,
-          "ratingLower": 1221.607073765534,
-          "ratingUpper": 1266.174274660739,
+          "rating": 1244.0382528713799,
+          "ratingLower": 1221.7528262372211,
+          "ratingUpper": 1266.3236795055386,
           "voteCount": 1134,
-          "rank": 165,
+          "rank": 167,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -3091,13 +3108,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1419.1094788361142,
-          "ratingLower": 1396.3277410886303,
-          "ratingUpper": 1441.8912165835982,
+          "rating": 1419.254159873503,
+          "ratingLower": 1396.4708990288873,
+          "ratingUpper": 1442.037420718119,
           "voteCount": 1071,
-          "rank": 118,
+          "rank": 120,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -3127,13 +3144,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1339.1808323775065,
-          "ratingLower": 1330.1435704817727,
-          "ratingUpper": 1348.2180942732402,
+          "rating": 1339.2405493783845,
+          "ratingLower": 1330.19874644651,
+          "ratingUpper": 1348.2823523102584,
           "voteCount": 6639,
-          "rank": 150,
+          "rank": 152,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -3191,13 +3208,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1398.3174657404156,
-          "ratingLower": 1388.4317149229396,
-          "ratingUpper": 1408.2032165578917,
-          "voteCount": 4585,
-          "rank": 127,
+          "rating": 1398.5810641207713,
+          "ratingLower": 1388.6707623360794,
+          "ratingUpper": 1408.4913659054628,
+          "voteCount": 4555,
+          "rank": 128,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -3227,13 +3244,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1398.0385443504092,
-          "ratingLower": 1391.4318365424579,
-          "ratingUpper": 1404.645252158361,
-          "voteCount": 11720,
-          "rank": 128,
+          "rating": 1398.0615821400793,
+          "ratingLower": 1391.4433681311818,
+          "ratingUpper": 1404.679796148977,
+          "voteCount": 11683,
+          "rank": 130,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -3432,14 +3449,14 @@
         "overall": null,
         "webdev": null,
         "agent": {
-          "score": 0.04773347989468341,
-          "scoreLower": 0.0300558991133618,
-          "scoreUpper": 0.06541106067600502,
-          "observationCount": 251760,
-          "sessionCount": 30147,
-          "rank": 32,
+          "score": 0.04173334271347658,
+          "scoreLower": 0.023456426101117693,
+          "scoreUpper": 0.06001025932583547,
+          "observationCount": 256410,
+          "sessionCount": 30177,
+          "rank": 33,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -3497,14 +3514,14 @@
         "overall": null,
         "webdev": null,
         "agent": {
-          "score": -0.034062735859280824,
-          "scoreLower": -0.04676785035254347,
-          "scoreUpper": -0.021357621366018174,
-          "observationCount": 337141,
-          "sessionCount": 34832,
-          "rank": 57,
+          "score": -0.031695461739489776,
+          "scoreLower": -0.04506553998296486,
+          "scoreUpper": -0.018325383496014695,
+          "observationCount": 340886,
+          "sessionCount": 34948,
+          "rank": 56,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -3561,23 +3578,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1765.9288206818583,
-          "ratingLower": 1758.4961190546865,
-          "ratingUpper": 1773.36152230903,
-          "voteCount": 11357,
+          "rating": 1765.7730524995086,
+          "ratingLower": 1758.333583240265,
+          "ratingUpper": 1773.2125217587518,
+          "voteCount": 11313,
           "rank": 8,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.15721458185100345,
-          "scoreLower": 0.12878334214248843,
-          "scoreUpper": 0.18564582155951848,
-          "observationCount": 134680,
-          "sessionCount": 12607,
+          "score": 0.1564154116480017,
+          "scoreLower": 0.12794404713316695,
+          "scoreUpper": 0.18488677616283647,
+          "observationCount": 134328,
+          "sessionCount": 12578,
           "rank": 13,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -3606,23 +3623,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1580.6903583814847,
-          "ratingLower": 1575.336513707823,
-          "ratingUpper": 1586.0442030551467,
-          "voteCount": 37163,
-          "rank": 65,
+          "rating": 1580.9485998068535,
+          "ratingLower": 1575.5946224541294,
+          "ratingUpper": 1586.3025771595776,
+          "voteCount": 37005,
+          "rank": 67,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.00769197336461211,
-          "scoreLower": -0.011726270629985307,
-          "scoreUpper": -0.0036576760992389117,
-          "observationCount": 5456348,
-          "sessionCount": 290993,
+          "score": -0.007213180605770136,
+          "scoreLower": -0.011398603903883451,
+          "scoreUpper": -0.00302775730765682,
+          "observationCount": 5531207,
+          "sessionCount": 290446,
           "rank": 48,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -3651,23 +3668,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1673.7731441845135,
-          "ratingLower": 1666.6025445863802,
-          "ratingUpper": 1680.9437437826473,
-          "voteCount": 10368,
+          "rating": 1673.8558605694798,
+          "ratingLower": 1666.6753604380242,
+          "ratingUpper": 1681.0363607009353,
+          "voteCount": 10318,
           "rank": 27,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.07588011349815532,
-          "scoreLower": 0.05355606307540245,
-          "scoreUpper": 0.0982041639209082,
-          "observationCount": 227014,
-          "sessionCount": 11929,
+          "score": 0.07116995045545221,
+          "scoreLower": 0.04770396006504869,
+          "scoreUpper": 0.09463594084585573,
+          "observationCount": 233131,
+          "sessionCount": 12020,
           "rank": 26,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -3696,23 +3713,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1750.067416752082,
-          "ratingLower": 1741.904353779039,
-          "ratingUpper": 1758.2304797251254,
-          "voteCount": 8429,
+          "rating": 1749.982194837045,
+          "ratingLower": 1741.9325956023054,
+          "ratingUpper": 1758.0317940717846,
+          "voteCount": 8703,
           "rank": 13,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.13458034443920322,
-          "scoreLower": 0.12097306237654222,
-          "scoreUpper": 0.14818762650186423,
-          "observationCount": 481612,
-          "sessionCount": 29948,
-          "rank": 17,
+          "score": 0.13880318243434975,
+          "scoreLower": 0.12393274034290658,
+          "scoreUpper": 0.15367362452579292,
+          "observationCount": 492411,
+          "sessionCount": 30042,
+          "rank": 16,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -3741,23 +3758,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1693.8869793336944,
-          "ratingLower": 1685.6749953711565,
-          "ratingUpper": 1702.0989632962323,
-          "voteCount": 7547,
-          "rank": 22,
+          "rating": 1693.84752103646,
+          "ratingLower": 1685.623405392229,
+          "ratingUpper": 1702.071636680691,
+          "voteCount": 7520,
+          "rank": 23,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.13581580832461002,
-          "scoreLower": 0.12494730217783806,
-          "scoreUpper": 0.14668431447138197,
-          "observationCount": 1346760,
-          "sessionCount": 34905,
-          "rank": 16,
+          "score": 0.13748266966777686,
+          "scoreLower": 0.12644628566144359,
+          "scoreUpper": 0.14851905367411014,
+          "observationCount": 1363751,
+          "sessionCount": 34984,
+          "rank": 17,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -3786,23 +3803,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1779.3733024266694,
-          "ratingLower": 1768.8851481552556,
-          "ratingUpper": 1789.8614566980832,
-          "voteCount": 4516,
-          "rank": 6,
+          "rating": 1778.4130575997742,
+          "ratingLower": 1767.988429299447,
+          "ratingUpper": 1788.8376859001014,
+          "voteCount": 4558,
+          "rank": 5,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.1471988031409584,
-          "scoreLower": 0.12953174652368743,
-          "scoreUpper": 0.16486585975822937,
-          "observationCount": 623167,
-          "sessionCount": 13183,
+          "score": 0.14766394623169277,
+          "scoreLower": 0.1298424248429754,
+          "scoreUpper": 0.16548546762041014,
+          "observationCount": 632956,
+          "sessionCount": 13240,
           "rank": 15,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -3831,23 +3848,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1755.6335826872755,
-          "ratingLower": 1745.2751613237983,
-          "ratingUpper": 1765.9920040507527,
-          "voteCount": 4559,
-          "rank": 12,
+          "rating": 1756.1644247518711,
+          "ratingLower": 1745.8173086449192,
+          "ratingUpper": 1766.5115408588235,
+          "voteCount": 4577,
+          "rank": 11,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.12234442338880197,
-          "scoreLower": 0.10337956423618685,
-          "scoreUpper": 0.14130928254141709,
-          "observationCount": 660676,
-          "sessionCount": 12019,
-          "rank": 20,
+          "score": 0.11985493266319636,
+          "scoreLower": 0.10056002068090017,
+          "scoreUpper": 0.13914984464549254,
+          "observationCount": 665612,
+          "sessionCount": 12125,
+          "rank": 21,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -3876,23 +3893,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1938.3975060274092,
-          "ratingLower": 1920.2410759534314,
-          "ratingUpper": 1956.553936101387,
-          "voteCount": 2226,
+          "rating": 1936.0987387267041,
+          "ratingLower": 1918.123159225781,
+          "ratingUpper": 1954.074318227627,
+          "voteCount": 2265,
           "rank": 1,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.29530399015521486,
-          "scoreLower": 0.2697038453310923,
-          "scoreUpper": 0.3209041349793374,
-          "observationCount": 406279,
-          "sessionCount": 9247,
+          "score": 0.2954384309366935,
+          "scoreLower": 0.26975538583351216,
+          "scoreUpper": 0.3211214760398748,
+          "observationCount": 404895,
+          "sessionCount": 9205,
           "rank": 2,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -4229,13 +4246,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1360.4713149964296,
-          "ratingLower": 1352.7414665685292,
-          "ratingUpper": 1368.2011634243304,
-          "voteCount": 8164,
-          "rank": 141,
+          "rating": 1360.5005021705165,
+          "ratingLower": 1352.7626486144127,
+          "ratingUpper": 1368.2383557266205,
+          "voteCount": 8153,
+          "rank": 143,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -4265,13 +4282,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1357.7559833388118,
-          "ratingLower": 1349.6471977468282,
-          "ratingUpper": 1365.8647689307954,
-          "voteCount": 7707,
-          "rank": 143,
+          "rating": 1357.951371165212,
+          "ratingLower": 1349.8294052116746,
+          "ratingUpper": 1366.0733371187494,
+          "voteCount": 7684,
+          "rank": 144,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -4301,13 +4318,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1252.637706620469,
-          "ratingLower": 1235.1293409742466,
-          "ratingUpper": 1270.1460722666911,
+          "rating": 1252.7087308139462,
+          "ratingLower": 1235.1981314008726,
+          "ratingUpper": 1270.2193302270193,
           "voteCount": 1607,
-          "rank": 164,
+          "rank": 166,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -4337,13 +4354,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1400.2883141033844,
-          "ratingLower": 1395.082702796936,
-          "ratingUpper": 1405.4939254098326,
-          "voteCount": 20688,
-          "rank": 125,
+          "rating": 1400.2523991669145,
+          "ratingLower": 1395.0400567633865,
+          "ratingUpper": 1405.4647415704426,
+          "voteCount": 20632,
+          "rank": 127,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -4457,13 +4474,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1462.3752421834918,
-          "ratingLower": 1456.7334202759625,
-          "ratingUpper": 1468.017064091021,
-          "voteCount": 18130,
-          "rank": 102,
+          "rating": 1462.5183125772865,
+          "ratingLower": 1456.8734845204178,
+          "ratingUpper": 1468.1631406341548,
+          "voteCount": 18113,
+          "rank": 104,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -4577,23 +4594,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1563.5662667541105,
-          "ratingLower": 1544.6118917535182,
-          "ratingUpper": 1582.5206417547029,
-          "voteCount": 1056,
-          "rank": 68,
+          "rating": 1564.332037150427,
+          "ratingLower": 1545.3839944808028,
+          "ratingUpper": 1583.280079820051,
+          "voteCount": 1054,
+          "rank": 70,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.009533074180700648,
-          "scoreLower": -0.028568708352808055,
-          "scoreUpper": 0.00950255999140676,
-          "observationCount": 296666,
-          "sessionCount": 9428,
-          "rank": 50,
+          "score": -0.009802050790583485,
+          "scoreLower": -0.028946646530325373,
+          "scoreUpper": 0.0093425449491584,
+          "observationCount": 296092,
+          "sessionCount": 9403,
+          "rank": 51,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -4622,23 +4639,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1735.8542705067057,
-          "ratingLower": 1724.3136848751274,
-          "ratingUpper": 1747.3948561382836,
-          "voteCount": 3251,
+          "rating": 1734.9418880490457,
+          "ratingLower": 1723.8650062927713,
+          "ratingUpper": 1746.0187698053205,
+          "voteCount": 3586,
           "rank": 16,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.06634035722662615,
-          "scoreLower": 0.05140628079714404,
-          "scoreUpper": 0.08127443365610826,
-          "observationCount": 101182,
-          "sessionCount": 16334,
+          "score": 0.0650521628021594,
+          "scoreLower": 0.050065350386714766,
+          "scoreUpper": 0.08003897521760404,
+          "observationCount": 100611,
+          "sessionCount": 16277,
           "rank": 28,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -4696,14 +4713,14 @@
         "overall": null,
         "webdev": null,
         "agent": {
-          "score": -0.13263789633940412,
-          "scoreLower": -0.1545828507937577,
-          "scoreUpper": -0.11069294188505055,
-          "observationCount": 145304,
-          "sessionCount": 26528,
-          "rank": 71,
+          "score": -0.13003727531562964,
+          "scoreLower": -0.1519537472653783,
+          "scoreUpper": -0.10812080336588098,
+          "observationCount": 147094,
+          "sessionCount": 26597,
+          "rank": 74,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -4733,14 +4750,14 @@
         "overall": null,
         "webdev": null,
         "agent": {
-          "score": -0.13347109336350493,
-          "scoreLower": -0.1593574542695847,
-          "scoreUpper": -0.10758473245742517,
-          "observationCount": 93058,
-          "sessionCount": 15917,
+          "score": -0.12346413303339611,
+          "scoreLower": -0.1529297310301865,
+          "scoreUpper": -0.09399853503660571,
+          "observationCount": 97075,
+          "sessionCount": 16134,
           "rank": 72,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -4769,23 +4786,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1590.527355930878,
-          "ratingLower": 1584.7683089669126,
-          "ratingUpper": 1596.2864028948434,
-          "voteCount": 23192,
-          "rank": 57,
+          "rating": 1590.8004376122785,
+          "ratingLower": 1585.0339878327327,
+          "ratingUpper": 1596.5668873918248,
+          "voteCount": 23091,
+          "rank": 58,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.06254275300352234,
-          "scoreLower": -0.07491186834713479,
-          "scoreUpper": -0.0501736376599099,
-          "observationCount": 330836,
-          "sessionCount": 45755,
-          "rank": 64,
+          "score": -0.06208846391959007,
+          "scoreLower": -0.07451058462411711,
+          "scoreUpper": -0.04966634321506302,
+          "observationCount": 329171,
+          "sessionCount": 45642,
+          "rank": 65,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -4814,23 +4831,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1627.604424143125,
-          "ratingLower": 1621.1684552276051,
-          "ratingUpper": 1634.040393058645,
-          "voteCount": 14337,
-          "rank": 43,
+          "rating": 1627.884476664091,
+          "ratingLower": 1621.521075877049,
+          "ratingUpper": 1634.2478774511328,
+          "voteCount": 14713,
+          "rank": 44,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.043946784400111544,
-          "scoreLower": -0.054158443028965504,
-          "scoreUpper": -0.03373512577125758,
-          "observationCount": 800742,
-          "sessionCount": 77495,
-          "rank": 59,
+          "score": -0.03550104330166441,
+          "scoreLower": -0.046847797929012315,
+          "scoreUpper": -0.02415428867431651,
+          "observationCount": 941200,
+          "sessionCount": 79607,
+          "rank": 57,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -4859,23 +4876,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1414.575979267257,
-          "ratingLower": 1408.6014058330184,
-          "ratingUpper": 1420.5505527014952,
-          "voteCount": 16913,
-          "rank": 120,
+          "rating": 1414.6633586883722,
+          "ratingLower": 1408.6843575973198,
+          "ratingUpper": 1420.6423597794244,
+          "voteCount": 16869,
+          "rank": 122,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.3036755264250578,
-          "scoreLower": -0.33077913536672754,
-          "scoreUpper": -0.27657191748338805,
-          "observationCount": 87282,
-          "sessionCount": 24918,
-          "rank": 80,
+          "score": -0.305416664791654,
+          "scoreLower": -0.33243036356914046,
+          "scoreUpper": -0.2784029660141676,
+          "observationCount": 87465,
+          "sessionCount": 24878,
+          "rank": 81,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -4904,23 +4921,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1369.8188779392353,
-          "ratingLower": 1359.3025646537517,
-          "ratingUpper": 1380.3351912247188,
-          "voteCount": 4436,
-          "rank": 139,
+          "rating": 1370.0630589341777,
+          "ratingLower": 1359.5321262371735,
+          "ratingUpper": 1380.5939916311822,
+          "voteCount": 4422,
+          "rank": 141,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.2881128526982869,
-          "scoreLower": -0.3212910430509078,
-          "scoreUpper": -0.25493466234566603,
-          "observationCount": 64361,
-          "sessionCount": 8788,
-          "rank": 79,
+          "score": -0.28011938339856707,
+          "scoreLower": -0.31310693475225276,
+          "scoreUpper": -0.24713183204488137,
+          "observationCount": 66335,
+          "sessionCount": 8910,
+          "rank": 80,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -5033,23 +5050,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1640.7429089914972,
-          "ratingLower": 1633.8122688683407,
-          "ratingUpper": 1647.6735491146533,
-          "voteCount": 11396,
+          "rating": 1641.3804670739028,
+          "ratingLower": 1634.5239645006204,
+          "ratingUpper": 1648.236969647185,
+          "voteCount": 11704,
           "rank": 39,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.0017334290890990741,
-          "scoreLower": -0.01898383832134258,
-          "scoreUpper": 0.022450696499540727,
-          "observationCount": 140228,
-          "sessionCount": 14871,
-          "rank": 44,
+          "score": 0.004805533069402917,
+          "scoreLower": -0.01694484303890933,
+          "scoreUpper": 0.026555909177715168,
+          "observationCount": 143531,
+          "sessionCount": 14941,
+          "rank": 41,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -5078,13 +5095,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1357.5178468959941,
-          "ratingLower": 1351.216597082339,
-          "ratingUpper": 1363.8190967096493,
-          "voteCount": 14572,
-          "rank": 144,
+          "rating": 1357.390528338325,
+          "ratingLower": 1351.0792523415148,
+          "ratingUpper": 1363.701804335135,
+          "voteCount": 14524,
+          "rank": 146,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -5114,13 +5131,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1552.8259930155177,
-          "ratingLower": 1546.0965658949417,
-          "ratingUpper": 1559.5554201360937,
-          "voteCount": 10662,
-          "rank": 73,
+          "rating": 1552.7738609701119,
+          "ratingLower": 1546.0348145861021,
+          "ratingUpper": 1559.5129073541216,
+          "voteCount": 10635,
+          "rank": 75,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -5151,14 +5168,14 @@
         "overall": null,
         "webdev": null,
         "agent": {
-          "score": -0.02363255762718414,
-          "scoreLower": -0.04502280844516422,
-          "scoreUpper": -0.002242306809204054,
-          "observationCount": 162307,
-          "sessionCount": 21804,
+          "score": -0.025505653169166614,
+          "scoreLower": -0.047797848209945905,
+          "scoreUpper": -0.003213458128387324,
+          "observationCount": 164705,
+          "sessionCount": 21851,
           "rank": 55,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -5187,23 +5204,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1635.6849078781433,
-          "ratingLower": 1628.8255814100671,
-          "ratingUpper": 1642.5442343462196,
-          "voteCount": 11915,
+          "rating": 1635.6540288822807,
+          "ratingLower": 1628.8335276946978,
+          "ratingUpper": 1642.4745300698637,
+          "voteCount": 12000,
           "rank": 41,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.00811008399940702,
-          "scoreLower": -0.012438558050447468,
-          "scoreUpper": -0.003781609948366572,
-          "observationCount": 4005894,
-          "sessionCount": 168096,
-          "rank": 49,
+          "score": -0.010902605855049327,
+          "scoreLower": -0.015039589065974652,
+          "scoreUpper": -0.006765622644124004,
+          "observationCount": 4470239,
+          "sessionCount": 186480,
+          "rank": 52,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -5232,23 +5249,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1624.635823553465,
-          "ratingLower": 1618.0412178876682,
-          "ratingUpper": 1631.230429219262,
-          "voteCount": 13389,
+          "rating": 1626.6462357438159,
+          "ratingLower": 1620.091609885747,
+          "ratingUpper": 1633.2008616018848,
+          "voteCount": 13668,
           "rank": 45,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.008254273513964797,
-          "scoreLower": 0.00139003576652421,
-          "scoreUpper": 0.015118511261405385,
-          "observationCount": 1668650,
-          "sessionCount": 85071,
-          "rank": 38,
+          "score": 0.0051565157174600805,
+          "scoreLower": -0.0013734324282704442,
+          "scoreUpper": 0.011686463863190605,
+          "observationCount": 2039722,
+          "sessionCount": 93818,
+          "rank": 40,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -5305,13 +5322,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1341.716100343831,
-          "ratingLower": 1330.8039484208257,
-          "ratingUpper": 1352.6282522668366,
-          "voteCount": 6703,
-          "rank": 149,
+          "rating": 1341.8482802310878,
+          "ratingLower": 1330.9294264449386,
+          "ratingUpper": 1352.7671340172365,
+          "voteCount": 6696,
+          "rank": 151,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -5369,13 +5386,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1435.6911621965533,
-          "ratingLower": 1423.6086753290954,
-          "ratingUpper": 1447.7736490640114,
-          "voteCount": 3970,
-          "rank": 113,
+          "rating": 1435.9183383519367,
+          "ratingLower": 1423.8187098831202,
+          "ratingUpper": 1448.0179668207534,
+          "voteCount": 3964,
+          "rank": 115,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -5433,13 +5450,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1434.97088834036,
-          "ratingLower": 1426.7370271259829,
-          "ratingUpper": 1443.2047495547372,
-          "voteCount": 7406,
-          "rank": 115,
+          "rating": 1435.0051636969433,
+          "ratingLower": 1426.762844934869,
+          "ratingUpper": 1443.2474824590176,
+          "voteCount": 7398,
+          "rank": 117,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -5469,13 +5486,13 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1508.7701691015748,
-          "ratingLower": 1501.9304254695244,
-          "ratingUpper": 1515.6099127336252,
-          "voteCount": 10439,
-          "rank": 88,
+          "rating": 1508.9606023566944,
+          "ratingLower": 1502.110449941335,
+          "ratingUpper": 1515.8107547720535,
+          "voteCount": 10410,
+          "rank": 90,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": null
       }
@@ -5505,23 +5522,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1608.0995416766377,
-          "ratingLower": 1602.2184261587558,
-          "ratingUpper": 1613.9806571945196,
-          "voteCount": 17701,
-          "rank": 53,
-          "category": "overall",
-          "publishedAt": "2026-12-23"
-        },
-        "agent": {
-          "score": -0.020092536735397744,
-          "scoreLower": -0.03461990964144101,
-          "scoreUpper": -0.005565163829354481,
-          "observationCount": 401728,
-          "sessionCount": 58034,
+          "rating": 1608.1957516514476,
+          "ratingLower": 1602.309538138427,
+          "ratingUpper": 1614.0819651644683,
+          "voteCount": 17633,
           "rank": 54,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
+        },
+        "agent": {
+          "score": -0.024488255125884158,
+          "scoreLower": -0.039591458261859794,
+          "scoreUpper": -0.009385051989908522,
+          "observationCount": 404393,
+          "sessionCount": 57997,
+          "rank": 54,
+          "category": "overall",
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -5550,23 +5567,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1619.9564528996812,
-          "ratingLower": 1613.8062220985867,
-          "ratingUpper": 1626.1066837007756,
-          "voteCount": 16099,
-          "rank": 46,
+          "rating": 1620.2213321763143,
+          "ratingLower": 1614.1415531368675,
+          "ratingUpper": 1626.3011112157615,
+          "voteCount": 16461,
+          "rank": 47,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.0019892986861160837,
-          "scoreLower": -0.012230831091795107,
-          "scoreUpper": 0.016209428464027276,
-          "observationCount": 493908,
-          "sessionCount": 65163,
-          "rank": 43,
+          "score": -0.0011316491206120527,
+          "scoreLower": -0.016641143054339603,
+          "scoreUpper": 0.014377844813115496,
+          "observationCount": 499353,
+          "sessionCount": 65138,
+          "rank": 47,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -5595,23 +5612,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1612.314847954061,
-          "ratingLower": 1606.632750441564,
-          "ratingUpper": 1617.996945466558,
-          "voteCount": 27635,
-          "rank": 52,
+          "rating": 1612.1917324401065,
+          "ratingLower": 1606.6001724573175,
+          "ratingUpper": 1617.783292422895,
+          "voteCount": 28325,
+          "rank": 53,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": -0.03168784279684763,
-          "scoreLower": -0.04247301593158855,
-          "scoreUpper": -0.02090266966210671,
-          "observationCount": 774686,
-          "sessionCount": 74475,
-          "rank": 56,
+          "score": -0.03848070936071541,
+          "scoreLower": -0.049507494845844546,
+          "scoreUpper": -0.027453923875586275,
+          "observationCount": 973852,
+          "sessionCount": 80798,
+          "rank": 58,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
@@ -5640,23 +5657,23 @@
       "arena": {
         "overall": null,
         "webdev": {
-          "rating": 1691.7383261356867,
-          "ratingLower": 1681.4288383718208,
-          "ratingUpper": 1702.0478138995527,
-          "voteCount": 3872,
-          "rank": 24,
+          "rating": 1694.1452641050032,
+          "ratingLower": 1684.2389793585962,
+          "ratingUpper": 1704.0515488514102,
+          "voteCount": 4326,
+          "rank": 22,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         },
         "agent": {
-          "score": 0.03225035334401734,
-          "scoreLower": 0.01292361949442574,
-          "scoreUpper": 0.051577087193608935,
-          "observationCount": 375341,
-          "sessionCount": 9157,
+          "score": 0.03149030746850817,
+          "scoreLower": 0.01189555313123656,
+          "scoreUpper": 0.051085061805779784,
+          "observationCount": 379529,
+          "sessionCount": 9209,
           "rank": 34,
           "category": "overall",
-          "publishedAt": "2026-12-23"
+          "publishedAt": "2026-12-28"
         }
       }
     },
