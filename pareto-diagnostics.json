@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-28T14:26:21.435Z",
+  "generatedAt": "2026-12-29T01:08:04.397Z",
   "note": "Upstream records the canonical join layer could not place. Reason codes: not_in_alias_map (needs a curated alias; also the regression signal when identity fully verifies), org_unknown (new org), creator_name_mismatch (upstream renamed a creator), no_aa_counterpart (OpenRouter-only, no AA quality source), variant_excluded (effort-variant or batch/contributor record excluded by design).",
   "sources": {
     "aa": {
-      "upstreamRecords": 828,
-      "upstreamModelCount": 828,
-      "upstreamScoredModelCount": 54,
+      "upstreamRecords": 834,
+      "upstreamModelCount": 834,
+      "upstreamScoredModelCount": 55,
       "intelligenceIndexVersion": "5.1"
     },
     "openrouter": {
@@ -82,6 +82,13 @@
       "displayName": "Gemma 4 12B (Non-reasoning) (Google)",
       "reasonCode": "not_in_alias_map",
       "org": "Google"
+    },
+    {
+      "source": "aa",
+      "sourceId": "kimi-k3-2-flash-low",
+      "displayName": "Kimi K3.2 Flash (Low) (Kimi)",
+      "reasonCode": "variant_excluded",
+      "org": "Kimi"
     },
     {
       "source": "aa",
@@ -715,6 +722,13 @@
     },
     {
       "source": "aa",
+      "sourceId": "deepseek-v4-1-flash-non-reasoning",
+      "displayName": "DeepSeek V4.1 Flash 1214 (Non-reasoning) (DeepSeek)",
+      "reasonCode": "not_in_alias_map",
+      "org": "DeepSeek"
+    },
+    {
+      "source": "aa",
       "sourceId": "gpt-6-3-astra-xhigh",
       "displayName": "GPT-6.3 Astra (Xhigh) (OpenAI)",
       "reasonCode": "variant_excluded",
@@ -974,6 +988,13 @@
     },
     {
       "source": "aa",
+      "sourceId": "deepseek-v4-1-flash-low",
+      "displayName": "DeepSeek V4.1 Flash 1214 (Low) (DeepSeek)",
+      "reasonCode": "variant_excluded",
+      "org": "DeepSeek"
+    },
+    {
+      "source": "aa",
       "sourceId": "qwen3-235b-a22b-instruct-2507",
       "displayName": "Qwen3 235B A22B 2507 Instruct (Alibaba)",
       "reasonCode": "not_in_alias_map",
@@ -1041,30 +1062,9 @@
       "displayName": "Qwen3.8 27B (Non-reasoning) (Alibaba)",
       "reasonCode": "not_in_alias_map",
       "org": "Alibaba"
-    },
-    {
-      "source": "aa",
-      "sourceId": "mistral-small-2402",
-      "displayName": "Mistral Small (Feb '24) (Mistral)",
-      "reasonCode": "not_in_alias_map",
-      "org": "Mistral"
-    },
-    {
-      "source": "aa",
-      "sourceId": "gpt-6-luna-medium",
-      "displayName": "GPT-6 Luna (Medium) (OpenAI)",
-      "reasonCode": "variant_excluded",
-      "org": "OpenAI"
-    },
-    {
-      "source": "aa",
-      "sourceId": "intellect-3",
-      "displayName": "INTELLECT-3 (Based on GLM-4.5-Air) (Prime Intellect)",
-      "reasonCode": "not_in_alias_map",
-      "org": "Prime Intellect"
     }
   ],
-  "diagnosticCount": 1008,
+  "diagnosticCount": 1014,
   "truncated": true,
   "excludedUnscored": [
     {
