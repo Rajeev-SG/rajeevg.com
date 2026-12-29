@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-29T13:37:11.091Z",
+    "fetchedAt": "2026-12-29T22:44:26.169Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-29T13:37:12.577Z",
+  "generatedAt": "2026-12-29T22:44:27.506Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-29T13:37:11.091Z",
+    "aaFetchedAt": "2026-12-29T22:44:26.169Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-29T13:37:12.057Z",
+    "openrouterFetchedAt": "2026-12-29T22:44:26.926Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-29T13:37:24.777Z",
+    "arenaFetchedAt": "2026-12-29T22:44:40.355Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-28"
   },
@@ -871,7 +871,7 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro",
-        "inputPricePerMillion": 0.8899999999999999,
+        "inputPricePerMillion": 0.87894,
         "outputPricePerMillion": 1.5069,
         "contextLength": 1048576,
         "createdAtUnix": 1777000679
@@ -2177,8 +2177,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.075,
+        "outputPricePerMillion": 0.3,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -4586,8 +4586,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen4-35b-a3b",
-        "inputPricePerMillion": 0.02,
-        "outputPricePerMillion": 0.15,
+        "inputPricePerMillion": 0.06,
+        "outputPricePerMillion": 0.36,
         "contextLength": 1048576,
         "createdAtUnix": 1796350868
       },
@@ -5514,8 +5514,8 @@
       },
       "openrouter": {
         "modelId": "z-ai/glm-5.2",
-        "inputPricePerMillion": 0.62,
-        "outputPricePerMillion": 2.42,
+        "inputPricePerMillion": 0.065,
+        "outputPricePerMillion": 5.2,
         "contextLength": 1048576,
         "createdAtUnix": 1781631930
       },
