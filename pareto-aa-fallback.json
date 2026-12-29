@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-28T14:26:19.817Z",
+    "fetchedAt": "2026-12-29T01:08:02.718Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-28T14:26:21.435Z",
+  "generatedAt": "2026-12-29T01:08:04.397Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-28T14:26:19.817Z",
+    "aaFetchedAt": "2026-12-29T01:08:02.718Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-28T14:26:21.019Z",
+    "openrouterFetchedAt": "2026-12-29T01:08:03.469Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-28T14:26:33.436Z",
+    "arenaFetchedAt": "2026-12-29T01:08:16.576Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-23"
   },
@@ -4053,8 +4053,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen3-coder-30b-a3b-instruct",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.07,
+        "outputPricePerMillion": 0.28,
         "contextLength": 262144,
         "createdAtUnix": 1753972379
       },
