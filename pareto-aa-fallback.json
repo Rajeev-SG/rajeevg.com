@@ -1,17 +1,17 @@
 {
   "provenance": {
     "source": "Artificial Analysis API v2 /language/models/free + OpenRouter /api/v1/models",
-    "fetchedAt": "2026-12-30T12:54:56.759Z",
+    "fetchedAt": "2026-12-30T22:48:02.986Z",
     "aaStatus": "ok",
     "note": "Validated automatic snapshot. Empty or incomplete refreshes never replace this file."
   },
-  "generatedAt": "2026-12-30T12:54:58.327Z",
+  "generatedAt": "2026-12-30T22:48:10.997Z",
   "freshness": {
-    "aaFetchedAt": "2026-12-30T12:54:56.759Z",
+    "aaFetchedAt": "2026-12-30T22:48:02.986Z",
     "aaStatus": "ok",
-    "openrouterFetchedAt": "2026-12-30T12:54:57.931Z",
+    "openrouterFetchedAt": "2026-12-30T22:48:10.571Z",
     "openrouterStatus": "ok",
-    "arenaFetchedAt": "2026-12-30T12:55:11.157Z",
+    "arenaFetchedAt": "2026-12-30T22:48:26.872Z",
     "arenaStatus": "ok",
     "arenaPublishedAt": "2026-12-29"
   },
@@ -871,8 +871,8 @@
       },
       "openrouter": {
         "modelId": "deepseek/deepseek-v4-pro",
-        "inputPricePerMillion": 0.8999999999999999,
-        "outputPricePerMillion": 1.7,
+        "inputPricePerMillion": 0.89908,
+        "outputPricePerMillion": 1.79816,
         "contextLength": 1048576,
         "createdAtUnix": 1777000679
       },
@@ -1428,7 +1428,7 @@
         "intelligenceIndex": 55,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 8.75,
+        "costPerTaskUsd": 8.74,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -1473,7 +1473,7 @@
         "intelligenceIndex": 51,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 3.74,
+        "costPerTaskUsd": 3.72,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -1518,7 +1518,7 @@
         "intelligenceIndex": 59,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 10.81,
+        "costPerTaskUsd": 10.79,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -1563,7 +1563,7 @@
         "intelligenceIndex": 55,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 3.8,
+        "costPerTaskUsd": 3.78,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -2177,8 +2177,8 @@
       },
       "openrouter": {
         "modelId": "minimax/minimax-m3.1-flash",
-        "inputPricePerMillion": 0.15,
-        "outputPricePerMillion": 0.6,
+        "inputPricePerMillion": 0.075,
+        "outputPricePerMillion": 0.3,
         "contextLength": 1048576,
         "createdAtUnix": 1792379569
       },
@@ -2559,7 +2559,7 @@
         "intelligenceIndex": 44,
         "codingIndex": null,
         "agenticIndex": null,
-        "costPerTaskUsd": 1.64,
+        "costPerTaskUsd": 1.13,
         "throughputTokensPerSecond": null,
         "latencyTtfbSeconds": null,
         "intelligenceIndexVersion": 5.1
@@ -4586,8 +4586,8 @@
       },
       "openrouter": {
         "modelId": "qwen/qwen4-35b-a3b",
-        "inputPricePerMillion": 0.02,
-        "outputPricePerMillion": 0.15,
+        "inputPricePerMillion": 0.06,
+        "outputPricePerMillion": 0.36,
         "contextLength": 1048576,
         "createdAtUnix": 1796350868
       },
