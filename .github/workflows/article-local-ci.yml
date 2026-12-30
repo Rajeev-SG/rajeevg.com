@@ -38,7 +38,8 @@ jobs:
     if: >-
       github.event_name != 'pull_request_target' ||
       (github.actor == 'Rajeev-SG' && github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: [self-hosted, local-ci, macos-arm64, repo-rajeevg-com]
+    # Public repo: GitHub's standard hosted macOS runner, which is free. Never a larger runner.
+    runs-on: macos-26
     timeout-minutes: 35
     env:
       CI: "true"
@@ -75,7 +76,7 @@ jobs:
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
 
-      # The runner's browser cache cannot be trusted: a Playwright upgrade moves
+      # A browser cache cannot be trusted: a Playwright upgrade moves
       # the revision it needs, and a half-finished download leaves a directory
       # without the executable. Provision from the lockfile every run (a no-op
       # when the revisions are already present) and keep them across runs.
