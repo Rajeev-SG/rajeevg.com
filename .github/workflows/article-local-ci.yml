@@ -130,6 +130,9 @@ jobs:
           cat "$RUNNER_TEMP/article-slugs.txt" || true
 
       - name: Broad deterministic acceptance
+        # Next.js build workers hit Node's default ~2 GB heap on the hosted runner (SIGABRT, OOM).
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: |
           # The promoted-model snapshot contract is refreshed by its own scheduled workflow
           # and is currently data-sensitive; keep article CI deterministic by excluding it.
