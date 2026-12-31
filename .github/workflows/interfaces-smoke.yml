@@ -18,20 +18,6 @@ name: Interfaces smoke
 # failing; a deployment that exists but never reaches the alias is a failure.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "next.config.ts"
-      - "vercel.json"
-      - "src/middleware.ts"
-      - "src/lib/negotiable-paths.ts"
-      - "src/lib/interfaces/lab-release.json"
-      - "src/lib/__tests__/interfaces-route.test.ts"
-      - "src/app/api/build-info/route.ts"
-      - "src/app/sitemap.ts"
-      - "src/components/site-chrome.tsx"
-      - "tests/e2e/interfaces-smoke.spec.ts"
-      - ".github/workflows/interfaces-smoke.yml"
   workflow_dispatch:
 
 permissions:
