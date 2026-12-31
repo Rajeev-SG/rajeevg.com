@@ -44,7 +44,8 @@ concurrency:
 
 jobs:
   interfaces-smoke:
-    runs-on: [self-hosted, local-ci, macos-arm64, repo-rajeevg-com]
+    # Public repo: GitHub's standard hosted macOS runner, which is free. Never a larger runner.
+    runs-on: macos-26
     timeout-minutes: 30
     env:
       CI: "true"
@@ -65,7 +66,7 @@ jobs:
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
 
-      # Same contract as article-local-ci: the runner's browser cache is not a
+      # Same contract as article-local-ci: a browser cache is not a
       # guarantee, so the browsers come from the lockfile each run.
       - name: Cache Playwright browsers
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4

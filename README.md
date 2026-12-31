@@ -104,7 +104,7 @@ and [docs/vercel-blob-quota-incident-2026-09-11.md](./docs/vercel-blob-quota-inc
 
 ## The article CI
 
-`.github/workflows/article-local-ci.yml` runs on a self-hosted macOS runner when
+`.github/workflows/article-local-ci.yml` runs on GitHub's hosted macOS runner when
 a post changes. It installs from the lockfile, runs the vitest suite and a
 production build, then drives a real browser against the new article and checks
 it against the deployed copy. Screenshots from the run are uploaded as
